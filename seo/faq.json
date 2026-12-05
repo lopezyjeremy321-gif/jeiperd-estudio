@@ -1,0 +1,282 @@
+{
+ "/contenido-mensual-redes/": [
+  {
+   "q": "¿Qué necesito darles para empezar?",
+   "a": "Tu logo, fotos o videos de tus productos si los tienes, y 15 minutos para contarnos qué vendes y a quién. Si no tienes fotos, usamos material con licencia comercial."
+  },
+  {
+   "q": "¿Los videos llevan voz?",
+   "a": "Sí. Cada reel lleva locución en español y subtítulos. Si prefieres tu propia voz, nos mandas las grabaciones y las editamos."
+  },
+  {
+   "q": "¿Puedo cancelar?",
+   "a": "Sí, con 30 días de aviso. El mes en curso se entrega completo."
+  }
+ ],
+ "/en/monthly-social-content/": [
+  {
+   "q": "What do I need to send to get started?",
+   "a": "Your logo, photos or videos of your products if you have them, and 15 minutes to tell us what you sell and to whom. Without photos, we use commercially licensed footage."
+  },
+  {
+   "q": "Do the videos have a voice-over?",
+   "a": "Yes. Each reel has a Spanish voice-over and captions. If you prefer your own voice, send us the recordings and we edit them."
+  },
+  {
+   "q": "Can I cancel?",
+   "a": "Yes, with 30 days' notice. The current month is delivered in full."
+  }
+ ],
+ "/clips-podcast-streamers/": [
+  {
+   "q": "¿De dónde sacan los clips?",
+   "a": "De tus propios episodios o directos. Solo trabajamos con contenido tuyo o que tengas derecho a usar."
+  },
+  {
+   "q": "¿Cuánto tarda la muestra gratis?",
+   "a": "Te la mandamos en cuanto tengamos tu enlace y la cola lo permita; normalmente el mismo día o el siguiente."
+  },
+  {
+   "q": "¿Hay una herramienta para hacerlo yo mismo?",
+   "a": "Sí, ViralClip Pro, nuestro panel para creadores que corta clips de tus directos."
+  }
+ ],
+ "/en/podcast-stream-clips/": [
+  {
+   "q": "Where do the clips come from?",
+   "a": "From your own episodes or streams. We only work with content that is yours or that you have the right to use."
+  },
+  {
+   "q": "How long does the free sample take?",
+   "a": "We send it as soon as we have your link and the queue allows, usually the same or next day."
+  },
+  {
+   "q": "Is there a tool to do it myself?",
+   "a": "Yes, ViralClip Pro, our dashboard for creators that cuts clips from your streams."
+  }
+ ],
+ "/kit-de-marca/": [
+  {
+   "q": "¿El logo es mío?",
+   "a": "Sí. Al pagar el kit completo, el logo y los archivos pasan a ser tuyos."
+  },
+  {
+   "q": "¿Puedo editar las plantillas yo mismo?",
+   "a": "Sí. Las plantillas van en PSD con el texto y la foto en capas editables."
+  },
+  {
+   "q": "¿Cuántas rondas de cambios incluye?",
+   "a": "Dos rondas sobre el logo elegido y una sobre el resto del kit."
+  }
+ ],
+ "/en/brand-kit/": [
+  {
+   "q": "Do I own the logo?",
+   "a": "Yes. Once the kit is paid in full, the logo and files are yours."
+  },
+  {
+   "q": "Can I edit the templates myself?",
+   "a": "Yes. Templates are PSD files with the text and photo in editable layers."
+  },
+  {
+   "q": "How many rounds of changes are included?",
+   "a": "Two rounds on the chosen logo and one on the rest of the kit."
+  }
+ ],
+ "/anuncios-en-serie/": [
+  {
+   "q": "¿Ustedes publican los anuncios?",
+   "a": "No. Te entregamos los videos y tú los subes a tu cuenta de anuncios, que queda siempre a tu nombre."
+  },
+  {
+   "q": "¿Por qué variantes idénticas salvo un detalle?",
+   "a": "Porque así, si una vende más, sabes qué lo causó."
+  },
+  {
+   "q": "¿Qué duración tienen?",
+   "a": "Entre 6 y 15 segundos, lo que piden los formatos de historias y reels."
+  }
+ ],
+ "/en/ad-variants/": [
+  {
+   "q": "Do you run the ads?",
+   "a": "No. We deliver the videos and you upload them to your ad account, which always stays in your name."
+  },
+  {
+   "q": "Why variants identical except one detail?",
+   "a": "Because then, if one sells more, you know what caused it."
+  },
+  {
+   "q": "How long are they?",
+   "a": "Between 6 and 15 seconds, what story and reel formats ask for."
+  }
+ ],
+ "/fotos-de-producto/": [
+  {
+   "q": "¿Hacen la sesión de fotos?",
+   "a": "No. Editamos las fotos que ya tienes; si no tienes, te decimos cómo tomarlas con el celular."
+  },
+  {
+   "q": "¿Qué formatos entregan?",
+   "a": "JPG en 4:5 para el feed, JPG en 9:16 para historias y PNG sin fondo para tienda o catálogo."
+  },
+  {
+   "q": "¿Y si tengo más de 50 fotos?",
+   "a": "Te pasamos el precio por lote; baja a medida que sube la cantidad."
+  }
+ ],
+ "/en/product-photo-editing/": [
+  {
+   "q": "Do you do the photo shoot?",
+   "a": "No. We edit the photos you already have; if you have none, we tell you how to take them with your phone."
+  },
+  {
+   "q": "Which formats do you deliver?",
+   "a": "4:5 JPG for the feed, 9:16 JPG for stories and a background-free PNG for your store or catalogue."
+  },
+  {
+   "q": "What if I have more than 50 photos?",
+   "a": "We quote per batch; the price per photo drops as the count goes up."
+  }
+ ],
+ "/video-producto-360/": [
+  {
+   "q": "¿Necesito mandar el producto?",
+   "a": "No. Con las medidas, fotos de varios lados y los colores basta."
+  },
+  {
+   "q": "¿Me dan el modelo 3D?",
+   "a": "Sí, en STEP para fábrica o imprenta 3D y en GLB para web."
+  },
+  {
+   "q": "¿Sirve para tiendas como Shopify?",
+   "a": "Sí. El video va en MP4 y el GLB se puede mostrar como visor 3D."
+  }
+ ],
+ "/en/360-product-video/": [
+  {
+   "q": "Do I need to ship the product?",
+   "a": "No. Measurements, photos from several sides and the colours are enough."
+  },
+  {
+   "q": "Do I get the 3D model?",
+   "a": "Yes, in STEP for manufacturing or 3D printing and in GLB for the web."
+  },
+  {
+   "q": "Does it work for stores like Shopify?",
+   "a": "Yes. The video is an MP4 and the GLB can be shown in a 3D viewer."
+  }
+ ],
+ "/recorridos-3d-casas/": [
+  {
+   "q": "¿Qué necesito mandar?",
+   "a": "Los planos del arquitecto si existen; si no, un boceto con medidas. Con eso levantamos el modelo."
+  },
+  {
+   "q": "¿Sirven los planos para construir?",
+   "a": "No. Son planos de presentación para vender; los planos de construcción los firma tu arquitecto o ingeniero."
+  },
+  {
+   "q": "¿Puedo cambiar medidas después?",
+   "a": "Sí. El modelo es paramétrico: cambiar el ancho, el fondo o la piscina se cobra como un ajuste, no como un proyecto nuevo."
+  }
+ ],
+ "/en/3d-house-walkthroughs/": [
+  {
+   "q": "What do I need to send?",
+   "a": "The architect’s plans if they exist; otherwise a sketch with measurements. That is enough to build the model."
+  },
+  {
+   "q": "Can the plans be used for construction?",
+   "a": "No. They are presentation plans for selling; construction drawings are signed by your architect or engineer."
+  },
+  {
+   "q": "Can I change dimensions later?",
+   "a": "Yes. The model is parametric: changing the width, depth or pool is charged as an adjustment, not a new project."
+  }
+ ],
+ "/webs-y-landings/": [
+  {
+   "q": "¿Quién paga el dominio y el hosting?",
+   "a": "El dominio va a tu nombre y lo pagas tú, unos 10 a 15 dólares al año. El hosting de una landing suele ser gratis."
+  },
+  {
+   "q": "¿Salgo primero en Google?",
+   "a": "Nadie puede prometer eso. Dejamos la web lista para que Google la lea, con una página por cosa que vendes, y los primeros movimientos suelen verse a los 3 a 6 meses."
+  },
+  {
+   "q": "¿Puedo editarla yo después?",
+   "a": "Sí. Te enseñamos a cambiar textos y fotos, o nos pides los cambios."
+  }
+ ],
+ "/en/websites-and-landing-pages/": [
+  {
+   "q": "Who pays for the domain and hosting?",
+   "a": "The domain is in your name and you pay for it, about 10 to 15 dollars a year. Hosting for a landing page is usually free."
+  },
+  {
+   "q": "Will I rank first on Google?",
+   "a": "Nobody can promise that. We make the site readable for Google, with one page per thing you sell, and first movement usually shows in 3 to 6 months."
+  },
+  {
+   "q": "Can I edit it myself later?",
+   "a": "Yes. We show you how to change text and photos, or you ask us for the changes."
+  }
+ ],
+ "/impresos-pdf-epub/": [
+  {
+   "q": "¿Qué es PDF/X-4?",
+   "a": "Es el formato que piden las imprentas: lleva las fuentes y los colores dentro para que salga igual que en pantalla."
+  },
+  {
+   "q": "¿Hacen diplomas con nombres distintos?",
+   "a": "Sí. Con una lista en Excel salen todos los diplomas con su nombre, en un solo PDF o uno por persona."
+  },
+  {
+   "q": "¿Imprimen ustedes?",
+   "a": "No. Te entregamos el archivo y lo llevas a la imprenta que prefieras."
+  }
+ ],
+ "/en/print-pdf-epub/": [
+  {
+   "q": "What is PDF/X-4?",
+   "a": "It is the format printers ask for: fonts and colours travel inside the file so the print matches the screen."
+  },
+  {
+   "q": "Can you do certificates with different names?",
+   "a": "Yes. From a spreadsheet, every certificate comes out with its name, in one PDF or one per person."
+  },
+  {
+   "q": "Do you print?",
+   "a": "No. We deliver the file and you take it to the printer you prefer."
+  }
+ ],
+ "/audio-anuncios-podcasts/": [
+  {
+   "q": "¿Qué es LUFS?",
+   "a": "Es la medida del volumen que usan las plataformas. Si tu audio está por encima, lo bajan; si está muy por debajo, suena flojo al lado de los demás."
+  },
+  {
+   "q": "¿Graban la voz?",
+   "a": "Podemos poner locución en español. Si quieres tu propia voz, nos mandas la grabación del celular y la limpiamos."
+  },
+  {
+   "q": "¿La música es libre de reclamos?",
+   "a": "Usamos música con licencia comercial o de dominio público, y te decimos de dónde sale cada pista."
+  }
+ ],
+ "/en/ad-and-podcast-audio/": [
+  {
+   "q": "What is LUFS?",
+   "a": "It is the loudness measure platforms use. If your audio is louder they turn it down; if it is much quieter it sounds weak next to the rest."
+  },
+  {
+   "q": "Do you record the voice?",
+   "a": "We can add a Spanish voice-over. If you want your own voice, send the phone recording and we clean it."
+  },
+  {
+   "q": "Is the music claim-free?",
+   "a": "We use commercially licensed or public-domain music and tell you where each track comes from."
+  }
+ ]
+}

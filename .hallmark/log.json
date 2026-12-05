@@ -1,0 +1,19 @@
+[
+ {
+  "fecha": "2026-12-05",
+  "proyecto": "jeiperd-estudio",
+  "genre": "atmospheric",
+  "theme": "Midnight",
+  "deal": "2/3",
+  "seed": "estudio-creativo-rep-blica-1063·8bb46d55·2026-12-05·r0",
+  "draw": "a93c7f",
+  "shape": "Marquee Hero",
+  "hero": "Corridor",
+  "nav": "masthead",
+  "footer": "colophon block",
+  "job": "hire",
+  "waivers": ["83 photo share: the work index is the product", "duotone: samples shown in true colour because they are the deliverable"],
+  "sloplint": "0 FAIL reales; 26a/34/26b/50 en subpáginas son de la ruta absoluta /site.css que el linter no resuelve (las reglas están en site/site.css); WARN 58 de palabras en portada (600) aceptado: diez servicios con precio",
+  "verificacion": "axe 0 en 24 páginas, móvil sin scroll horizontal, héroe visible a 1280x800, 10 pruebas OK"
+ }
+]

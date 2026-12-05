@@ -1,0 +1,21 @@
+{
+ "axe": {},
+ "movil_scroll_horizontal": [],
+ "errores_js": [],
+ "media_rota": [],
+ "heroe_a_1280x800": true,
+ "paginas": 24,
+ "archivos_media_revisados": 32,
+ "pruebas": {
+  "ejecutadas": 10,
+  "ok": true
+ },
+ "criterios": {
+  "axe_0": true,
+  "movil_ok": true,
+  "heroe_visible": true,
+  "media_ok": true,
+  "sin_errores_js": true,
+  "pruebas_ok": true
+ }
+}
