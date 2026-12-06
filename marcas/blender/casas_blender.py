@@ -138,24 +138,26 @@ def mat_persiana(nombre, color):
 
 
 def mat_cesped():
-    m = bpy.data.materials.new("cesped")
-    m.use_nodes = True
+    """Césped de Poly Haven (leafy_grass) con manchas grandes de color para que no se note la repetición."""
+    m = mat_textura("cesped", "cesped", "leafy_grass", 0.4, relieve=0.9)
     nt = m.node_tree
     p = principled(m)
+    enlace = next(l for l in nt.links if l.to_socket == p.inputs["Base Color"])
+    dif = enlace.from_socket
     ru = nt.nodes.new("ShaderNodeTexNoise")
-    ru.inputs["Scale"].default_value = 0.6
+    ru.inputs["Scale"].default_value = 0.05
+    ru.inputs["Detail"].default_value = 3
     ramp = nt.nodes.new("ShaderNodeValToRGB")
-    ramp.color_ramp.elements[0].color = (0.06, 0.12, 0.02, 1)
-    ramp.color_ramp.elements[1].color = (0.13, 0.2, 0.045, 1)
+    ramp.color_ramp.elements[0].color = (0.7, 1.05, 0.45, 1)
+    ramp.color_ramp.elements[1].color = (0.95, 1.35, 0.6, 1)
     nt.links.new(ru.outputs["Fac"], ramp.inputs["Fac"])
-    nt.links.new(ramp.outputs["Color"], p.inputs["Base Color"])
-    p.inputs["Roughness"].default_value = 0.92
-    fino = nt.nodes.new("ShaderNodeTexNoise")
-    fino.inputs["Scale"].default_value = 60
-    bu = nt.nodes.new("ShaderNodeBump")
-    bu.inputs["Strength"].default_value = 0.4
-    nt.links.new(fino.outputs["Fac"], bu.inputs["Height"])
-    nt.links.new(bu.outputs["Normal"], p.inputs["Normal"])
+    mx = nt.nodes.new("ShaderNodeMix")
+    mx.data_type = "RGBA"
+    mx.blend_type = "MULTIPLY"
+    mx.inputs[0].default_value = 1.0
+    nt.links.new(dif, mx.inputs[6])
+    nt.links.new(ramp.outputs["Color"], mx.inputs[7])
+    nt.links.new(mx.outputs[2], p.inputs["Base Color"])
     return m
 
 
@@ -202,7 +204,7 @@ def mat_hoja():
     nt.links.new(absu.outputs[0], a.inputs[0])
     b = nt.nodes.new("ShaderNodeMath")
     b.operation = "MULTIPLY_ADD"
-    b.inputs[1].default_value = 42.0
+    b.inputs[1].default_value = 30.0
     nt.links.new(sep.outputs["Y"], b.inputs[0])
     nt.links.new(a.outputs[0], b.inputs[2])
     fr = nt.nodes.new("ShaderNodeMath")
@@ -468,7 +470,7 @@ def casa(m, v):
     persiana_c = lin(r["oscuro"]) if sat3(vivo) < 0.15 else vivo
     if lum3(persiana_c) > 0.35:
         persiana_c = lin(r["oscuro"])
-    pared = mat_textura("repello", "repello", "plastered_wall_04", 0.45, tinte=pared_c, relieve=0.35)
+    pared = mat_textura("repello", "repello", "plastered_wall_04", 0.45, tinte=pared_c, relieve=1.0)
     pared_base = mat_textura("zocalo", "repello", "plastered_wall_04", 0.45, tinte=mezcla(pared_c, (0, 0, 0), 0.35), relieve=0.35)
     blanco_m = mat_liso("blanco", blanco, rough=0.4)
     vidrio = mat_liso("vidrio", (0.02, 0.02, 0.02), rough=0.06, emis=(1.0, 0.48, 0.18), fuerza=0.9)
@@ -609,23 +611,35 @@ def entorno(m, v, H, r, i):
     # muro bajo al frente con portón, del color de la casa
     ym = yf - (8.2 if v["piscina"] else 5.5)
     muro = mat_textura("muro", "repello", "plastered_wall_04", 0.45, tinte=mezcla(lin(r["claro"]), (0.9, 0.85, 0.75), 0.5), relieve=0.35)
-    for s in (-1, 1):
-        x0, x1 = s * 1.3, s * (W / 2 + 3)
-        caja("muro", ((x0 + x1) / 2, ym, 0.45), (abs(x1 - x0), 0.25, 0.9), muro)
+    for s in (-1, 1):  # portón: dos pilares con farol; el resto del frente es seto
         caja("pilar", (s * 1.3, ym, 0.7), (0.45, 0.45, 1.4), muro)
         caja("remate", (s * 1.3, ym, 1.45), (0.55, 0.55, 0.1), mat_liso("blanco", (0.86, 0.83, 0.77), rough=0.4))
         cilindro("farol", (s * 1.3, ym, 1.5), 0.09, 0.28, mat_liso("farol", (0.9, 0.8, 0.6), emis=(1, 0.6, 0.3), fuerza=5))
         foco((s * 1.3, ym - 0.2, 1.7), 20)
-    for k in range(int((W + 4) / 1.1)):  # seto por dentro del muro
-        x = -(W / 2 + 2.5) + k * 1.1
-        if abs(x) > 1.9:
-            arbusto((x, ym + 0.7, 0), 0.5, verde, k * 7 + i)
+    for k in range(int((W + 6) / 0.8)):  # seto bajo a lo largo del frente
+        x = -(W / 2 + 3) + k * 0.8
+        if abs(x) > 1.8:
+            arbusto((x, ym, 0), 0.42, verde if k % 5 else flor, k * 7 + i)
     mats = (mat_tronco(), mat_hoja())
     sitios = [((-W / 2 - 2.2, yf - 0.8, 0), 7.5, 0.16, math.radians(200)),
               ((W / 2 + 1.6, -D / 2 + 1.0, 0), 9.0, 0.12, math.radians(-20)),
               ((W / 2 - 1.0, D / 2 + 2.6, 0), 10.5, 0.1, math.radians(60))]
     for base, alto, inc, gi in sitios[: v["palmas"]]:
         palma(base, alto, inc, gi + i * 0.3, mats)
+    # fondo: una línea de palmas y monte bajo, para que el césped no llegue pelado al horizonte
+    import random
+    rnd = random.Random(i)
+    monte = mat_liso("monte", (0.025, 0.06, 0.018), rough=0.8)
+    for k in range(26):
+        x = -55 + k * 4.4 + rnd.uniform(-1.5, 1.5)
+        y = D / 2 + 14 + rnd.uniform(0, 14)
+        palma((x, y, 0), rnd.uniform(8, 13), rnd.uniform(0.04, 0.14), rnd.uniform(0, 6.28), mats, n=9)
+    for k in range(40):
+        x = -70 + k * 3.6 + rnd.uniform(-1, 1)
+        arbusto((x, D / 2 + 20 + rnd.uniform(-4, 8), -0.5), rnd.uniform(1.8, 3.2), monte, k + i * 40)
+    for k in range(12):  # monte a los lados
+        for s in (-1, 1):
+            arbusto((s * (W / 2 + 12 + rnd.uniform(0, 8)), -D / 2 - 10 + k * 3.5, -0.4), rnd.uniform(1.4, 2.6), monte, k * 5 + s)
 
 
 def camara_casa(v, H):

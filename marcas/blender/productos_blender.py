@@ -134,13 +134,24 @@ def torno(nombre, perfil, mat, padre, seg=96, tapas=True):
     return objeto(nombre, me, mat, padre)
 
 
-def banda(nombre, r, z0, z1, mat, padre, seg=128):
-    """Etiqueta envolvente: cilindro abierto con UV u = ángulo, v = altura. El frente (u = 0.5 del primer panel) mira a la cámara (-Y)."""
+def centro_panel(p):
+    """Centro del primer panel de la etiqueta, con el mismo reparto que etiquetas.py."""
+    ancho = 2 * math.pi * p["r"] / p["banda"]  # ancho / alto de la etiqueta
+    if p["forma"] in ("lata", "termo", "botella") and min(4.0, ancho) > 1.4:
+        n = 2 if ancho < 3 else 3
+        return (1 - 0.1 * n) / n / 2
+    if p["forma"] == "frasco":
+        return 1 / 6
+    return 0.5
+
+
+def banda(nombre, r, z0, z1, mat, padre, seg=128, u0=0.5):
+    """Etiqueta envolvente: cilindro abierto con UV u = ángulo, v = altura. El punto u0 (centro del primer panel) mira a la cámara (-Y)."""
     bm = bmesh.new()
     uv = bm.loops.layers.uv.new()
     abajo, arriba = [], []
     for i in range(seg + 1):
-        a = -math.pi / 2 - math.pi + 2 * math.pi * i / seg + (math.pi / 3 if False else 0)
+        a = -math.pi / 2 + 2 * math.pi * (i / seg - u0)
         x, y = r * math.cos(a), r * math.sin(a)
         abajo.append(bm.verts.new((x, y, z0)))
         arriba.append(bm.verts.new((x, y, z1)))
@@ -216,7 +227,7 @@ def construir(m, p, r):
             torno("cuerpo", perfil, mat_color("vidrio", r["claro"], rough=0.15, coat=1.0), raiz)
             torno("tapa", [(R * 1.02, H * 0.76), (R * 1.03, H * 1.0), (R * 0.98, H * 1.04), (0.0, H * 1.04)], mat_color("tapa", r["acento"], rough=0.3, metal=0.4), raiz)
             z0 = 0.006
-        banda("etiqueta", R * 1.004, z0, z0 + B, et, raiz)
+        banda("etiqueta", R * 1.004, z0, z0 + B, et, raiz, u0=centro_panel(p))
     elif f in ("caja", "barra", "bolsa"):
         w, h, d = p["w"], p["h"], p["d"]
         fondo = mat_color("carton", r["claro"], rough=0.55, coat=0.2)

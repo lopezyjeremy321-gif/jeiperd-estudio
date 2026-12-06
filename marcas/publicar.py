@@ -2,6 +2,7 @@
 y la lista por servicio en web/galeria.json (la lee scripts/build_site.py).
 Uso: .venv de n02;  python publicar.py"""
 import json
+import os
 import shutil
 import subprocess
 
@@ -20,7 +21,27 @@ PIEZAS = {
     "reels": [("reels-calendario.png", "img", 1600)],
     "impresos": [("menu.png", "img", 900)],
     "webs": [("landing-d.png", "img", 1200)],
+    "fotos": [("foto-escena.png", "img", 1080), ("foto-blanco.png", "img", 1080)],
+    "360": [("giro.mp4", "video", 0)],
+    "casas": [("casa.png", "img", 1600)],
 }
+
+
+def giro_mp4(d):
+    """Une los 36 fotogramas del giro de Blender en un video de unos 6 s (tres vueltas a 18 fps)."""
+    cuadros = sorted((d / "giro").glob("*.png")) if (d / "giro").exists() else []
+    destino = d / "giro.mp4"
+    if len(cuadros) < 36 or (destino.exists() and destino.stat().st_mtime > max(c.stat().st_mtime for c in cuadros)):
+        return
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "2", "-framerate", "18", "-i", str(d / "giro" / "%03d.png"),
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "20", "-movflags", "+faststart", str(destino)], check=True)
+
+
+def medida_video(ruta):
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", str(ruta)],
+                       capture_output=True, text=True, check=True)
+    w, h = r.stdout.strip().split(",")[:2]
+    return [int(w), int(h)]
 
 
 def webp(origen, destino, ancho):
@@ -37,7 +58,12 @@ def main():
     DEST.mkdir(parents=True, exist_ok=True)
     medidas = json.loads((WEB / "medidas.json").read_text(encoding="utf-8"))
     galeria = {}
+    for m in MARCAS:
+        giro_mp4(SAL / m["id"])
+    omitir = set(os.environ.get("OMITIR", "").split(","))  # p. ej. OMITIR=casas mientras se renderizan
     for servicio, piezas in PIEZAS.items():
+        if servicio in omitir:
+            continue
         for archivo, tipo, ancho in piezas:
             lista = []
             for m in MARCAS:
@@ -49,10 +75,11 @@ def main():
                     medidas[f"galeria/{base}"] = list(webp(o, DEST / f"{base}.webp", ancho))
                 else:
                     shutil.copyfile(o, DEST / f"{base}.mp4")
-                    # póster: un fotograma del final, con la pieza ya armada
-                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.6", "-i", str(o), "-frames:v", "1", "-c:v", "libwebp", "-quality", "78",
+                    # póster: un fotograma del final, con la pieza ya armada (el giro: el primero)
+                    donde = ["-ss", "0"] if archivo == "giro.mp4" else ["-sseof", "-0.6"]  # el giro empieza de frente
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *donde, "-i", str(o), "-frames:v", "1", "-c:v", "libwebp", "-quality", "78",
                                     str(DEST / f"{base}.webp")], check=True)
-                    medidas[f"galeria/{base}"] = [720, 1280]
+                    medidas[f"galeria/{base}"] = medida_video(o)
                 item = {"tipo": tipo, "archivo": f"galeria/{base}", "marca": m["nombre"], "rubro": m["rubro"], "lugar": m["lugar"]}
                 pdf = SAL / m["id"] / "menu-imprenta.pdf"
                 if servicio == "impresos" and pdf.exists():

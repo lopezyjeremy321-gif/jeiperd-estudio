@@ -588,7 +588,9 @@ def galeria(sid: str, lang: str) -> str:
             pie_ = (f'<b>{E(g["marca"])}</b>, {E(g["rubro"].lower()) if es else "demo brand"} {"en" if es else "in"} {E(g["lugar"])}.')
             alt = (f'{g["marca"]}: muestra para una marca inventada' if es else f'{g["marca"]}: sample for an invented brand')
             if g["tipo"] == "video":
-                cuerpo = (f'<video controls preload="none" playsinline width="720" height="1280" poster="/media/{g["archivo"]}.webp" aria-label="{E(alt)}">'
+                vw, vh = MEDIDAS.get(g["archivo"], [720, 1280])
+                bucle = " loop muted" if "giro" in g["archivo"] else ""  # el giro de 360° no tiene sonido
+                cuerpo = (f'<video controls preload="none" playsinline{bucle} width="{vw}" height="{vh}" poster="/media/{g["archivo"]}.webp" aria-label="{E(alt)}">'
                           f'<source src="/media/{g["archivo"]}.mp4" type="video/mp4"></video>')
             else:
                 cuerpo = img(g["archivo"], alt)
@@ -597,7 +599,7 @@ def galeria(sid: str, lang: str) -> str:
                 cuerpo = f'<a href="{g["enlace"]}">{cuerpo}</a>'
                 pdf = f' <a href="{g["enlace"]}">{"Ábrela" if es else "Open it"} <span aria-hidden="true">↗</span></a>'
             celdas.append(f'<li><figure class="galeria__pieza">{cuerpo}<figcaption>{pie_}{pdf}</figcaption></figure></li>')
-        ancho = serie["tipo"] == "img" and MEDIDAS[serie["piezas"][0]["archivo"]][0] > MEDIDAS[serie["piezas"][0]["archivo"]][1]
+        ancho = MEDIDAS[serie["piezas"][0]["archivo"]][0] > MEDIDAS[serie["piezas"][0]["archivo"]][1]
         bloques.append(f'<ul class="galeria galeria--{"ancha" if ancho else "alta"}" role="list">{"".join(celdas)}</ul>')
     titulo = "10 marcas, 10 muestras" if es else "10 brands, 10 samples"
     txt = ("Una pieza para cada una de nuestras 10 marcas de demostración. Todas las marcas son inventadas: así ves el mismo servicio en rubros distintos."
