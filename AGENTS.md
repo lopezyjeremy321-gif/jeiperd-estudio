@@ -4,6 +4,7 @@
 |---|---|
 | Textos, precios y muestras de los 10 servicios | `scripts/contenido.py` (SERVICIOS, PRODUCTOS) |
 | Muestras del portafolio desde la demo Grano Alto | `D:\ClaudeBrain\apps\python-contenido\Scripts\python.exe scripts\medios.py` → `web/media/` |
+| Piezas de las 10 marcas de demostración | `marcas/kit.py`, `piezas.py`, `movimiento.py`, `landing.py` (venv de n02 + `PLAYWRIGHT_BROWSERS_PATH`) → `marcas/salida/`; después `marcas/publicar.py` → `web/media/galeria/` y `web/galeria.json` |
 | Imagen para compartir | `...python-contenido...\python.exe scripts\og.py` → `web/og.png` |
 | Generar el sitio (ES en `/`, EN en `/en/`) | `py -3.13 scripts/build_site.py` → `site/` (incluye `scripts/seo.py`) |
 | Pruebas | `py -3.13 -X utf8 -m unittest discover -s tests -t .` |

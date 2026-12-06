@@ -9,3 +9,5 @@ site/.vercel/
 verificacion/*.log
 clientes/
 docs/capturas/_*.png
+marcas/salida/
+marcas/__pycache__/

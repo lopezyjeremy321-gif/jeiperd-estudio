@@ -210,5 +210,285 @@
  "landing-movil": [
   780,
   4600
+ ],
+ "galeria/marca-tablero-grano-alto": [
+  1600,
+  1000
+ ],
+ "galeria/marca-tablero-marea": [
+  1600,
+  1000
+ ],
+ "galeria/marca-tablero-dental-brisa": [
+  1600,
+  1000
+ ],
+ "galeria/marca-tablero-el-tornillo": [
+  1600,
+  1000
+ ],
+ "galeria/marca-tablero-cacao-samana": [
+  1600,
+  1000
+ ],
+ "galeria/marca-tablero-larimar-azul": [
+  1600,
+  1000
+ ],
+ "galeria/marca-tablero-ritmo-gym": [
+  1600,
+  1000
+ ],
+ "galeria/marca-tablero-bloque-uno": [
+  1600,
+  1000
+ ],
+ "galeria/marca-tablero-flor-de-bayahibe": [
+  1600,
+  1000
+ ],
+ "galeria/marca-tablero-saona-tours": [
+  1600,
+  1000
+ ],
+ "galeria/marca-logo-9x16-grano-alto": [
+  720,
+  1280
+ ],
+ "galeria/marca-logo-9x16-marea": [
+  720,
+  1280
+ ],
+ "galeria/marca-logo-9x16-dental-brisa": [
+  720,
+  1280
+ ],
+ "galeria/marca-logo-9x16-el-tornillo": [
+  720,
+  1280
+ ],
+ "galeria/marca-logo-9x16-cacao-samana": [
+  720,
+  1280
+ ],
+ "galeria/marca-logo-9x16-larimar-azul": [
+  720,
+  1280
+ ],
+ "galeria/marca-logo-9x16-ritmo-gym": [
+  720,
+  1280
+ ],
+ "galeria/marca-logo-9x16-bloque-uno": [
+  720,
+  1280
+ ],
+ "galeria/marca-logo-9x16-flor-de-bayahibe": [
+  720,
+  1280
+ ],
+ "galeria/marca-logo-9x16-saona-tours": [
+  720,
+  1280
+ ],
+ "galeria/anuncios-anuncio-9x16-grano-alto": [
+  720,
+  1280
+ ],
+ "galeria/anuncios-anuncio-9x16-marea": [
+  720,
+  1280
+ ],
+ "galeria/anuncios-anuncio-9x16-dental-brisa": [
+  720,
+  1280
+ ],
+ "galeria/anuncios-anuncio-9x16-el-tornillo": [
+  720,
+  1280
+ ],
+ "galeria/anuncios-anuncio-9x16-cacao-samana": [
+  720,
+  1280
+ ],
+ "galeria/anuncios-anuncio-9x16-larimar-azul": [
+  720,
+  1280
+ ],
+ "galeria/anuncios-anuncio-9x16-ritmo-gym": [
+  720,
+  1280
+ ],
+ "galeria/anuncios-anuncio-9x16-bloque-uno": [
+  720,
+  1280
+ ],
+ "galeria/anuncios-anuncio-9x16-flor-de-bayahibe": [
+  720,
+  1280
+ ],
+ "galeria/anuncios-anuncio-9x16-saona-tours": [
+  720,
+  1280
+ ],
+ "galeria/anuncios-anuncios-grano-alto": [
+  1600,
+  1000
+ ],
+ "galeria/anuncios-anuncios-marea": [
+  1600,
+  1000
+ ],
+ "galeria/anuncios-anuncios-dental-brisa": [
+  1600,
+  1000
+ ],
+ "galeria/anuncios-anuncios-el-tornillo": [
+  1600,
+  1000
+ ],
+ "galeria/anuncios-anuncios-cacao-samana": [
+  1600,
+  1000
+ ],
+ "galeria/anuncios-anuncios-larimar-azul": [
+  1600,
+  1000
+ ],
+ "galeria/anuncios-anuncios-ritmo-gym": [
+  1600,
+  1000
+ ],
+ "galeria/anuncios-anuncios-bloque-uno": [
+  1600,
+  1000
+ ],
+ "galeria/anuncios-anuncios-flor-de-bayahibe": [
+  1600,
+  1000
+ ],
+ "galeria/anuncios-anuncios-saona-tours": [
+  1600,
+  1000
+ ],
+ "galeria/reels-reels-calendario-grano-alto": [
+  1600,
+  1233
+ ],
+ "galeria/reels-reels-calendario-marea": [
+  1600,
+  1233
+ ],
+ "galeria/reels-reels-calendario-dental-brisa": [
+  1600,
+  1233
+ ],
+ "galeria/reels-reels-calendario-el-tornillo": [
+  1600,
+  1233
+ ],
+ "galeria/reels-reels-calendario-cacao-samana": [
+  1600,
+  1233
+ ],
+ "galeria/reels-reels-calendario-larimar-azul": [
+  1600,
+  1233
+ ],
+ "galeria/reels-reels-calendario-ritmo-gym": [
+  1600,
+  1233
+ ],
+ "galeria/reels-reels-calendario-bloque-uno": [
+  1600,
+  1233
+ ],
+ "galeria/reels-reels-calendario-flor-de-bayahibe": [
+  1600,
+  1233
+ ],
+ "galeria/reels-reels-calendario-saona-tours": [
+  1600,
+  1233
+ ],
+ "galeria/impresos-menu-grano-alto": [
+  900,
+  1263
+ ],
+ "galeria/impresos-menu-marea": [
+  900,
+  1263
+ ],
+ "galeria/impresos-menu-dental-brisa": [
+  900,
+  1263
+ ],
+ "galeria/impresos-menu-el-tornillo": [
+  900,
+  1263
+ ],
+ "galeria/impresos-menu-cacao-samana": [
+  900,
+  1263
+ ],
+ "galeria/impresos-menu-larimar-azul": [
+  900,
+  1263
+ ],
+ "galeria/impresos-menu-ritmo-gym": [
+  900,
+  1263
+ ],
+ "galeria/impresos-menu-bloque-uno": [
+  900,
+  1263
+ ],
+ "galeria/impresos-menu-flor-de-bayahibe": [
+  900,
+  1263
+ ],
+ "galeria/impresos-menu-saona-tours": [
+  900,
+  1263
+ ],
+ "galeria/webs-landing-d-grano-alto": [
+  1200,
+  750
+ ],
+ "galeria/webs-landing-d-marea": [
+  1200,
+  750
+ ],
+ "galeria/webs-landing-d-dental-brisa": [
+  1200,
+  750
+ ],
+ "galeria/webs-landing-d-el-tornillo": [
+  1200,
+  750
+ ],
+ "galeria/webs-landing-d-cacao-samana": [
+  1200,
+  750
+ ],
+ "galeria/webs-landing-d-larimar-azul": [
+  1200,
+  750
+ ],
+ "galeria/webs-landing-d-ritmo-gym": [
+  1200,
+  750
+ ],
+ "galeria/webs-landing-d-bloque-uno": [
+  1200,
+  750
+ ],
+ "galeria/webs-landing-d-flor-de-bayahibe": [
+  1200,
+  750
+ ],
+ "galeria/webs-landing-d-saona-tours": [
+  1200,
+  750
  ]
 }

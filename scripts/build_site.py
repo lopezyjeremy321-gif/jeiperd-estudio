@@ -20,6 +20,7 @@ HOST = "https://jeiperd-estudio.vercel.app"
 CAL = "https://cal.com/viralclip-studio/15min"
 E = html.escape
 MEDIDAS = json.loads((WEB / "medidas.json").read_text(encoding="utf-8"))
+GALERIA = json.loads((WEB / "galeria.json").read_text(encoding="utf-8")) if (WEB / "galeria.json").exists() else {}
 
 T = {
     "es": {
@@ -35,7 +36,7 @@ T = {
         "tel": "WhatsApp +1 809 405 8523", "agenda": "Reservar 15 minutos",
         "pdf": "Descargar", "demo": "Grano Alto, marca de demostración",
         "pie": ("Estudio Jeiperd es el estudio creativo de Jeiperd Solutions, de Jeremy López, en República Dominicana. "
-                "Grano Alto es una marca inventada para mostrar el trabajo: las fotos de café son de dominio público (Wikimedia Commons, CC0) "
+                "Grano Alto y las demás marcas de las muestras (Marea, Dental Brisa, El Tornillo y otras) son inventadas para mostrar el trabajo: las fotos de café son de dominio público (Wikimedia Commons, CC0) "
                 "y la música es de HoliznaCC0 (CC0). Los pagos los procesa Creem."),
         "priv": "Privacidad", "term": "Términos",
         "home_title": "Estudio creativo: reels, anuncios, 3D y webs | Estudio Jeiperd",
@@ -80,7 +81,7 @@ T = {
         "tel": "WhatsApp +1 809 405 8523", "agenda": "Book 15 minutes",
         "pdf": "Download", "demo": "Grano Alto, demo brand",
         "pie": ("Estudio Jeiperd is the creative studio of Jeiperd Solutions, run by Jeremy López in the Dominican Republic. "
-                "Grano Alto is a brand invented to show the work: the coffee photos are public domain (Wikimedia Commons, CC0) "
+                "Grano Alto and the other sample brands (Marea, Dental Brisa, El Tornillo and more) are invented to show the work: the coffee photos are public domain (Wikimedia Commons, CC0) "
                 "and the music is by HoliznaCC0 (CC0). Payments are processed by Creem."),
         "priv": "Privacy", "term": "Terms",
         "home_title": "Creative studio: reels, ads, 3D and websites | Estudio Jeiperd",
@@ -574,6 +575,37 @@ def portada(lang: str) -> str:
 """ + pie(lang))
 
 
+def galeria(sid: str, lang: str) -> str:
+    """Serie de 10 piezas, una por marca de demostración (todas inventadas), generada en marcas/ y pasada con marcas/publicar.py."""
+    series = GALERIA.get(sid)
+    if not series:
+        return ""
+    es = lang == "es"
+    bloques = []
+    for serie in series:
+        celdas = []
+        for g in serie["piezas"]:
+            pie_ = (f'<b>{E(g["marca"])}</b>, {E(g["rubro"].lower()) if es else "demo brand"} {"en" if es else "in"} {E(g["lugar"])}.')
+            alt = (f'{g["marca"]}: muestra para una marca inventada' if es else f'{g["marca"]}: sample for an invented brand')
+            if g["tipo"] == "video":
+                cuerpo = (f'<video controls preload="none" playsinline width="720" height="1280" poster="/media/{g["archivo"]}.webp" aria-label="{E(alt)}">'
+                          f'<source src="/media/{g["archivo"]}.mp4" type="video/mp4"></video>')
+            else:
+                cuerpo = img(g["archivo"], alt)
+            pdf = (f' <a href="/media/{g["pdf"]}" download>{"PDF de imprenta" if es else "Print PDF"}</a>') if g.get("pdf") else ""
+            if g.get("enlace"):
+                cuerpo = f'<a href="{g["enlace"]}">{cuerpo}</a>'
+                pdf = f' <a href="{g["enlace"]}">{"Ábrela" if es else "Open it"} <span aria-hidden="true">↗</span></a>'
+            celdas.append(f'<li><figure class="galeria__pieza">{cuerpo}<figcaption>{pie_}{pdf}</figcaption></figure></li>')
+        ancho = serie["tipo"] == "img" and MEDIDAS[serie["piezas"][0]["archivo"]][0] > MEDIDAS[serie["piezas"][0]["archivo"]][1]
+        bloques.append(f'<ul class="galeria galeria--{"ancha" if ancho else "alta"}" role="list">{"".join(celdas)}</ul>')
+    titulo = "10 marcas, 10 muestras" if es else "10 brands, 10 samples"
+    txt = ("Una pieza para cada una de nuestras 10 marcas de demostración. Todas las marcas son inventadas: así ves el mismo servicio en rubros distintos."
+           if es else "One piece for each of our 10 demo brands. Every brand is invented, so you can see the same service across different kinds of business.")
+    return (f'<section class="container seccion" aria-labelledby="h-galeria"><h2 id="h-galeria" class="titular">{titulo}</h2>'
+            f'<p class="lead">{txt}</p>{"".join(bloques)}</section>')
+
+
 def servicio(s: dict, lang: str) -> str:
     t, c, x = T[lang], s[lang], TXT[lang]
     otro = s["en" if lang == "es" else "es"]
@@ -632,6 +664,7 @@ def servicio(s: dict, lang: str) -> str:
 <p class="lead">{E(c["muestra_txt"])}</p>
 <div class="muestra__piezas">{muestras}</div>
 </section>
+{galeria(s["id"], lang)}
 {extra}
 <section class="banda" id="precios" aria-labelledby="h-precios">
 <div class="container precios">
