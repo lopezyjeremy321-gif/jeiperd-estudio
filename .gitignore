@@ -11,3 +11,4 @@ clientes/
 docs/capturas/_*.png
 marcas/salida/
 marcas/__pycache__/
+marcas/blender/assets/

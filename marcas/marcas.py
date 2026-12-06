@@ -13,7 +13,7 @@ MARCAS = [
 <ellipse cx="78" cy="34" rx="9" ry="13" transform="rotate(30 78 34)" fill="{c2}"/><path d="M73 25 C80 31 76 37 83 43" stroke="{c0}" stroke-width="2.2" fill="none"/>""",
         "servicios": ["Espresso Volcán", "Capuchino Nube", "Cold Brew Cumbre", "Bolsa 340 g"],
         "descrip": ['Doble carga, cuerpo intenso y final a cacao.', 'Leche texturizada y canela de la casa.', '18 horas en frío, servido con hielo.', 'Grano entero o molido, tueste medio.'],
-        "precios": ["RD$150", "RD$190", "RD$220", "RD$750"],
+        "precios": ["US$2.50", "US$3.25", "US$3.75", "US$12.50"],
         "oferta": "2x1 en cold brew los jueves",
     },
     {
@@ -27,7 +27,7 @@ MARCAS = [
 <path d="M14 102 q11.5 -12 23 0 t23 0 t23 0 t23 0" stroke="{c2}" stroke-width="8" fill="none" stroke-linecap="round" opacity=".55"/>""",
         "servicios": ["Pescado frito con tostones", "Langosta a la plancha", "Ceviche de chillo", "Arroz con mariscos"],
         "descrip": ['Chillo entero con tostones y ensalada.', 'Langosta del día con mantequilla de ajo.', 'Limón, cebolla roja y cilantro.', 'Para compartir entre dos.'],
-        "precios": ["RD$650", "RD$1,450", "RD$480", "RD$720"],
+        "precios": ["US$11", "US$24", "US$8", "US$12"],
         "oferta": "Pesca del día con bebida incluida",
     },
     {
@@ -41,7 +41,7 @@ MARCAS = [
 <path d="M30 74 C48 64 66 82 90 68" stroke="{c3}" stroke-width="4" fill="none" stroke-linecap="round"/>""",
         "servicios": ["Limpieza y revisión", "Blanqueamiento", "Ortodoncia invisible", "Implantes"],
         "descrip": ['Limpieza, revisión y radiografía.', 'Una sesión en consultorio.', 'Alineadores con plan de citas.', 'Evaluación y plan por pieza.'],
-        "precios": ["RD$1,800", "RD$6,500", "desde RD$45,000", "desde RD$38,000"],
+        "precios": ["US$30", "US$110", "desde US$750", "desde US$640"],
         "oferta": "Primera revisión con radiografía incluida",
     },
     {
@@ -54,8 +54,8 @@ MARCAS = [
 <circle cx="60" cy="60" r="27" fill="{c0}"/><path d="M45 47 H75 V56 H65 V78 H55 V56 H45 Z" fill="{c1}"/>""",
         "servicios": ["Cemento gris 42.5 kg", "Taladro percutor 650 W", "Pintura acrílica galón", "Tubería PVC 1/2\""],
         "descrip": ['Saco de 42.5 kg, tipo Portland.', 'Con maletín y 5 brocas.', 'Interior y exterior, 30 colores.', 'Tramo de 6 m, presión media.'],
-        "precios": ["RD$610", "RD$3,950", "RD$1,290", "RD$145"],
-        "oferta": "Entrega gratis en compras de RD$5,000",
+        "precios": ["US$10", "US$66", "US$21.50", "US$2.40"],
+        "oferta": "Entrega gratis en compras de US$85",
     },
     {
         "id": "cacao-samana", "nombre": "Cacao Samaná", "rubro": "Chocolate artesanal", "lugar": "Samaná",
@@ -69,7 +69,7 @@ MARCAS = [
 <path d="M56 18 C74 38 74 84 56 106 M56 18 C38 38 38 84 56 106" stroke="{c1}" stroke-width="1.5" fill="none" opacity=".8"/>""",
         "servicios": ["Barra 70 % cacao", "Barra con coco", "Nibs tostados", "Caja regalo de 6"],
         "descrip": ['Cacao de Samaná, poca azúcar.', 'Con coco tostado de la costa.', 'Para yogur, batidos y repostería.', 'Seis barras surtidas en caja.'],
-        "precios": ["RD$350", "RD$390", "RD$280", "RD$1,950"],
+        "precios": ["US$5.80", "US$6.50", "US$4.70", "US$32"],
         "oferta": "Visita la finca y haz tu propia barra",
     },
     {
@@ -96,7 +96,7 @@ MARCAS = [
 <path d="M10 62 H34 L44 34 L56 90 L68 24 L78 62 H110" stroke="{c1}" stroke-width="9" fill="none" stroke-linejoin="round" stroke-linecap="round"/>""",
         "servicios": ["Plan mensual", "Clases de spinning", "Entrenador personal", "Pase de día"],
         "descrip": ['Acceso libre de lunes a domingo.', 'Seis horarios al día.', 'Plan a tu medida, por sesión.', 'Entra hoy sin compromiso.'],
-        "precios": ["RD$2,900", "incluido", "RD$1,200 / sesión", "RD$450"],
+        "precios": ["US$48", "incluido", "US$20 / sesión", "US$7.50"],
         "oferta": "Primera semana gratis",
     },
     {
@@ -125,7 +125,7 @@ MARCAS = [
 <circle r="11" fill="{c1}"/><circle r="5" fill="{c2}"/></g>""",
         "servicios": ["Jabón de flor", "Aceite corporal", "Crema de manos", "Kit de regalo"],
         "descrip": ['Con flores de Bayahíbe y aceite de coco.', 'Piel suave sin sensación grasa.', 'Manteca de cacao y vitamina E.', 'Jabón, aceite y crema en caja.'],
-        "precios": ["RD$290", "RD$650", "RD$420", "RD$1,600"],
+        "precios": ["US$4.80", "US$11", "US$7", "US$27"],
         "oferta": "Kit de regalo con envío gratis",
     },
     {

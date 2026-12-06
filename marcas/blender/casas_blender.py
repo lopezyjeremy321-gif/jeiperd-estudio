@@ -1,0 +1,665 @@
+"""Una casa caribeña distinta por marca de demostración, al atardecer, para la serie «casas 3D» de la web.
+Paredes de repello con el color de la marca, tejas o zinc, galería, ventanas con luz cálida, palmas,
+piscina en algunas y el mar detrás. Texturas e iluminación de Poly Haven (CC0).
+Uso: blender -b --factory-startup -P casas_blender.py -- [id ...]      (PRUEBA=40 para vistas rápidas)"""
+import math
+import sys
+from pathlib import Path
+
+import bmesh
+import bpy
+from mathutils import Vector
+
+AQUI = Path(__file__).resolve().parent
+# reutiliza los ayudantes de productos_blender.py (sin ejecutar su main)
+_src = (AQUI / "productos_blender.py").read_text(encoding="utf-8").rsplit("\nmain()", 1)[0]
+_ns = {"__file__": str(AQUI / "productos_blender.py"), "__name__": "productos"}
+exec(compile(_src, "productos_blender.py", "exec"), _ns)
+hexrgb, roles, principled, objeto, render_cfg, MARCAS, SAL, ASSETS = (_ns[k] for k in ("hexrgb", "roles", "principled", "objeto", "render_cfg", "MARCAS", "SAL", "ASSETS"))
+
+# una variante por marca, en el orden de MARCAS
+VARIANTES = [
+    dict(pisos=1, W=13, D=8, techo="cuatro", tejado="tejas", piscina=True, palmas=3),
+    dict(pisos=2, W=10, D=8, techo="dos", tejado="zinc", piscina=False, palmas=2),
+    dict(pisos=1, W=11, D=7.5, techo="dos", tejado="tejas", piscina=False, palmas=2),
+    dict(pisos=2, W=12, D=8.5, techo="cuatro", tejado="zinc", piscina=True, palmas=2),
+    dict(pisos=1, W=12, D=8, techo="cuatro", tejado="zinc", piscina=False, palmas=3),
+    dict(pisos=2, W=11, D=9, techo="cuatro", tejado="tejas", piscina=True, palmas=3),
+    dict(pisos=1, W=14, D=8, techo="dos", tejado="zinc", piscina=True, palmas=2),
+    dict(pisos=2, W=13, D=9, techo="dos", tejado="tejas", piscina=True, palmas=3),
+    dict(pisos=1, W=10, D=7.5, techo="cuatro", tejado="tejas", piscina=False, palmas=2),
+    dict(pisos=2, W=10.5, D=8, techo="cuatro", tejado="zinc", piscina=True, palmas=3),
+]
+PISO = 3.1   # altura de cada nivel
+GAL = 2.6    # fondo de la galería
+
+
+def lin(h):
+    return hexrgb(h)[:3]
+
+
+def mezcla(a, b, t):
+    return tuple(x * (1 - t) + y * t for x, y in zip(a, b))
+
+
+def lum3(c):
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+
+
+def sat3(c):
+    return max(c) - min(c)
+
+
+# ---------- materiales ----------
+def mat_liso(nombre, color, rough=0.5, metal=0.0, emis=None, fuerza=0.0):
+    m = bpy.data.materials.new(nombre)
+    m.use_nodes = True
+    p = principled(m)
+    p.inputs["Base Color"].default_value = (*color, 1)
+    p.inputs["Roughness"].default_value = rough
+    p.inputs["Metallic"].default_value = metal
+    if emis:
+        p.inputs["Emission Color"].default_value = (*emis, 1)
+        p.inputs["Emission Strength"].default_value = fuerza
+    return m
+
+
+def coords_caja(nt, escala):
+    """Coordenadas de objeto (las mallas están en coordenadas del mundo) con proyección de caja."""
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (escala,) * 3
+    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    return mp.outputs["Vector"]
+
+
+def imagen(nt, vec, ruta, color=True):
+    t = nt.nodes.new("ShaderNodeTexImage")
+    t.image = bpy.data.images.load(str(ruta), check_existing=True)
+    if not color:
+        t.image.colorspace_settings.name = "Non-Color"
+    t.projection = "BOX"
+    t.projection_blend = 0.3
+    nt.links.new(vec, t.inputs["Vector"])
+    return t
+
+
+def mat_textura(nombre, carpeta, prefijo, escala, tinte=None, fuerza_tinte=0.9, relieve=0.5):
+    m = bpy.data.materials.new(nombre)
+    m.use_nodes = True
+    nt = m.node_tree
+    p = principled(m)
+    d = ASSETS / carpeta
+    vec = coords_caja(nt, escala)
+    dif = imagen(nt, vec, d / f"{prefijo}_diff.jpg")
+    if tinte:
+        bc = nt.nodes.new("ShaderNodeBrightContrast")
+        bc.inputs["Bright"].default_value = 0.25  # el repello es gris claro: se aclara para no apagar el color
+        nt.links.new(dif.outputs["Color"], bc.inputs["Color"])
+        tintado = nt.nodes.new("ShaderNodeMix")  # multiplica el tinte por la textura
+        tintado.data_type = "RGBA"
+        tintado.blend_type = "MULTIPLY"
+        tintado.inputs[0].default_value = fuerza_tinte
+        tintado.inputs[6].default_value = (*tinte, 1)   # A (color)
+        nt.links.new(bc.outputs["Color"], tintado.inputs[7])  # B (color)
+        nt.links.new(tintado.outputs[2], p.inputs["Base Color"])
+    else:
+        nt.links.new(dif.outputs["Color"], p.inputs["Base Color"])
+    ru = imagen(nt, vec, d / f"{prefijo}_rough.jpg", color=False)
+    nt.links.new(ru.outputs["Color"], p.inputs["Roughness"])
+    no = imagen(nt, vec, d / f"{prefijo}_nor.jpg", color=False)
+    nm = nt.nodes.new("ShaderNodeNormalMap")
+    nm.inputs["Strength"].default_value = relieve
+    nt.links.new(no.outputs["Color"], nm.inputs["Color"])
+    nt.links.new(nm.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def mat_persiana(nombre, color):
+    """Persiana de lamas: color liso con bandas en relieve."""
+    m = mat_liso(nombre, color, rough=0.45)
+    nt = m.node_tree
+    p = principled(m)
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Object"], sep.inputs["Vector"])
+    mul = nt.nodes.new("ShaderNodeMath")
+    mul.operation = "MULTIPLY"
+    mul.inputs[1].default_value = 14.0
+    nt.links.new(sep.outputs["Z"], mul.inputs[0])
+    fr = nt.nodes.new("ShaderNodeMath")
+    fr.operation = "FRACT"
+    nt.links.new(mul.outputs[0], fr.inputs[0])
+    bu = nt.nodes.new("ShaderNodeBump")
+    bu.inputs["Strength"].default_value = 0.6
+    nt.links.new(fr.outputs[0], bu.inputs["Height"])
+    nt.links.new(bu.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def mat_cesped():
+    m = bpy.data.materials.new("cesped")
+    m.use_nodes = True
+    nt = m.node_tree
+    p = principled(m)
+    ru = nt.nodes.new("ShaderNodeTexNoise")
+    ru.inputs["Scale"].default_value = 0.6
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = (0.06, 0.12, 0.02, 1)
+    ramp.color_ramp.elements[1].color = (0.13, 0.2, 0.045, 1)
+    nt.links.new(ru.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = 0.92
+    fino = nt.nodes.new("ShaderNodeTexNoise")
+    fino.inputs["Scale"].default_value = 60
+    bu = nt.nodes.new("ShaderNodeBump")
+    bu.inputs["Strength"].default_value = 0.4
+    nt.links.new(fino.outputs["Fac"], bu.inputs["Height"])
+    nt.links.new(bu.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def mat_agua():
+    m = bpy.data.materials.new("agua")
+    m.use_nodes = True
+    nt = m.node_tree
+    p = principled(m)
+    p.inputs["Base Color"].default_value = (0.04, 0.42, 0.48, 1)
+    p.inputs["Roughness"].default_value = 0.03
+    p.inputs["Transmission Weight"].default_value = 0.5
+    p.inputs["IOR"].default_value = 1.33
+    ola = nt.nodes.new("ShaderNodeTexNoise")
+    ola.inputs["Scale"].default_value = 1.8
+    bu = nt.nodes.new("ShaderNodeBump")
+    bu.inputs["Strength"].default_value = 0.08
+    nt.links.new(ola.outputs["Fac"], bu.inputs["Height"])
+    nt.links.new(bu.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def mat_hoja():
+    """Hoja de palma: los folíolos salen de un recorte con transparencia sobre la tira de la hoja."""
+    m = bpy.data.materials.new("hoja")
+    m.use_nodes = True
+    nt = m.node_tree
+    p = principled(m)
+    p.inputs["Base Color"].default_value = (0.05, 0.14, 0.03, 1)
+    p.inputs["Roughness"].default_value = 0.55
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+    uv = nt.nodes.new("ShaderNodeUVMap")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(uv.outputs["UV"], sep.inputs["Vector"])
+    centro = nt.nodes.new("ShaderNodeMath")
+    centro.operation = "SUBTRACT"
+    centro.inputs[1].default_value = 0.5
+    nt.links.new(sep.outputs["X"], centro.inputs[0])
+    absu = nt.nodes.new("ShaderNodeMath")
+    absu.operation = "ABSOLUTE"
+    nt.links.new(centro.outputs[0], absu.inputs[0])
+    a = nt.nodes.new("ShaderNodeMath")
+    a.operation = "MULTIPLY"
+    a.inputs[1].default_value = 7.0
+    nt.links.new(absu.outputs[0], a.inputs[0])
+    b = nt.nodes.new("ShaderNodeMath")
+    b.operation = "MULTIPLY_ADD"
+    b.inputs[1].default_value = 42.0
+    nt.links.new(sep.outputs["Y"], b.inputs[0])
+    nt.links.new(a.outputs[0], b.inputs[2])
+    fr = nt.nodes.new("ShaderNodeMath")
+    fr.operation = "FRACT"
+    nt.links.new(b.outputs[0], fr.inputs[0])
+    corte = nt.nodes.new("ShaderNodeMath")
+    corte.operation = "GREATER_THAN"
+    corte.inputs[1].default_value = 0.16
+    nt.links.new(fr.outputs[0], corte.inputs[0])
+    nervio = nt.nodes.new("ShaderNodeMath")  # el nervio central siempre se ve
+    nervio.operation = "LESS_THAN"
+    nervio.inputs[1].default_value = 0.035
+    nt.links.new(absu.outputs[0], nervio.inputs[0])
+    alfa = nt.nodes.new("ShaderNodeMath")
+    alfa.operation = "MAXIMUM"
+    nt.links.new(corte.outputs[0], alfa.inputs[0])
+    nt.links.new(nervio.outputs[0], alfa.inputs[1])
+    tr = nt.nodes.new("ShaderNodeBsdfTransparent")
+    mix = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(alfa.outputs[0], mix.inputs["Fac"])
+    nt.links.new(tr.outputs[0], mix.inputs[1])
+    nt.links.new(p.outputs[0], mix.inputs[2])
+    nt.links.new(mix.outputs[0], out.inputs["Surface"])
+    return m
+
+
+def mat_tronco():
+    m = mat_liso("tronco", (0.16, 0.11, 0.07), rough=0.85)
+    nt = m.node_tree
+    p = principled(m)
+    w = nt.nodes.new("ShaderNodeTexWave")
+    w.wave_type = "BANDS"
+    w.bands_direction = "Z"
+    w.inputs["Scale"].default_value = 9
+    w.inputs["Distortion"].default_value = 2
+    bu = nt.nodes.new("ShaderNodeBump")
+    bu.inputs["Strength"].default_value = 0.7
+    nt.links.new(w.outputs["Fac"], bu.inputs["Height"])
+    nt.links.new(bu.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+# ---------- geometría ----------
+def caja(nombre, c, s, mat):
+    """Caja de centro c y tamaño s, con los vértices en coordenadas del mundo (para las texturas de caja)."""
+    bm = bmesh.new()
+    bmesh.ops.create_cube(bm, size=1.0)
+    for v in bm.verts:
+        v.co = Vector((c[0] + v.co.x * s[0], c[1] + v.co.y * s[1], c[2] + v.co.z * s[2]))
+    me = bpy.data.meshes.new(nombre)
+    bm.to_mesh(me)
+    bm.free()
+    return objeto(nombre, me, mat, suave=False)
+
+
+def cilindro(nombre, c, r, h, mat, seg=24):
+    bm = bmesh.new()
+    bmesh.ops.create_cone(bm, cap_ends=True, segments=seg, radius1=r, radius2=r, depth=h)
+    for v in bm.verts:
+        v.co += Vector(c) + Vector((0, 0, h / 2))
+    me = bpy.data.meshes.new(nombre)
+    bm.to_mesh(me)
+    bm.free()
+    return objeto(nombre, me, mat)
+
+
+def techo(tipo, W, D, z0, o, alto, mat, mat_pared):
+    """Techo a cuatro aguas o a dos aguas, con alero o y grosor."""
+    x, y = W / 2 + o, D / 2 + o
+    bm = bmesh.new()
+    b = [bm.verts.new(v) for v in ((-x, -y, z0), (x, -y, z0), (x, y, z0), (-x, y, z0))]
+    if tipo == "cuatro":
+        rx = max(0.0, x - y)
+        r0, r1 = bm.verts.new((-rx, 0, z0 + alto)), bm.verts.new((rx, 0, z0 + alto))
+        if rx > 0:
+            bm.faces.new((b[0], b[1], r1, r0))
+            bm.faces.new((b[2], b[3], r0, r1))
+        else:
+            bm.verts.remove(r1)
+            r1 = r0
+            bm.faces.new((b[0], b[1], r0))
+            bm.faces.new((b[2], b[3], r0))
+        bm.faces.new((b[1], b[2], r1))
+        bm.faces.new((b[3], b[0], r0))
+    else:
+        r0, r1 = bm.verts.new((-x, 0, z0 + alto)), bm.verts.new((x, 0, z0 + alto))
+        bm.faces.new((b[0], b[1], r1, r0))
+        bm.faces.new((b[2], b[3], r0, r1))
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    me = bpy.data.meshes.new("techo")
+    bm.to_mesh(me)
+    bm.free()
+    ob = objeto("techo", me, mat, suave=False)
+    sol = ob.modifiers.new("grosor", "SOLIDIFY")
+    sol.thickness = 0.14
+    sol.offset = -1
+    if tipo == "dos":  # los hastiales, en la pared
+        for s in (-1, 1):
+            bm = bmesh.new()
+            xs = s * W / 2
+            vs = [bm.verts.new(v) for v in ((xs, -D / 2, z0), (xs, D / 2, z0), (xs, 0, z0 + alto * (D / 2) / y))]
+            bm.faces.new(vs)
+            me = bpy.data.meshes.new("hastial")
+            bm.to_mesh(me)
+            bm.free()
+            h = objeto("hastial", me, mat_pared, suave=False)
+            h.modifiers.new("g", "SOLIDIFY").thickness = 0.2
+    return ob
+
+
+def ventana(c, normal, w, h, mats, persianas=True):
+    """Ventana sobre la pared: vidrio con luz de dentro, marco y dos persianas abiertas. normal: 'y' (frente) o 'x' (lado)."""
+    vidrio, marco, persiana = mats
+    fx = normal == "y"
+    def C(dx, dz, dn=0.0):
+        return (c[0] + (dx if fx else -dn), c[1] + (-dn if fx else dx), c[2] + dz)
+    def S(sw, sh, sd):
+        return (sw, sd, sh) if fx else (sd, sw, sh)
+    caja("vidrio", C(0, 0, 0.02), S(w, h, 0.04), vidrio)
+    t = 0.09
+    for dz in (-h / 2, h / 2):
+        caja("marco", C(0, dz, 0.05), S(w + 2 * t, t, 0.1), marco)
+    for dx in (-w / 2, w / 2):
+        caja("marco", C(dx, 0, 0.05), S(t, h, 0.1), marco)
+    caja("cruz", C(0, 0, 0.05), S(0.05, h, 0.06), marco)
+    caja("alfeizar", C(0, -h / 2 - 0.08, 0.1), S(w + 0.35, 0.07, 0.2), marco)
+    if persianas:
+        for s in (-1, 1):
+            caja("persiana", C(s * (w / 2 + t + w / 4 + 0.03), 0, 0.04), S(w / 2, h + 0.05, 0.05), persiana)
+
+
+def palma(base, alto, inclin, giro, mats, n=11):
+    tronco, hoja = mats
+    cu = bpy.data.curves.new("tronco", "CURVE")
+    cu.dimensions = "3D"
+    cu.bevel_depth = 1.0
+    cu.bevel_resolution = 4
+    sp = cu.splines.new("POLY")
+    pts = 10
+    sp.points.add(pts - 1)
+    dx, dy = math.cos(giro), math.sin(giro)
+    for i in range(pts):
+        t = i / (pts - 1)
+        curva = inclin * alto * t ** 1.6
+        sp.points[i].co = (base[0] + dx * curva, base[1] + dy * curva, base[2] + alto * t, 1)
+        sp.points[i].radius = 0.2 - 0.08 * t
+    ob = bpy.data.objects.new("tronco", cu)
+    bpy.context.collection.objects.link(ob)
+    ob.data.materials.append(tronco)
+    top = Vector((base[0] + dx * inclin * alto, base[1] + dy * inclin * alto, base[2] + alto))
+    # copa: hojas en arco que caen
+    bm = bmesh.new()
+    uvl = bm.loops.layers.uv.new()
+    seg = 14
+    for k in range(n):
+        a = 2 * math.pi * k / n + 0.37 * math.sin(k * 2.3)
+        L = 2.5 + 0.5 * math.sin(k * 1.7)
+        sube = 0.5 + 0.35 * math.cos(k * 1.3)
+        d = Vector((math.cos(a), math.sin(a), 0))
+        lado = Vector((-math.sin(a), math.cos(a), 0))
+        filas = []
+        for j in range(seg + 1):
+            t = j / seg
+            eje = top + d * (L * t) + Vector((0, 0, sube * t * 2 - 1.9 * t * t))
+            ancho = 0.55 * math.sin(math.pi * min(1, t * 1.15)) + 0.03
+            filas.append([bm.verts.new(eje - lado * ancho + Vector((0, 0, -0.08 * ancho))),
+                          bm.verts.new(eje + Vector((0, 0, 0.04))),
+                          bm.verts.new(eje + lado * ancho + Vector((0, 0, -0.08 * ancho)))])
+        for j in range(seg):
+            for q in range(2):
+                f = bm.faces.new((filas[j][q], filas[j][q + 1], filas[j + 1][q + 1], filas[j + 1][q]))
+                for lp, (u, v) in zip(f.loops, ((q / 2, j / seg), ((q + 1) / 2, j / seg), ((q + 1) / 2, (j + 1) / seg), (q / 2, (j + 1) / seg))):
+                    lp[uvl].uv = (u, v)
+    me = bpy.data.meshes.new("copa")
+    bm.to_mesh(me)
+    bm.free()
+    objeto("copa", me, hoja)
+
+
+def arbusto(c, r, mat, semilla):
+    bm = bmesh.new()
+    bmesh.ops.create_icosphere(bm, subdivisions=3, radius=r)
+    for v in bm.verts:
+        ruido = 1 + 0.18 * math.sin(v.co.x * 7 + semilla) * math.cos(v.co.y * 6 - semilla) + 0.1 * math.sin(v.co.z * 9 + semilla * 2)
+        v.co = Vector((v.co.x * ruido, v.co.y * ruido, max(-r * 0.5, v.co.z * ruido * 0.8) + r * 0.5)) + Vector(c)
+    me = bpy.data.meshes.new("arbusto")
+    bm.to_mesh(me)
+    bm.free()
+    objeto("arbusto", me, mat)
+
+
+# ---------- mundo ----------
+def cielo():
+    """La luz viene del HDRI de atardecer; la cámara y los reflejos ven un cielo degradado limpio (sin la ciudad del HDRI)."""
+    w = bpy.data.worlds.new("cielo")
+    bpy.context.scene.world = w
+    w.use_nodes = True
+    nt = w.node_tree
+    bg = next(n for n in nt.nodes if n.type == "BACKGROUND")
+    out = next(n for n in nt.nodes if n.type == "OUTPUT_WORLD")
+    env = nt.nodes.new("ShaderNodeTexEnvironment")
+    env.image = bpy.data.images.load(str(ASSETS / "venice_sunset_2k.hdr"))
+    nt.links.new(env.outputs["Color"], bg.inputs["Color"])
+    bg.inputs["Strength"].default_value = 0.4
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(tc.outputs["Generated"], sep.inputs["Vector"])
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = -0.02
+    mr.inputs["From Max"].default_value = 0.65
+    nt.links.new(sep.outputs["Z"], mr.inputs["Value"])
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    el = ramp.color_ramp.elements
+    el[0].position, el[0].color = 0.0, (1.0, 0.42, 0.14, 1)
+    el[1].position, el[1].color = 1.0, (0.05, 0.08, 0.24, 1)
+    for pos, col in ((0.07, (0.95, 0.5, 0.32, 1)), (0.2, (0.62, 0.42, 0.55, 1)), (0.45, (0.18, 0.22, 0.48, 1))):
+        e = el.new(pos)
+        e.color = col
+    nt.links.new(mr.outputs["Result"], ramp.inputs["Fac"])
+    em = nt.nodes.new("ShaderNodeBackground")
+    em.inputs["Strength"].default_value = 1.0
+    nt.links.new(ramp.outputs["Color"], em.inputs["Color"])
+    lp = nt.nodes.new("ShaderNodeLightPath")
+    mx = nt.nodes.new("ShaderNodeMath")
+    mx.operation = "MAXIMUM"
+    nt.links.new(lp.outputs["Is Camera Ray"], mx.inputs[0])
+    nt.links.new(lp.outputs["Is Glossy Ray"], mx.inputs[1])
+    ms = nt.nodes.new("ShaderNodeMixShader")
+    nt.links.new(mx.outputs[0], ms.inputs["Fac"])
+    nt.links.new(bg.outputs[0], ms.inputs[1])
+    nt.links.new(em.outputs[0], ms.inputs[2])
+    nt.links.new(ms.outputs[0], out.inputs["Surface"])
+
+
+def sol():
+    l = bpy.data.lights.new("sol", "SUN")
+    l.energy = 5.0
+    l.angle = math.radians(1.5)
+    l.color = (1.0, 0.6, 0.35)
+    ob = bpy.data.objects.new("sol", l)
+    bpy.context.collection.objects.link(ob)
+    hacia = Vector((-0.62, -0.72, 0.2)).normalized()  # el sol bajo, por delante a la izquierda
+    ob.rotation_euler = (-hacia).to_track_quat("-Z", "Y").to_euler()
+
+
+def foco(c, energia=40):
+    l = bpy.data.lights.new("foco", "POINT")
+    l.energy = energia
+    l.color = (1.0, 0.68, 0.38)
+    l.shadow_soft_size = 0.15
+    ob = bpy.data.objects.new("foco", l)
+    bpy.context.collection.objects.link(ob)
+    ob.location = c
+
+
+# ---------- la casa ----------
+def casa(m, v):
+    r = roles(m)
+    cols = [lin(h) for _, h in m["colores"]]
+    vivo = max(cols, key=sat3)
+    blanco = (0.86, 0.83, 0.77)
+    pared_c = mezcla(vivo, (1, 1, 1), 0.45) if lum3(vivo) < 0.5 else vivo
+    persiana_c = lin(r["oscuro"]) if sat3(vivo) < 0.15 else vivo
+    if lum3(persiana_c) > 0.35:
+        persiana_c = lin(r["oscuro"])
+    pared = mat_textura("repello", "repello", "plastered_wall_04", 0.45, tinte=pared_c, relieve=0.35)
+    pared_base = mat_textura("zocalo", "repello", "plastered_wall_04", 0.45, tinte=mezcla(pared_c, (0, 0, 0), 0.35), relieve=0.35)
+    blanco_m = mat_liso("blanco", blanco, rough=0.4)
+    vidrio = mat_liso("vidrio", (0.02, 0.02, 0.02), rough=0.06, emis=(1.0, 0.48, 0.18), fuerza=0.9)
+    persiana = mat_persiana("persiana", persiana_c)
+    puerta_m = mat_persiana("puerta", lin(r["oscuro"]))
+    piso_m = mat_liso("losetas", (0.42, 0.16, 0.07), rough=0.6)
+    piedra = mat_liso("piedra", (0.62, 0.58, 0.5), rough=0.8)
+    if v["tejado"] == "tejas":
+        teja = mat_textura("tejas", "tejas", "roof_tiles_14", 0.5, relieve=0.8)
+    else:
+        teja = mat_liso("zinc", mezcla(lin(r["oscuro"]), (0.2, 0.2, 0.2), 0.3), rough=0.35, metal=0.6)
+        nt = teja.node_tree
+        w = nt.nodes.new("ShaderNodeTexWave")  # zinc ondulado
+        w.bands_direction = "X"
+        w.inputs["Scale"].default_value = 18
+        bu = nt.nodes.new("ShaderNodeBump")
+        bu.inputs["Strength"].default_value = 0.5
+        nt.links.new(w.outputs["Fac"], bu.inputs["Height"])
+        nt.links.new(bu.outputs["Normal"], principled(teja).inputs["Normal"])
+
+    W, D, n = v["W"], v["D"], v["pisos"]
+    H = PISO * n + 0.3
+    # cuerpo
+    caja("muros", (0, 0, H / 2), (W, D, H), pared)
+    caja("zocalo", (0, 0, 0.25), (W + 0.06, D + 0.06, 0.5), pared_base)
+    caja("cornisa", (0, 0, H - 0.12), (W + 0.16, D + 0.16, 0.24), blanco_m)
+    if n == 2:
+        caja("faja", (0, 0, PISO + 0.1), (W + 0.1, D + 0.1, 0.18), blanco_m)
+    for s in (-1, 1):  # esquinas marcadas
+        for t in (-1, 1):
+            caja("esquina", (s * (W / 2 - 0.12), t * (D / 2 - 0.12), H / 2), (0.3, 0.3, H), blanco_m)
+    techo(v["techo"], W, D, H, 0.7, D * (0.42 if v["techo"] == "cuatro" else 0.36), teja, pared)
+
+    # galería al frente
+    yf = -D / 2
+    caja("galeria", (0, yf - GAL / 2, 0.15), (W - 0.6, GAL, 0.3), piso_m)
+    for k in range(3):
+        caja("escalon", (0, yf - GAL - 0.2 - k * 0.3, 0.15 - k * 0.05), (2.4, 0.4, 0.3 - k * 0.1), piso_m)
+    alto_gal = PISO if n == 2 else H - 0.45
+    ncol = max(3, round((W - 0.6) / 2.6) + 1)
+    xs = [-(W - 1.2) / 2 + i * (W - 1.2) / (ncol - 1) for i in range(ncol)]
+    for x in xs:
+        cilindro("columna", (x, yf - GAL + 0.25, 0.3), 0.13, alto_gal - 0.3, blanco_m)
+        caja("capitel", (x, yf - GAL + 0.25, alto_gal - 0.05), (0.38, 0.38, 0.1), blanco_m)
+    caja("losa", (0, yf - GAL / 2, alto_gal + 0.1), (W - 0.4, GAL + 0.2, 0.22), blanco_m)
+    if n == 2:  # balcón con baranda
+        caja("pasamanos", (0, yf - GAL + 0.15, alto_gal + 1.15), (W - 0.5, 0.08, 0.06), blanco_m)
+        nb = int((W - 0.6) / 0.18)
+        for i in range(nb):
+            x = -(W - 0.6) / 2 + i * (W - 0.6) / (nb - 1)
+            caja("balaustre", (x, yf - GAL + 0.15, alto_gal + 0.68), (0.04, 0.04, 0.9), blanco_m)
+        for s in (-1, 1):
+            caja("pasamanos", (s * (W / 2 - 0.25), yf - GAL / 2, alto_gal + 1.15), (0.08, GAL, 0.06), blanco_m)
+    else:  # alero de la galería
+        caja("fascia", (0, yf - GAL - 0.05, alto_gal + 0.22), (W - 0.3, 0.06, 0.26), blanco_m)
+
+    # puerta principal
+    caja("puerta", (0, yf - 0.03, 0.3 + 1.25), (1.3, 0.06, 2.5), puerta_m)
+    caja("marco_puerta", (0, yf - 0.04, 0.3 + 2.62), (1.6, 0.08, 0.14), blanco_m)
+    caja("montante", (0, yf - 0.02, 0.3 + 2.9), (1.2, 0.04, 0.35), vidrio)
+    for s in (-1, 1):
+        caja("marco_puerta", (s * 0.73, yf - 0.04, 0.3 + 1.4), (0.14, 0.08, 2.8), blanco_m)
+        foco((s * 1.1, yf - 0.25, 0.3 + 2.4), 35)
+        cilindro("farol", (s * 1.1, yf - 0.1, 0.3 + 2.3), 0.07, 0.24, mat_liso("farol", (0.9, 0.8, 0.6), emis=(1, 0.7, 0.4), fuerza=6))
+
+    mats = (vidrio, blanco_m, persiana)
+    # ventanas del frente
+    vw, vh = 1.05, 1.55
+    nfr = max(2, int((W - 1.0) / 2.5))
+    for piso in range(n):
+        z = 0.3 + piso * PISO + 0.95 + vh / 2
+        pos = [-(W - 1.6) / 2 + i * (W - 1.6) / (nfr - 1) for i in range(nfr)]
+        for x in pos:
+            if piso == 0 and abs(x) < 1.6:
+                continue
+            ventana((x, yf, z), "y", vw if piso == 0 else vw, vh, mats)
+        if piso == 1:  # puerta al balcón
+            caja("puerta_balcon", (0, yf - 0.03, z - 0.2), (1.3, 0.05, 2.3), vidrio)
+            caja("marco_puerta", (0, yf - 0.05, z + 0.98), (1.55, 0.1, 0.12), blanco_m)
+    # ventanas del lado que ve la cámara (x negativo)
+    nl = max(2, int((D - 1.5) / 2.6))
+    for piso in range(n):
+        z = 0.3 + piso * PISO + 0.95 + vh / 2
+        for i in range(nl):
+            y = -(D - 2.2) / 2 + i * (D - 2.2) / (nl - 1)
+            ventana((-W / 2, y, z), "x", vw, vh, mats)
+    return H, r
+
+
+def entorno(m, v, H, r, i):
+    W, D = v["W"], v["D"]
+    cesped = mat_cesped()
+    suelo = caja("suelo", (0, 60, -0.15), (400, 220, 0.3), cesped)
+    piedra = mat_liso("piedra", (0.62, 0.58, 0.5), rough=0.8)
+    yf = -D / 2 - GAL
+    # camino de lajas
+    for k in range(7):
+        caja("laja", (0.15 * math.sin(k), yf - 1.0 - k * 1.0, 0.01), (1.1, 0.7, 0.04), piedra)
+    if v["piscina"]:
+        px, py, pw, pd = -W * 0.18, yf - 4.6, 7.0, 3.2
+        hueco = caja("hueco", (px, py, -0.6), (pw, pd, 1.6), cesped)
+        bo = suelo.modifiers.new("piscina", "BOOLEAN")
+        bo.operation = "DIFFERENCE"
+        bo.object = hueco
+        bo.solver = "EXACT"
+        hueco.hide_render = True
+        caja("fondo", (px, py, -1.25), (pw, pd, 0.1), mat_liso("azulejo", (0.08, 0.5, 0.55), rough=0.3))
+        for s in (-1, 1):
+            caja("pared_pisc", (px + s * pw / 2, py, -0.65), (0.05, pd, 1.3), mat_liso("azulejo", (0.08, 0.5, 0.55), rough=0.3))
+            caja("pared_pisc", (px, py + s * pd / 2, -0.65), (pw, 0.05, 1.3), mat_liso("azulejo", (0.08, 0.5, 0.55), rough=0.3))
+        caja("agua", (px, py, -0.12), (pw, pd, 0.02), mat_agua())
+        for s in (-1, 1):  # borde de piedra
+            caja("borde", (px + s * (pw / 2 + 0.2), py, 0.03), (0.4, pd + 0.8, 0.06), piedra)
+            caja("borde", (px, py + s * (pd / 2 + 0.2), 0.03), (pw, 0.4, 0.06), piedra)
+        caja("terraza", (px, py + pd / 2 + 0.9, 0.03), (pw + 0.8, 1.4, 0.06), piedra)
+        for k in (-1, 1):  # tumbonas
+            tx = px + k * 1.4
+            caja("tumbona", (tx, py + pd / 2 + 0.9, 0.3), (0.7, 1.4, 0.08), mat_liso("tela", lin(r["claro"]), rough=0.7))
+            caja("respaldo", (tx, py + pd / 2 + 1.45, 0.5), (0.7, 0.1, 0.45), mat_liso("tela", lin(r["claro"]), rough=0.7))
+    # plantas delante de la casa
+    verde = mat_liso("verde", (0.03, 0.09, 0.02), rough=0.7)
+    flor = mat_liso("buganvilla", (0.03, 0.09, 0.02), rough=0.7)  # verde salpicado de flores
+    nt = flor.node_tree
+    ru = nt.nodes.new("ShaderNodeTexNoise")
+    ru.inputs["Scale"].default_value = 9
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].position, ramp.color_ramp.elements[0].color = 0.52, (0.03, 0.09, 0.02, 1)
+    ramp.color_ramp.elements[1].position, ramp.color_ramp.elements[1].color = 0.56, (0.42, 0.02, 0.17, 1)
+    nt.links.new(ru.outputs["Fac"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], principled(flor).inputs["Base Color"])
+    for k in range(int(W / 1.4)):
+        x = -W / 2 + 0.7 + k * 1.4
+        if abs(x) < 1.6:
+            continue
+        arbusto((x, yf - 0.6, 0.0), 0.55, flor if (k + i) % 3 == 0 else verde, k + i)
+    for k in range(int(D / 1.6)):
+        arbusto((-W / 2 - 0.7, -D / 2 + 0.8 + k * 1.6, 0), 0.6, verde if k % 2 else flor, k * 3 + i)
+    # muro bajo al frente con portón, del color de la casa
+    ym = yf - (8.2 if v["piscina"] else 5.5)
+    muro = mat_textura("muro", "repello", "plastered_wall_04", 0.45, tinte=mezcla(lin(r["claro"]), (0.9, 0.85, 0.75), 0.5), relieve=0.35)
+    for s in (-1, 1):
+        x0, x1 = s * 1.3, s * (W / 2 + 3)
+        caja("muro", ((x0 + x1) / 2, ym, 0.45), (abs(x1 - x0), 0.25, 0.9), muro)
+        caja("pilar", (s * 1.3, ym, 0.7), (0.45, 0.45, 1.4), muro)
+        caja("remate", (s * 1.3, ym, 1.45), (0.55, 0.55, 0.1), mat_liso("blanco", (0.86, 0.83, 0.77), rough=0.4))
+        cilindro("farol", (s * 1.3, ym, 1.5), 0.09, 0.28, mat_liso("farol", (0.9, 0.8, 0.6), emis=(1, 0.6, 0.3), fuerza=5))
+        foco((s * 1.3, ym - 0.2, 1.7), 20)
+    for k in range(int((W + 4) / 1.1)):  # seto por dentro del muro
+        x = -(W / 2 + 2.5) + k * 1.1
+        if abs(x) > 1.9:
+            arbusto((x, ym + 0.7, 0), 0.5, verde, k * 7 + i)
+    mats = (mat_tronco(), mat_hoja())
+    sitios = [((-W / 2 - 2.2, yf - 0.8, 0), 7.5, 0.16, math.radians(200)),
+              ((W / 2 + 1.6, -D / 2 + 1.0, 0), 9.0, 0.12, math.radians(-20)),
+              ((W / 2 - 1.0, D / 2 + 2.6, 0), 10.5, 0.1, math.radians(60))]
+    for base, alto, inc, gi in sitios[: v["palmas"]]:
+        palma(base, alto, inc, gi + i * 0.3, mats)
+
+
+def camara_casa(v, H):
+    W, D = v["W"], v["D"]
+    c = bpy.data.cameras.new("cam")
+    c.lens = 28
+    ob = bpy.data.objects.new("cam", c)
+    bpy.context.collection.objects.link(ob)
+    dist = max(W, D) * 1.1 + 8 + (3 if v["piscina"] else 0)
+    ang = math.radians(-34)
+    ob.location = (dist * math.sin(ang), -dist * math.cos(ang) - D / 2, 5.2)
+    objetivo = Vector((0.4, -D / 2 - (2.5 if v["piscina"] else 1.5), H * 0.22))
+    ob.rotation_euler = (objetivo - ob.location).to_track_quat("-Z", "Y").to_euler()
+    c.shift_y = 0.04
+    bpy.context.scene.camera = ob
+
+
+def main():
+    args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    for i, m in enumerate(MARCAS):
+        if args and m["id"] not in args:
+            continue
+        bpy.ops.wm.read_factory_settings(use_empty=True)
+        v = VARIANTES[i % len(VARIANTES)]
+        cielo()
+        sol()
+        H, r = casa(m, v)
+        entorno(m, v, H, r, i)
+        camara_casa(v, H)
+        render_cfg(1600, 1000, 128)
+        bpy.context.scene.view_settings.exposure = 0.3
+        bpy.context.scene.render.filepath = str(SAL / m["id"] / "casa.png")
+        bpy.ops.render.render(write_still=True)
+        print("LISTO", m["id"], "casa", flush=True)
+
+
+main()
