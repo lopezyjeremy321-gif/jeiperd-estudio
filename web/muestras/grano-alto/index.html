@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grano Alto, café de altura (landing de muestra) | Estudio Jeiperd</title>
+<meta name="description" content="Landing de muestra hecha por Estudio Jeiperd para Grano Alto, una marca de café inventada para la demo.">
+<meta name="robots" content="noindex, follow">
+<link rel="canonical" href="https://jeiperd-estudio.vercel.app/muestras/grano-alto/">
+<meta name="theme-color" content="#1a100c">
+<link rel="icon" href="/muestras/grano-alto/icono.svg" type="image/svg+xml">
+<link rel="preload" href="/muestras/grano-alto/fuentes/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/muestras/grano-alto/fuentes/dmsans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/muestras/grano-alto/grano.css">
+<script src="/muestras/grano-alto/grano.js" defer></script>
+<script type="module" src="/js/model-viewer.min.js"></script>
+</head>
+<body>
+<a class="g-saltar" href="#inicio">Saltar al contenido</a>
+<aside class="g-aviso" aria-label="Aviso">Landing de muestra hecha por <a href="/webs-y-landings/">Estudio Jeiperd</a>. Grano Alto es una marca inventada para la demo.</aside>
+<header class="g-cab">
+  <a class="g-logo" href="#inicio"><img src="/muestras/grano-alto/icono.svg" alt="" width="34" height="34"><span>Grano Alto</span></a>
+  <nav aria-label="Secciones">
+    <a href="#carta">Carta</a>
+    <a href="#ruta">Del grano a la taza</a>
+    <a href="#origen">Origen</a>
+  </nav>
+  <a class="g-btn g-btn--chico" href="#bolsa" data-iman>Pide tu café</a>
+</header>
+
+<main id="inicio">
+  <section class="g-heroe" data-heroe>
+    <div class="g-heroe__halo" aria-hidden="true"></div>
+    <p class="g-eti g-sube">Café de altura, tostado cada mañana</p>
+    <h1 class="g-heroe__h1">
+      <span class="g-linea"><span>Del monte</span></span>
+      <span class="g-linea g-linea--it"><span>a tu taza,</span></span>
+      <span class="g-linea"><span>recién tostado</span></span>
+    </h1>
+    <div class="g-heroe__vaso">
+      <model-viewer class="g-vaso" src="/3d/vaso-12oz.glb" alt="Vaso de Grano Alto en 3D, gira solo al bajar la página" camera-controls disable-zoom interaction-prompt="none" field-of-view="24deg" camera-orbit="0deg 78deg auto" shadow-intensity="1.2" shadow-softness="0.9" exposure="1.1" touch-action="pan-y" data-vaso></model-viewer>
+      <div class="g-sombra" aria-hidden="true"></div>
+    </div>
+    <div class="g-heroe__pie g-sube">
+      <p>Granos 100 % arábica de fincas familiares de Jarabacoa, tostados en lotes pequeños.</p>
+      <div class="g-acciones">
+        <a class="g-btn" href="#carta" data-iman>Ver la carta</a>
+        <a class="g-btn g-btn--linea" href="#ruta">Cómo lo hacemos</a>
+      </div>
+    </div>
+    <p class="g-baja" aria-hidden="true">Baja</p>
+  </section>
+
+  <div class="g-cinta" aria-hidden="true">
+    <div class="g-cinta__pista">
+      <span>Cacao</span><span>Panela</span><span>Caramelo</span><span>Naranja</span><span>Nuez</span><span>Cacao</span><span>Panela</span><span>Caramelo</span><span>Naranja</span><span>Nuez</span>
+    </div>
+  </div>
+
+  <section class="g-cifras" aria-label="Grano Alto en cifras">
+    <div><p class="g-cifra"><span data-contar="1200">1.200</span><small>m</small></p><p>de altura en la Cordillera Central</p></div>
+    <div><p class="g-cifra"><span data-contar="100">100</span><small>%</small></p><p>arábica de fincas familiares</p></div>
+    <div><p class="g-cifra"><span data-contar="48">48</span><small>h</small></p><p>del tostador a tu taza</p></div>
+  </section>
+
+  <section class="g-carta" id="carta">
+    <div class="g-titulo">
+      <p class="g-eti">Nuestra carta</p>
+      <h2 data-palabras>Tres favoritos de la casa</h2>
+    </div>
+    <div class="g-carta__grid">
+      <article class="g-plato" data-inclina>
+        <div class="g-plato__medio">
+          <img src="/media/anuncio-espresso.webp" alt="Espresso Volcán servido en taza" loading="lazy" width="720" height="1280">
+          <video src="/media/muro-anuncio-espresso.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <div class="g-plato__txt">
+          <p class="g-eti">Caliente</p>
+          <h3>Espresso Volcán</h3>
+          <p>Intenso y redondo, con notas de cacao y panela.</p>
+          <p class="g-precio">RD$150</p>
+        </div>
+      </article>
+      <article class="g-plato" data-inclina>
+        <div class="g-plato__medio">
+          <img src="/media/anuncio-capuchino.webp" alt="Capuchino Nube con espuma" loading="lazy" width="720" height="1280">
+          <video src="/media/muro-anuncio-capuchino.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <div class="g-plato__txt">
+          <p class="g-eti">Con leche</p>
+          <h3>Capuchino Nube</h3>
+          <p>Espresso de altura con leche y una espuma suave como nube.</p>
+          <p class="g-precio">RD$190</p>
+        </div>
+      </article>
+      <article class="g-plato" data-inclina>
+        <div class="g-plato__medio">
+          <img src="/media/anuncio-cold-brew.webp" alt="Cold Brew Cumbre con hielo" loading="lazy" width="720" height="1280">
+          <video src="/media/muro-anuncio-cold-brew.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <div class="g-plato__txt">
+          <p class="g-eti">Frío</p>
+          <h3>Cold Brew Cumbre</h3>
+          <p>Infusionado en frío 18 horas. Suave, dulce y refrescante.</p>
+          <p class="g-precio">RD$220</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="g-ruta" id="ruta" aria-labelledby="ruta-t">
+    <div class="g-ruta__fija">
+      <div class="g-ruta__cab">
+        <p class="g-eti">Del grano a la taza</p>
+        <h2 id="ruta-t">Cuatro pasos, ningún atajo</h2>
+      </div>
+      <ol class="g-ruta__pista">
+        <li class="g-paso">
+          <img src="/media/despues-granos.webp" alt="Granos de café tostados junto a una taza" loading="lazy" width="1000" height="1137">
+          <div><span class="g-paso__n">01</span><h3>Cultivo</h3><p>Fincas familiares de La Vega, a 1.200 m. El aire fresco madura el grano despacio.</p></div>
+        </li>
+        <li class="g-paso">
+          <img src="/media/foto-4x5-1.webp" alt="Café recién servido sobre la mesa" loading="lazy" width="800" height="1000">
+          <div><span class="g-paso__n">02</span><h3>Selección</h3><p>Escogemos el grano a mano y apartamos el que no da la talla.</p></div>
+        </li>
+        <li class="g-paso">
+          <img src="/media/foto-4x5-2.webp" alt="Taza de café negro con granos alrededor" loading="lazy" width="800" height="1000">
+          <div><span class="g-paso__n">03</span><h3>Tueste</h3><p>Lotes pequeños cada mañana, para que el dulzor natural no se pierda.</p></div>
+        </li>
+        <li class="g-paso">
+          <img src="/media/foto-4x5-3.webp" alt="Café servido listo para tomar" loading="lazy" width="800" height="1000">
+          <div><span class="g-paso__n">04</span><h3>Taza</h3><p>En 48 horas pasa del tostador a tu mano, con el aroma intacto.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="g-origen" id="origen">
+    <div class="g-origen__foto" aria-hidden="true"><img src="/media/despues-granos.webp" alt="" loading="lazy" width="1000" height="1137"></div>
+    <div class="g-origen__txt">
+      <p class="g-eti">Nuestro origen</p>
+      <h2 data-palabras>Nacido en las montañas de Jarabacoa</h2>
+      <p>Trabajamos con fincas familiares de La Vega. El aire fresco de la Cordillera Central le da al grano su dulzor natural; nosotros lo seleccionamos a mano y lo tostamos en lotes pequeños.</p>
+    </div>
+  </section>
+
+  <section class="g-bolsa" id="bolsa" data-luz>
+    <div class="g-bolsa__txt">
+      <p class="g-eti">Para preparar en casa</p>
+      <h2>Bolsa 340 g <em>Origen Jarabacoa</em></h2>
+      <p class="g-bolsa__precio">RD$750</p>
+      <a class="g-btn g-btn--grande" href="#bolsa" data-iman>Comprar bolsa</a>
+      <p class="g-nota">Botón de muestra: en la web real lleva a tu WhatsApp o a tu tienda.</p>
+    </div>
+    <div class="g-bolsa__vaso">
+      <img class="g-bolsa__foto" src="/media/vaso.webp" alt="Vaso de 12 oz de Grano Alto" width="1000" height="1000" loading="lazy" decoding="async" data-inclina>
+    </div>
+  </section>
+</main>
+
+<footer class="g-pie">
+  <p class="g-pie__marca">Grano Alto</p>
+  <p>Marca inventada para mostrar lo que hacemos. Esta landing la diseñó y programó <a href="/webs-y-landings/">Estudio Jeiperd</a>, desde Santo Domingo.</p>
+  <a class="g-btn g-btn--linea" href="/webs-y-landings/">Quiero una así</a>
+</footer>
+</body>
+</html>

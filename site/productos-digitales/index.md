@@ -3,7 +3,7 @@ title: "Productos digitales: plantillas, overlays y LUTs | Estudio Jeiperd"
 description: "Plantillas PSD, overlays animados para directos, LUTs, kits de logos, modelos 3D y assets para Godot de Estudio Jeiperd. En preparación: pide aviso."
 url: "https://jeiperd-estudio.vercel.app/productos-digitales/"
 lang: "es"
-updated: "2026-12-05"
+updated: "2026-12-06"
 ---
 
 # Productos digitales

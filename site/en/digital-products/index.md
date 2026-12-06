@@ -3,7 +3,7 @@ title: "Digital products: templates, overlays and LUTs | Estudio Jeiperd"
 description: "PSD templates, animated stream overlays, LUTs, logo kits, 3D models and Godot assets from Estudio Jeiperd. In preparation: ask to be notified."
 url: "https://jeiperd-estudio.vercel.app/en/digital-products/"
 lang: "en"
-updated: "2026-12-05"
+updated: "2026-12-06"
 ---
 
 # Digital products

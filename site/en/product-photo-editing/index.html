@@ -9,10 +9,12 @@
 <link rel="alternate" hreflang="es" href="https://jeiperd-estudio.vercel.app/fotos-de-producto/">
 <link rel="alternate" hreflang="en" href="https://jeiperd-estudio.vercel.app/en/product-photo-editing/">
 <link rel="alternate" hreflang="x-default" href="https://jeiperd-estudio.vercel.app/fotos-de-producto/">
-<meta name="theme-color" content="#0b1026">
+<meta name="theme-color" content="#f6f1e7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/mona-sans-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<script src="/js/site.js" defer></script>
 <link rel="stylesheet" href="/seo-faq.css">
 <script type="application/ld+json" id="seo-faq">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do you do the photo shoot?", "acceptedAnswer": {"@type": "Answer", "text": "No. We edit the photos you already have; if you have none, we tell you how to take them with your phone."}}, {"@type": "Question", "name": "Which formats do you deliver?", "acceptedAnswer": {"@type": "Answer", "text": "4:5 JPG for the feed, 9:16 JPG for stories and a background-free PNG for your store or catalogue."}}, {"@type": "Question", "name": "What if I have more than 50 photos?", "acceptedAnswer": {"@type": "Answer", "text": "We quote per batch; the price per photo drops as the count goes up."}}]}</script>
 <meta property="og:title" content="Batch product photo editing | Estudio Jeiperd">
@@ -22,13 +24,15 @@
 <meta property="og:locale" content="en_US">
 <meta property="og:image" content="https://jeiperd-estudio.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json" id="seo-jsonld">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://jeiperdsolutions.com/#org", "name": "Jeiperd Solutions", "url": "https://jeiperdsolutions.com/", "email": "jeremy@jeiperdservices.com", "founder": {"@type": "Person", "name": "Jeremy López"}, "availableLanguage": ["es", "en"], "logo": "https://jeiperdsolutions.com/img/logo-512.png", "sameAs": ["https://www.instagram.com/jeiperdsolutions/", "https://www.facebook.com/Jeiperdsolutions", "https://github.com/lopezyjeremy321-gif", "https://contra.com/jeremy_lopez_fjmg9qks", "https://www.upwork.com/freelancers/~01bc45488b89bdf9de"]}, {"@type": "WebPage", "@id": "https://jeiperd-estudio.vercel.app/en/product-photo-editing/#pagina", "url": "https://jeiperd-estudio.vercel.app/en/product-photo-editing/", "name": "Batch product photo editing | Estudio Jeiperd", "description": "Batch product photo editing with your brand's look, 4:5 and 9:16 crops and a background-free version for your store and social. From US$5 a photo.", "inLanguage": "en", "publisher": {"@id": "https://jeiperdsolutions.com/#org"}, "author": {"@type": "Person", "name": "Jeremy López", "url": "https://jeiperd-servicios.vercel.app/"}, "dateModified": "2026-12-05"}]}</script>
+<script type="application/ld+json" id="seo-jsonld">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://jeiperdsolutions.com/#org", "name": "Jeiperd Solutions", "url": "https://jeiperdsolutions.com/", "email": "jeremy@jeiperdservices.com", "founder": {"@type": "Person", "name": "Jeremy López"}, "availableLanguage": ["es", "en"], "logo": "https://jeiperdsolutions.com/img/logo-512.png", "sameAs": ["https://www.instagram.com/jeiperdsolutions/", "https://www.facebook.com/Jeiperdsolutions", "https://github.com/lopezyjeremy321-gif", "https://contra.com/jeremy_lopez_fjmg9qks", "https://www.upwork.com/freelancers/~01bc45488b89bdf9de"]}, {"@type": "WebPage", "@id": "https://jeiperd-estudio.vercel.app/en/product-photo-editing/#pagina", "url": "https://jeiperd-estudio.vercel.app/en/product-photo-editing/", "name": "Batch product photo editing | Estudio Jeiperd", "description": "Batch product photo editing with your brand's look, 4:5 and 9:16 crops and a background-free version for your store and social. From US$5 a photo.", "inLanguage": "en", "publisher": {"@id": "https://jeiperdsolutions.com/#org"}, "author": {"@type": "Person", "name": "Jeremy López", "url": "https://jeiperd-servicios.vercel.app/"}, "dateModified": "2026-12-06"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json" id="seo-breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://jeiperd-estudio.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Batch product photo editing", "item": "https://jeiperd-estudio.vercel.app/en/product-photo-editing/"}]}</script>
 <link rel="alternate" type="text/markdown" href="index.md">
 </head>
 <body>
 <a class="saltar" href="#main">Skip to content</a>
+<div class="progreso" aria-hidden="true"></div>
+<div class="grano" aria-hidden="true"></div>
 <header class="masthead">
 <div class="container masthead__bar">
 <nav class="masthead__links" aria-label="Sections"><a href="/en/#servicios">Services</a><a href="/en/#trabajo">Work</a><a href="/en/digital-products/">Products</a></nav>
@@ -37,21 +41,29 @@
 </div>
 </header>
 <main id="main">
-<section class="hero hero--servicio container" aria-labelledby="h-hero">
+<section class="hero hero--servicio tono--mango" data-luz aria-labelledby="h-hero">
+<div class="hero__aura" aria-hidden="true"></div>
+<div class="container hero__grid">
+<div class="hero__texto">
 <p class="miga"><a href="/en/#servicios">Services</a></p>
-<h1 id="h-hero" class="settle">All your photos, one look</h1>
+<h1 id="h-hero" data-letras>All your photos, one look</h1>
 <p class="lead">Send phone photos and get back an even catalogue, ready to sell.</p>
-<p class="acciones"><a class="btn btn--primary" href="https://wa.me/18094058523?text=Hi%2C%20I%27m%20interested%20in%3A%20Batch%20product%20photos" rel="noopener">Message us on WhatsApp</a><a class="btn btn--secondary" href="#precios">See prices</a></p>
+<p class="acciones"><a class="btn btn--primary" href="https://wa.me/18094058523?text=Hi%2C%20I%27m%20interested%20in%3A%20Batch%20product%20photos" rel="noopener"><span>Message us on WhatsApp</span></a><a class="btn btn--secondary" href="#precios">See prices</a></p>
+</div>
+<div class="hero__pieza" data-inclina><img src="/media/fotos-antes-despues.webp" width="1400" height="805" alt="" fetchpriority="high"><span class="tarjeta__brillo" aria-hidden="true"></span></div>
+</div>
 </section>
+<div class="cinta" aria-hidden="true"><ul class="cinta__pista"><li>Monthly social content</li><li>Podcast and stream clips</li><li>Brand kit</li><li>Ad variants</li><li>Batch product photos</li><li>360° product video</li><li>3D house walkthroughs</li><li>Websites and landing pages</li><li>Print, PDF and EPUB</li><li>Ad and podcast audio</li><li>Monthly social content</li><li>Podcast and stream clips</li><li>Brand kit</li><li>Ad variants</li><li>Batch product photos</li><li>360° product video</li><li>3D house walkthroughs</li><li>Websites and landing pages</li><li>Print, PDF and EPUB</li><li>Ad and podcast audio</li></ul></div>
 <section class="container seccion muestra" aria-labelledby="h-muestra">
-<h2 id="h-muestra">The sample</h2>
+<h2 id="h-muestra" class="titular">The sample</h2>
 <p class="lead">Public-domain coffee photos edited with Grano Alto&#x27;s warm look. Original on the left, result on the right.</p>
-<div class="muestra__piezas"><figure class="pieza"><img src="/media/fotos-antes-despues.webp" width="1400" height="805" alt="Coffee cup photo before and after the colour grade" loading="lazy" decoding="async"><figcaption>Coffee cup photo before and after the colour grade</figcaption></figure><figure class="pieza"><img src="/media/foto-4x5-1.webp" width="800" height="1000" alt="Cappuccino cup on a white table, 4:5 crop" loading="lazy" decoding="async"><figcaption>Cappuccino cup on a white table, 4:5 crop</figcaption></figure><figure class="pieza"><img src="/media/foto-4x5-2.webp" width="800" height="1000" alt="Coffee beans around a cup, 4:5 crop" loading="lazy" decoding="async"><figcaption>Coffee beans around a cup, 4:5 crop</figcaption></figure></div>
+<div class="muestra__piezas"><div class="muestra__celda" data-inclina><figure class="pieza"><img src="/media/fotos-antes-despues.webp" width="1400" height="805" alt="Coffee cup photo before and after the colour grade" loading="lazy" decoding="async"><figcaption>Coffee cup photo before and after the colour grade</figcaption></figure></div><div class="muestra__celda" data-inclina><figure class="pieza"><img src="/media/foto-4x5-1.webp" width="800" height="1000" alt="Cappuccino cup on a white table, 4:5 crop" loading="lazy" decoding="async"><figcaption>Cappuccino cup on a white table, 4:5 crop</figcaption></figure></div><div class="muestra__celda" data-inclina><figure class="pieza"><img src="/media/foto-4x5-2.webp" width="800" height="1000" alt="Coffee beans around a cup, 4:5 crop" loading="lazy" decoding="async"><figcaption>Coffee beans around a cup, 4:5 crop</figcaption></figure></div></div>
 </section>
+<section class="container seccion compara-sec" aria-labelledby="h-compara"><div><h2 id="h-compara" class="titular">Drag the line</h2><p class="lead">The same photo before and after the brand's colour grade.</p></div><figure class="compara"><img class="compara__antes" src="/media/antes-granos.webp" width="1000" height="1137" alt="Before" loading="lazy" decoding="async"><img class="compara__despues" src="/media/despues-granos.webp" width="1000" height="1137" alt="After" loading="lazy" decoding="async"><span class="compara__et compara__et--a" aria-hidden="true">Before</span><span class="compara__et compara__et--d" aria-hidden="true">After</span><input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after"></figure></section>
 <section class="banda" id="precios" aria-labelledby="h-precios">
 <div class="container precios">
 <h2 id="h-precios" class="visually-hidden">Prices</h2>
-<p class="cifra"><span class="cifra__num">US$5</span><span class="cifra__unidad">per photo</span></p>
+<p class="cifra"><span class="cifra__num">US$<span data-contar="5">5</span></span><span class="cifra__unidad">per photo</span></p>
 <table class="tabla">
 <caption class="visually-hidden">Prices: Batch product photos</caption>
 <thead><tr><th scope="col">Package</th><th scope="col">Includes</th><th scope="col">Price</th></tr></thead>
@@ -61,10 +73,10 @@
 </div>
 </section>
 <section class="container seccion" aria-labelledby="h-pasos">
-<h2 id="h-pasos">How we work</h2>
+<h2 id="h-pasos" class="titular">How we work</h2>
 <ol class="pasos"><li>Send the photos as they are, from a phone or camera.</li><li>We propose the look on 3 test photos.</li><li>Once approved, we apply it to the whole batch.</li><li>You get each photo in its three formats, neatly named.</li></ol>
 </section>
-<section class="cierre container" id="contacto" aria-labelledby="h-contacto">
+<div class="cierre-caja tono--flamboyan"><section class="cierre container" id="contacto" aria-labelledby="h-contacto">
 <h2 id="h-contacto">Shall we talk?</h2>
 <p class="lead">We reply on WhatsApp or by email, in Spanish or English.</p>
 <ul class="cierre__datos">
@@ -73,7 +85,7 @@
 <li><a href="https://cal.com/viralclip-studio/15min" rel="noopener">Book 15 minutes</a></li>
 <li>WhatsApp +1 809 405 8523</li>
 </ul>
-</section>
+</section></div>
 <nav class="container otros" aria-labelledby="h-otros"><h2 id="h-otros">Other services</h2><ul><li><a href="/en/monthly-social-content/">Monthly social content</a></li><li><a href="/en/podcast-stream-clips/">Podcast and stream clips</a></li><li><a href="/en/brand-kit/">Brand kit</a></li><li><a href="/en/ad-variants/">Ad variants</a></li><li><a href="/en/360-product-video/">360° product video</a></li><li><a href="/en/3d-house-walkthroughs/">3D house walkthroughs</a></li><li><a href="/en/websites-and-landing-pages/">Websites and landing pages</a></li><li><a href="/en/print-pdf-epub/">Print, PDF and EPUB</a></li><li><a href="/en/ad-and-podcast-audio/">Ad and podcast audio</a></li></ul></nav>
 <!--seo-faq--><section class="seo-faq" aria-labelledby="seo-faq-t">
 <h2 id="seo-faq-t">Frequently asked questions</h2>
@@ -88,6 +100,6 @@
 <p class="pie__texto">Estudio Jeiperd is the creative studio of Jeiperd Solutions, run by Jeremy López in the Dominican Republic. Grano Alto is a brand invented to show the work: the coffee photos are public domain (Wikimedia Commons, CC0) and the music is by HoliznaCC0 (CC0). Payments are processed by Creem.</p>
 <p class="pie__links"><a href="/privacidad/">Privacy</a> <a href="/terminos/">Terms</a> <a href="mailto:jeremy@jeiperdservices.com">jeremy@jeiperdservices.com</a></p>
 </div>
-<p class="seo-red"><a href="https://jeiperd-servicios.vercel.app/all-services/">All services from Jeiperd Solutions</a></p><p class="seo-act">Updated 2026-12-05. By Jeremy López, Jeiperd Solutions</p></footer>
+<p class="seo-red"><a href="https://jeiperd-servicios.vercel.app/all-services/">All services from Jeiperd Solutions</a></p><p class="seo-act">Updated 2026-12-06. By Jeremy López, Jeiperd Solutions</p></footer>
 </body>
 </html>

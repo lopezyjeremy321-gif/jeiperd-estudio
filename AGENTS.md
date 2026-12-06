@@ -7,8 +7,12 @@
 | Imagen para compartir | `...python-contenido...\python.exe scripts\og.py` → `web/og.png` |
 | Generar el sitio (ES en `/`, EN en `/en/`) | `py -3.13 scripts/build_site.py` → `site/` (incluye `scripts/seo.py`) |
 | Pruebas | `py -3.13 -X utf8 -m unittest discover -s tests -t .` |
+| Servir `site/` en local con la misma CSP que Vercel | `scripts/servir.py` (127.0.0.1:4520) |
+| Clips del muro y antes/después | `scripts/medios.py --extra` |
+| Vaso 3D para los visores | Blender 5.2: `blender -b --factory-startup -P scripts/vaso_glb.py` → `web/3d/vaso-12oz.glb` |
+| Landing de muestra en vivo | `web/muestras/grano-alto/` (se copia tal cual); video y capturas con `scripts/grabar_landing.py` (venv de n02, desde `scripts/`) |
 | Verificación en navegador (axe, móvil, medios) | `scripts/verify_site.py` con el venv de n02 y `PLAYWRIGHT_BROWSERS_PATH=D:/ClaudeBrain/cache/ms-playwright` → `verificacion/sitio.json` |
-| Diseño | Hallmark, tema Midnight, género atmospheric; sello al inicio de `web/site.css`; registro en `.hallmark/log.json` |
+| Diseño | Hallmark, tema Caribe (crema, flamboyán, mar, mango, cielo), género editorial-tropical; bloques de color con `.tono--*` que cambian los tokens de tinta; sello al inicio de `web/site.css`; registro en `.hallmark/log.json` |
 | Publicación | Vercel `jeiperd-estudio`, Root Directory `site`, rama `main` de `lopezyjeremy321-gif/jeiperd-estudio` |
 
 ## Reglas

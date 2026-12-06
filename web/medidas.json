@@ -29,7 +29,7 @@
  ],
  "landing": [
   1400,
-  3949
+  3950
  ],
  "reel-portada": [
   720,
@@ -102,5 +102,113 @@
  "intro-logo": [
   720,
   1280
+ ],
+ "antes-granos": [
+  1000,
+  1137
+ ],
+ "despues-granos": [
+  1000,
+  1137
+ ],
+ "antes-sonrisa": [
+  1000,
+  1137
+ ],
+ "despues-sonrisa": [
+  1000,
+  1137
+ ],
+ "mini-logos": [
+  360,
+  228
+ ],
+ "mini-post-1": [
+  360,
+  450
+ ],
+ "mini-post-2": [
+  360,
+  450
+ ],
+ "mini-post-3": [
+  360,
+  450
+ ],
+ "mini-vaso": [
+  360,
+  360
+ ],
+ "mini-casa-aerea": [
+  360,
+  225
+ ],
+ "mini-carta": [
+  360,
+  463
+ ],
+ "mini-foto-4x5-3": [
+  360,
+  450
+ ],
+ "mini-foto-4x5-1": [
+  360,
+  450
+ ],
+ "mini-tarjetas": [
+  360,
+  216
+ ],
+ "mini-landing": [
+  360,
+  1015
+ ],
+ "mini-casa-maqueta": [
+  360,
+  225
+ ],
+ "mini-plano-local": [
+  360,
+  240
+ ],
+ "mini-reel": [
+  360,
+  640
+ ],
+ "mini-anuncio-espresso": [
+  360,
+  640
+ ],
+ "mini-anuncio-capuchino": [
+  360,
+  640
+ ],
+ "mini-anuncio-cold-brew": [
+  360,
+  640
+ ],
+ "mini-intro-logo": [
+  360,
+  640
+ ],
+ "mini-casa-sin-techo": [
+  360,
+  225
+ ],
+ "mini-vaso-corte": [
+  360,
+  360
+ ],
+ "mini-despues-sonrisa": [
+  360,
+  409
+ ],
+ "landing-vivo": [
+  1280,
+  800
+ ],
+ "landing-movil": [
+  780,
+  4600
  ]
 }

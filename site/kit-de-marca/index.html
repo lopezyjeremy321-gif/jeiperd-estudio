@@ -9,10 +9,12 @@
 <link rel="alternate" hreflang="es" href="https://jeiperd-estudio.vercel.app/kit-de-marca/">
 <link rel="alternate" hreflang="en" href="https://jeiperd-estudio.vercel.app/en/brand-kit/">
 <link rel="alternate" hreflang="x-default" href="https://jeiperd-estudio.vercel.app/kit-de-marca/">
-<meta name="theme-color" content="#0b1026">
+<meta name="theme-color" content="#f6f1e7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/mona-sans-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<script src="/js/site.js" defer></script>
 <link rel="stylesheet" href="/seo-faq.css">
 <script type="application/ld+json" id="seo-faq">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿El logo es mío?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Al pagar el kit completo, el logo y los archivos pasan a ser tuyos."}}, {"@type": "Question", "name": "¿Puedo editar las plantillas yo mismo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Las plantillas van en PSD con el texto y la foto en capas editables."}}, {"@type": "Question", "name": "¿Cuántas rondas de cambios incluye?", "acceptedAnswer": {"@type": "Answer", "text": "Dos rondas sobre el logo elegido y una sobre el resto del kit."}}]}</script>
 <meta property="og:title" content="Kit de marca: logo, plantillas e intro animada | Estudio Jeiperd">
@@ -22,13 +24,15 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://jeiperd-estudio.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json" id="seo-jsonld">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://jeiperdsolutions.com/#org", "name": "Jeiperd Solutions", "url": "https://jeiperdsolutions.com/", "email": "jeremy@jeiperdservices.com", "founder": {"@type": "Person", "name": "Jeremy López"}, "availableLanguage": ["es", "en"], "logo": "https://jeiperdsolutions.com/img/logo-512.png", "sameAs": ["https://www.instagram.com/jeiperdsolutions/", "https://www.facebook.com/Jeiperdsolutions", "https://github.com/lopezyjeremy321-gif", "https://contra.com/jeremy_lopez_fjmg9qks", "https://www.upwork.com/freelancers/~01bc45488b89bdf9de"]}, {"@type": "WebPage", "@id": "https://jeiperd-estudio.vercel.app/kit-de-marca/#pagina", "url": "https://jeiperd-estudio.vercel.app/kit-de-marca/", "name": "Kit de marca: logo, plantillas e intro animada | Estudio Jeiperd", "description": "Kit de marca para negocios: logo en SVG, AI y EPS, paleta, tarjetas, plantillas de posts editables e intro animada del logo. US$450, pago único.", "inLanguage": "es", "publisher": {"@id": "https://jeiperdsolutions.com/#org"}, "author": {"@type": "Person", "name": "Jeremy López", "url": "https://jeiperd-servicios.vercel.app/"}, "dateModified": "2026-12-05"}]}</script>
+<script type="application/ld+json" id="seo-jsonld">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://jeiperdsolutions.com/#org", "name": "Jeiperd Solutions", "url": "https://jeiperdsolutions.com/", "email": "jeremy@jeiperdservices.com", "founder": {"@type": "Person", "name": "Jeremy López"}, "availableLanguage": ["es", "en"], "logo": "https://jeiperdsolutions.com/img/logo-512.png", "sameAs": ["https://www.instagram.com/jeiperdsolutions/", "https://www.facebook.com/Jeiperdsolutions", "https://github.com/lopezyjeremy321-gif", "https://contra.com/jeremy_lopez_fjmg9qks", "https://www.upwork.com/freelancers/~01bc45488b89bdf9de"]}, {"@type": "WebPage", "@id": "https://jeiperd-estudio.vercel.app/kit-de-marca/#pagina", "url": "https://jeiperd-estudio.vercel.app/kit-de-marca/", "name": "Kit de marca: logo, plantillas e intro animada | Estudio Jeiperd", "description": "Kit de marca para negocios: logo en SVG, AI y EPS, paleta, tarjetas, plantillas de posts editables e intro animada del logo. US$450, pago único.", "inLanguage": "es", "publisher": {"@id": "https://jeiperdsolutions.com/#org"}, "author": {"@type": "Person", "name": "Jeremy López", "url": "https://jeiperd-servicios.vercel.app/"}, "dateModified": "2026-12-06"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json" id="seo-breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://jeiperd-estudio.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Kit de marca: logo, plantillas e intro animada", "item": "https://jeiperd-estudio.vercel.app/kit-de-marca/"}]}</script>
 <link rel="alternate" type="text/markdown" href="index.md">
 </head>
 <body>
 <a class="saltar" href="#main">Saltar al contenido</a>
+<div class="progreso" aria-hidden="true"></div>
+<div class="grano" aria-hidden="true"></div>
 <header class="masthead">
 <div class="container masthead__bar">
 <nav class="masthead__links" aria-label="Secciones"><a href="/#servicios">Servicios</a><a href="/#trabajo">Trabajo</a><a href="/productos-digitales/">Productos</a></nav>
@@ -37,21 +41,29 @@
 </div>
 </header>
 <main id="main">
-<section class="hero hero--servicio container" aria-labelledby="h-hero">
+<section class="hero hero--servicio tono--mango" data-luz aria-labelledby="h-hero">
+<div class="hero__aura" aria-hidden="true"></div>
+<div class="container hero__grid">
+<div class="hero__texto">
 <p class="miga"><a href="/#servicios">Servicios</a></p>
-<h1 id="h-hero" class="settle">Tu marca entera, en una carpeta</h1>
+<h1 id="h-hero" data-letras>Tu marca entera, en una carpeta</h1>
 <p class="lead">Tu logo y lo que nace de él, para imprenta y redes.</p>
-<p class="acciones"><a class="btn btn--primary" href="https://wa.me/18094058523?text=Hola%2C%20me%20interesa%3A%20Kit%20de%20marca" rel="noopener">Escríbenos por WhatsApp</a><a class="btn btn--secondary" href="#precios">Ver precios</a></p>
+<p class="acciones"><a class="btn btn--primary" href="https://wa.me/18094058523?text=Hola%2C%20me%20interesa%3A%20Kit%20de%20marca" rel="noopener"><span>Escríbenos por WhatsApp</span></a><a class="btn btn--secondary" href="#precios">Ver precios</a></p>
+</div>
+<div class="hero__pieza" data-inclina><img src="/media/logos.webp" width="1400" height="887" alt="" fetchpriority="high"><span class="tarjeta__brillo" aria-hidden="true"></span></div>
+</div>
 </section>
+<div class="cinta" aria-hidden="true"><ul class="cinta__pista"><li>Contenido mensual para redes</li><li>Clips de podcasts y streamers</li><li>Kit de marca</li><li>Anuncios en serie</li><li>Fotos de producto en lote</li><li>Video de producto en 360°</li><li>Recorridos 3D de casas</li><li>Webs y landings</li><li>Impresos, PDF y EPUB</li><li>Audio de anuncios y podcasts</li><li>Contenido mensual para redes</li><li>Clips de podcasts y streamers</li><li>Kit de marca</li><li>Anuncios en serie</li><li>Fotos de producto en lote</li><li>Video de producto en 360°</li><li>Recorridos 3D de casas</li><li>Webs y landings</li><li>Impresos, PDF y EPUB</li><li>Audio de anuncios y podcasts</li></ul></div>
 <section class="container seccion muestra" aria-labelledby="h-muestra">
-<h2 id="h-muestra">La muestra</h2>
+<h2 id="h-muestra" class="titular">La muestra</h2>
 <p class="lead">El kit de Grano Alto, la marca de la demo: el logo en sus cuatro versiones, la tarjeta de fidelidad y tres posts hechos con la plantilla.</p>
-<div class="muestra__piezas"><figure class="pieza"><img src="/media/logos.webp" width="1400" height="887" alt="El logo de Grano Alto en versión clara, oscura, icono y horizontal" loading="lazy" decoding="async"><figcaption>El logo de Grano Alto en versión clara, oscura, icono y horizontal</figcaption></figure><figure class="pieza"><img src="/media/post-1.webp" width="900" height="1125" alt="Post de Instagram del Espresso Volcán hecho con la plantilla" loading="lazy" decoding="async"><figcaption>Post de Instagram del Espresso Volcán hecho con la plantilla</figcaption></figure><figure class="pieza"><img src="/media/tarjetas.webp" width="1000" height="600" alt="Tarjeta de fidelidad de Grano Alto con diez sellos" loading="lazy" decoding="async"><figcaption>Tarjeta de fidelidad de Grano Alto con diez sellos</figcaption></figure><figure class="pieza pieza--vertical"><video controls preload="none" playsinline width="720" height="1280" poster="/media/intro-logo.webp" aria-label="Intro animada del logo de Grano Alto"><source src="/media/intro-logo.mp4" type="video/mp4"></video><figcaption>Intro animada del logo de Grano Alto</figcaption></figure></div>
+<div class="muestra__piezas"><div class="muestra__celda" data-inclina><figure class="pieza"><img src="/media/logos.webp" width="1400" height="887" alt="El logo de Grano Alto en versión clara, oscura, icono y horizontal" loading="lazy" decoding="async"><figcaption>El logo de Grano Alto en versión clara, oscura, icono y horizontal</figcaption></figure></div><div class="muestra__celda" data-inclina><figure class="pieza"><img src="/media/post-1.webp" width="900" height="1125" alt="Post de Instagram del Espresso Volcán hecho con la plantilla" loading="lazy" decoding="async"><figcaption>Post de Instagram del Espresso Volcán hecho con la plantilla</figcaption></figure></div><div class="muestra__celda" data-inclina><figure class="pieza"><img src="/media/tarjetas.webp" width="1000" height="600" alt="Tarjeta de fidelidad de Grano Alto con diez sellos" loading="lazy" decoding="async"><figcaption>Tarjeta de fidelidad de Grano Alto con diez sellos</figcaption></figure></div><div class="muestra__celda" data-inclina><figure class="pieza pieza--vertical"><video controls preload="none" playsinline width="720" height="1280" poster="/media/intro-logo.webp" aria-label="Intro animada del logo de Grano Alto"><source src="/media/intro-logo.mp4" type="video/mp4"></video><figcaption>Intro animada del logo de Grano Alto</figcaption></figure></div></div>
 </section>
+
 <section class="banda" id="precios" aria-labelledby="h-precios">
 <div class="container precios">
 <h2 id="h-precios" class="visually-hidden">Precios</h2>
-<p class="cifra"><span class="cifra__num">US$450</span><span class="cifra__unidad">pago único</span></p>
+<p class="cifra"><span class="cifra__num">US$<span data-contar="450">450</span></span><span class="cifra__unidad">pago único</span></p>
 <table class="tabla">
 <caption class="visually-hidden">Precios: Kit de marca</caption>
 <thead><tr><th scope="col">Paquete</th><th scope="col">Incluye</th><th scope="col">Precio</th></tr></thead>
@@ -61,10 +73,10 @@
 </div>
 </section>
 <section class="container seccion" aria-labelledby="h-pasos">
-<h2 id="h-pasos">Cómo trabajamos</h2>
+<h2 id="h-pasos" class="titular">Cómo trabajamos</h2>
 <ol class="pasos"><li>Nos cuentas el nombre, a quién vendes y qué marcas te gustan.</li><li>Te mostramos tres caminos de logo y eliges uno.</li><li>Afinamos el elegido y armamos el resto del kit con él.</li><li>Recibes la carpeta con todo y una hoja de uso de la marca.</li></ol>
 </section>
-<section class="cierre container" id="contacto" aria-labelledby="h-contacto">
+<div class="cierre-caja tono--flamboyan"><section class="cierre container" id="contacto" aria-labelledby="h-contacto">
 <h2 id="h-contacto">¿Lo hablamos?</h2>
 <p class="lead">Respondemos por WhatsApp o por correo, en español o en inglés.</p>
 <ul class="cierre__datos">
@@ -73,7 +85,7 @@
 <li><a href="https://cal.com/viralclip-studio/15min" rel="noopener">Reservar 15 minutos</a></li>
 <li>WhatsApp +1 809 405 8523</li>
 </ul>
-</section>
+</section></div>
 <nav class="container otros" aria-labelledby="h-otros"><h2 id="h-otros">Otros servicios</h2><ul><li><a href="/contenido-mensual-redes/">Contenido mensual para redes</a></li><li><a href="/clips-podcast-streamers/">Clips de podcasts y streamers</a></li><li><a href="/anuncios-en-serie/">Anuncios en serie</a></li><li><a href="/fotos-de-producto/">Fotos de producto en lote</a></li><li><a href="/video-producto-360/">Video de producto en 360°</a></li><li><a href="/recorridos-3d-casas/">Recorridos 3D de casas</a></li><li><a href="/webs-y-landings/">Webs y landings</a></li><li><a href="/impresos-pdf-epub/">Impresos, PDF y EPUB</a></li><li><a href="/audio-anuncios-podcasts/">Audio de anuncios y podcasts</a></li></ul></nav>
 <!--seo-faq--><section class="seo-faq" aria-labelledby="seo-faq-t">
 <h2 id="seo-faq-t">Preguntas frecuentes</h2>
@@ -88,6 +100,6 @@
 <p class="pie__texto">Estudio Jeiperd es el estudio creativo de Jeiperd Solutions, de Jeremy López, en República Dominicana. Grano Alto es una marca inventada para mostrar el trabajo: las fotos de café son de dominio público (Wikimedia Commons, CC0) y la música es de HoliznaCC0 (CC0). Los pagos los procesa Creem.</p>
 <p class="pie__links"><a href="/privacidad/">Privacidad</a> <a href="/terminos/">Términos</a> <a href="mailto:jeremy@jeiperdservices.com">jeremy@jeiperdservices.com</a></p>
 </div>
-<p class="seo-red"><a href="https://jeiperd-servicios.vercel.app/es/todos-los-servicios/">Todos los servicios de Jeiperd Solutions</a></p><p class="seo-act">Actualizado el 2026-12-05. Por Jeremy López, Jeiperd Solutions</p></footer>
+<p class="seo-red"><a href="https://jeiperd-servicios.vercel.app/es/todos-los-servicios/">Todos los servicios de Jeiperd Solutions</a></p><p class="seo-act">Actualizado el 2026-12-06. Por Jeremy López, Jeiperd Solutions</p></footer>
 </body>
 </html>

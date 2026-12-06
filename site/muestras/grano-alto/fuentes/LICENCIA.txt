@@ -1,0 +1,4 @@
+Fraunces (c) 2020 The Fraunces Project Authors, github.com/undercasetype/Fraunces
+DM Sans (c) 2014 The DM Sans Project Authors, github.com/googlefonts/dm-fonts
+Ambas bajo SIL Open Font License 1.1: https://openfontlicense.org
+Subconjunto latino en woff2.

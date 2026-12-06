@@ -20,9 +20,19 @@ SITE = ROOT / "site"
 TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"]
 
 
+CSP = next(h["value"] for h in json.loads((ROOT / "web" / "vercel.json").read_text(encoding="utf-8"))["headers"][0]["headers"] if h["key"] == "Content-Security-Policy")
+
+
 class Q(SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
+
+    def end_headers(self):  # la misma CSP que en Vercel, para que un bloqueo salga aquí y no en producción
+        self.send_header("Content-Security-Policy", CSP)
+        super().end_headers()
+
+    def guess_type(self, path):
+        return "model/gltf-binary" if str(path).endswith(".glb") else super().guess_type(path)
 
     def send_head(self):  # rangos para que los videos carguen como en Vercel
         rng = self.headers.get("Range")
@@ -50,7 +60,7 @@ def main():
     s = ThreadingHTTPServer(("127.0.0.1", 4510), functools.partial(Q, directory=str(SITE)))
     threading.Thread(target=s.serve_forever, daemon=True).start()
     base = "http://127.0.0.1:4510"
-    rutas = paginas()
+    rutas = paginas() + ["/muestras/grano-alto/"]  # la landing de muestra no va en el sitemap (noindex) pero se revisa igual
     out = {"axe": {}, "movil_scroll_horizontal": [], "errores_js": [], "media_rota": []}
     axe = Axe()
     shots = ROOT / "docs" / "capturas"
@@ -76,10 +86,10 @@ def main():
         out["heroe_a_1280x800"] = pg.evaluate("""(() => { const h = document.querySelector('h1').getBoundingClientRect();
             const a = document.querySelector('.hero .btn').getBoundingClientRect(); return h.top >= 0 && a.bottom <= innerHeight; })()""")
         pg.screenshot(path=str(shots / "portada-1280.png"))
-        pg.evaluate(cargar)
+        pg.evaluate(cargar, )
         pg.screenshot(path=str(shots / "portada-completa.png"), full_page=True)
         pg.goto(base + "/recorridos-3d-casas/")
-        pg.evaluate(cargar)
+        pg.evaluate(cargar, )
         pg.screenshot(path=str(shots / "servicio-completo.png"), full_page=True)
         for u in sorted(media):
             if pg.request.head(base + u).status != 200:
@@ -92,7 +102,7 @@ def main():
             if not pg.evaluate("document.documentElement.scrollWidth <= innerWidth"):
                 out["movil_scroll_horizontal"].append(r)
         pg.goto(base + "/")
-        pg.evaluate(cargar)
+        pg.evaluate(cargar, )
         pg.screenshot(path=str(shots / "movil.png"), full_page=True)
         b.close()
     s.shutdown()

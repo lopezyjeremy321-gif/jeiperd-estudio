@@ -9,10 +9,13 @@
 <link rel="alternate" hreflang="es" href="https://jeiperd-estudio.vercel.app/recorridos-3d-casas/">
 <link rel="alternate" hreflang="en" href="https://jeiperd-estudio.vercel.app/en/3d-house-walkthroughs/">
 <link rel="alternate" hreflang="x-default" href="https://jeiperd-estudio.vercel.app/recorridos-3d-casas/">
-<meta name="theme-color" content="#0b1026">
+<meta name="theme-color" content="#f6f1e7">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/mona-sans-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
+<script src="/js/site.js" defer></script>
+<script type="module" src="/js/model-viewer.min.js"></script>
 <link rel="stylesheet" href="/seo-faq.css">
 <script type="application/ld+json" id="seo-faq">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué necesito mandar?", "acceptedAnswer": {"@type": "Answer", "text": "Los planos del arquitecto si existen; si no, un boceto con medidas. Con eso levantamos el modelo."}}, {"@type": "Question", "name": "¿Sirven los planos para construir?", "acceptedAnswer": {"@type": "Answer", "text": "No. Son planos de presentación para vender; los planos de construcción los firma tu arquitecto o ingeniero."}}, {"@type": "Question", "name": "¿Puedo cambiar medidas después?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El modelo es paramétrico: cambiar el ancho, el fondo o la piscina se cobra como un ajuste, no como un proyecto nuevo."}}]}</script>
 <meta property="og:title" content="Recorridos 3D y planos para inmobiliarias y constructoras | Estudio Jeiperd">
@@ -22,13 +25,15 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:image" content="https://jeiperd-estudio.vercel.app/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json" id="seo-jsonld">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://jeiperdsolutions.com/#org", "name": "Jeiperd Solutions", "url": "https://jeiperdsolutions.com/", "email": "jeremy@jeiperdservices.com", "founder": {"@type": "Person", "name": "Jeremy López"}, "availableLanguage": ["es", "en"], "logo": "https://jeiperdsolutions.com/img/logo-512.png", "sameAs": ["https://www.instagram.com/jeiperdsolutions/", "https://www.facebook.com/Jeiperdsolutions", "https://github.com/lopezyjeremy321-gif", "https://contra.com/jeremy_lopez_fjmg9qks", "https://www.upwork.com/freelancers/~01bc45488b89bdf9de"]}, {"@type": "WebPage", "@id": "https://jeiperd-estudio.vercel.app/recorridos-3d-casas/#pagina", "url": "https://jeiperd-estudio.vercel.app/recorridos-3d-casas/", "name": "Recorridos 3D y planos para inmobiliarias y constructoras | Estudio Jeiperd", "description": "Planos acotados, maqueta 3D y video del recorrido de tu casa o proyecto para vender antes de construir. Desde US$850 por casa de hasta 150 m².", "inLanguage": "es", "publisher": {"@id": "https://jeiperdsolutions.com/#org"}, "author": {"@type": "Person", "name": "Jeremy López", "url": "https://jeiperd-servicios.vercel.app/"}, "dateModified": "2026-12-05"}]}</script>
+<script type="application/ld+json" id="seo-jsonld">{"@context": "https://schema.org", "@graph": [{"@type": "ProfessionalService", "@id": "https://jeiperdsolutions.com/#org", "name": "Jeiperd Solutions", "url": "https://jeiperdsolutions.com/", "email": "jeremy@jeiperdservices.com", "founder": {"@type": "Person", "name": "Jeremy López"}, "availableLanguage": ["es", "en"], "logo": "https://jeiperdsolutions.com/img/logo-512.png", "sameAs": ["https://www.instagram.com/jeiperdsolutions/", "https://www.facebook.com/Jeiperdsolutions", "https://github.com/lopezyjeremy321-gif", "https://contra.com/jeremy_lopez_fjmg9qks", "https://www.upwork.com/freelancers/~01bc45488b89bdf9de"]}, {"@type": "WebPage", "@id": "https://jeiperd-estudio.vercel.app/recorridos-3d-casas/#pagina", "url": "https://jeiperd-estudio.vercel.app/recorridos-3d-casas/", "name": "Recorridos 3D y planos para inmobiliarias y constructoras | Estudio Jeiperd", "description": "Planos acotados, maqueta 3D y video del recorrido de tu casa o proyecto para vender antes de construir. Desde US$850 por casa de hasta 150 m².", "inLanguage": "es", "publisher": {"@id": "https://jeiperdsolutions.com/#org"}, "author": {"@type": "Person", "name": "Jeremy López", "url": "https://jeiperd-servicios.vercel.app/"}, "dateModified": "2026-12-06"}]}</script>
 <script defer src="/_vercel/insights/script.js"></script>
 <script type="application/ld+json" id="seo-breadcrumb">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Inicio", "item": "https://jeiperd-estudio.vercel.app/"}, {"@type": "ListItem", "position": 2, "name": "Recorridos 3D y planos para inmobiliarias y constructoras", "item": "https://jeiperd-estudio.vercel.app/recorridos-3d-casas/"}]}</script>
 <link rel="alternate" type="text/markdown" href="index.md">
 </head>
 <body>
 <a class="saltar" href="#main">Saltar al contenido</a>
+<div class="progreso" aria-hidden="true"></div>
+<div class="grano" aria-hidden="true"></div>
 <header class="masthead">
 <div class="container masthead__bar">
 <nav class="masthead__links" aria-label="Secciones"><a href="/#servicios">Servicios</a><a href="/#trabajo">Trabajo</a><a href="/productos-digitales/">Productos</a></nav>
@@ -37,21 +42,29 @@
 </div>
 </header>
 <main id="main">
-<section class="hero hero--servicio container" aria-labelledby="h-hero">
+<section class="hero hero--servicio tono--cielo" data-luz aria-labelledby="h-hero">
+<div class="hero__aura" aria-hidden="true"></div>
+<div class="container hero__grid">
+<div class="hero__texto">
 <p class="miga"><a href="/#servicios">Servicios</a></p>
-<h1 id="h-hero" class="settle">Vende la casa antes de construirla</h1>
+<h1 id="h-hero" data-letras>Vende la casa antes de construirla</h1>
 <p class="lead">Del plano a un modelo 3D que el comprador puede recorrer.</p>
-<p class="acciones"><a class="btn btn--primary" href="https://wa.me/18094058523?text=Hola%2C%20me%20interesa%3A%20Recorridos%203D%20de%20casas" rel="noopener">Escríbenos por WhatsApp</a><a class="btn btn--secondary" href="#precios">Ver precios</a></p>
+<p class="acciones"><a class="btn btn--primary" href="https://wa.me/18094058523?text=Hola%2C%20me%20interesa%3A%20Recorridos%203D%20de%20casas" rel="noopener"><span>Escríbenos por WhatsApp</span></a><a class="btn btn--secondary" href="#precios">Ver precios</a></p>
+</div>
+<div class="hero__pieza" data-inclina><img src="/media/casa-aerea.webp" width="1400" height="875" alt="" fetchpriority="high"><span class="tarjeta__brillo" aria-hidden="true"></span></div>
+</div>
 </section>
+<div class="cinta" aria-hidden="true"><ul class="cinta__pista"><li>Contenido mensual para redes</li><li>Clips de podcasts y streamers</li><li>Kit de marca</li><li>Anuncios en serie</li><li>Fotos de producto en lote</li><li>Video de producto en 360°</li><li>Recorridos 3D de casas</li><li>Webs y landings</li><li>Impresos, PDF y EPUB</li><li>Audio de anuncios y podcasts</li><li>Contenido mensual para redes</li><li>Clips de podcasts y streamers</li><li>Kit de marca</li><li>Anuncios en serie</li><li>Fotos de producto en lote</li><li>Video de producto en 360°</li><li>Recorridos 3D de casas</li><li>Webs y landings</li><li>Impresos, PDF y EPUB</li><li>Audio de anuncios y podcasts</li></ul></div>
 <section class="container seccion muestra" aria-labelledby="h-muestra">
-<h2 id="h-muestra">La muestra</h2>
+<h2 id="h-muestra" class="titular">La muestra</h2>
 <p class="lead">Casa caribeña de dos niveles hecha para la demo: 240 m² construidos, piscina de 8 × 4 m y escalera de 16 peldaños. Planos A3 acotados y maqueta 1:100 imprimible.</p>
-<div class="muestra__piezas"><figure class="pieza"><img src="/media/casa-aerea.webp" width="1400" height="875" alt="Vista aérea de la casa de dos niveles con piscina y pérgola" loading="lazy" decoding="async"><figcaption>Vista aérea de la casa de dos niveles con piscina y pérgola</figcaption></figure><figure class="pieza"><img src="/media/casa-sin-techo.webp" width="1400" height="875" alt="La planta baja vista desde arriba sin el techo, con los muebles" loading="lazy" decoding="async"><figcaption>La planta baja vista desde arriba sin el techo, con los muebles</figcaption></figure><figure class="pieza"><img src="/media/casa-planta-baja.webp" width="1400" height="990" alt="Plano acotado de la planta baja" loading="lazy" decoding="async"><figcaption>Plano acotado de la planta baja</figcaption></figure><figure class="pieza"><img src="/media/casa-maqueta.webp" width="1000" height="625" alt="Maqueta de la casa a escala 1:100 lista para imprimir" loading="lazy" decoding="async"><figcaption>Maqueta de la casa a escala 1:100 lista para imprimir</figcaption></figure></div>
+<div class="muestra__piezas"><div class="muestra__celda" data-inclina><figure class="pieza"><img src="/media/casa-aerea.webp" width="1400" height="875" alt="Vista aérea de la casa de dos niveles con piscina y pérgola" loading="lazy" decoding="async"><figcaption>Vista aérea de la casa de dos niveles con piscina y pérgola</figcaption></figure></div><div class="muestra__celda" data-inclina><figure class="pieza"><img src="/media/casa-sin-techo.webp" width="1400" height="875" alt="La planta baja vista desde arriba sin el techo, con los muebles" loading="lazy" decoding="async"><figcaption>La planta baja vista desde arriba sin el techo, con los muebles</figcaption></figure></div><div class="muestra__celda" data-inclina><figure class="pieza"><img src="/media/casa-planta-baja.webp" width="1400" height="990" alt="Plano acotado de la planta baja" loading="lazy" decoding="async"><figcaption>Plano acotado de la planta baja</figcaption></figure></div><div class="muestra__celda" data-inclina><figure class="pieza"><img src="/media/casa-maqueta.webp" width="1000" height="625" alt="Maqueta de la casa a escala 1:100 lista para imprimir" loading="lazy" decoding="async"><figcaption>Maqueta de la casa a escala 1:100 lista para imprimir</figcaption></figure></div></div>
 </section>
+<section class="tres" aria-labelledby="h-tres"><div class="container tres__grid"><div class="tres__texto"><h2 id="h-tres" class="titular">Gírala tú</h2><p class="lead">La casa de la demo en 3D, en tu navegador. Arrástrala para girarla y verla desde cualquier lado.</p></div><model-viewer class="visor" src="/3d/casa.glb" alt="Modelo 3D de la casa de dos niveles con piscina" camera-controls disable-zoom auto-rotate auto-rotate-delay="0" field-of-view="22deg" rotation-per-second="18deg" interaction-prompt="none" shadow-intensity="1" exposure="1.05" touch-action="pan-y" loading="lazy" data-poster="casa-aerea"></model-viewer></div></section>
 <section class="banda" id="precios" aria-labelledby="h-precios">
 <div class="container precios">
 <h2 id="h-precios" class="visually-hidden">Precios</h2>
-<p class="cifra"><span class="cifra__num">US$850</span><span class="cifra__unidad">por casa de hasta 150 m²</span></p>
+<p class="cifra"><span class="cifra__num">US$<span data-contar="850">850</span></span><span class="cifra__unidad">por casa de hasta 150 m²</span></p>
 <table class="tabla">
 <caption class="visually-hidden">Precios: Recorridos 3D de casas</caption>
 <thead><tr><th scope="col">Paquete</th><th scope="col">Incluye</th><th scope="col">Precio</th></tr></thead>
@@ -61,10 +74,10 @@
 </div>
 </section>
 <section class="container seccion" aria-labelledby="h-pasos">
-<h2 id="h-pasos">Cómo trabajamos</h2>
+<h2 id="h-pasos" class="titular">Cómo trabajamos</h2>
 <ol class="pasos"><li>Nos mandas planos, bocetos o medidas, y fotos del solar si las hay.</li><li>Levantamos el modelo 3D y te mandamos vistas para revisar.</li><li>Ajustamos materiales, muebles y paisaje.</li><li>Entregamos planos, vistas y el video del recorrido.</li></ol>
 </section>
-<section class="cierre container" id="contacto" aria-labelledby="h-contacto">
+<div class="cierre-caja tono--flamboyan"><section class="cierre container" id="contacto" aria-labelledby="h-contacto">
 <h2 id="h-contacto">¿Lo hablamos?</h2>
 <p class="lead">Respondemos por WhatsApp o por correo, en español o en inglés.</p>
 <ul class="cierre__datos">
@@ -73,7 +86,7 @@
 <li><a href="https://cal.com/viralclip-studio/15min" rel="noopener">Reservar 15 minutos</a></li>
 <li>WhatsApp +1 809 405 8523</li>
 </ul>
-</section>
+</section></div>
 <nav class="container otros" aria-labelledby="h-otros"><h2 id="h-otros">Otros servicios</h2><ul><li><a href="/contenido-mensual-redes/">Contenido mensual para redes</a></li><li><a href="/clips-podcast-streamers/">Clips de podcasts y streamers</a></li><li><a href="/kit-de-marca/">Kit de marca</a></li><li><a href="/anuncios-en-serie/">Anuncios en serie</a></li><li><a href="/fotos-de-producto/">Fotos de producto en lote</a></li><li><a href="/video-producto-360/">Video de producto en 360°</a></li><li><a href="/webs-y-landings/">Webs y landings</a></li><li><a href="/impresos-pdf-epub/">Impresos, PDF y EPUB</a></li><li><a href="/audio-anuncios-podcasts/">Audio de anuncios y podcasts</a></li></ul></nav>
 <!--seo-faq--><section class="seo-faq" aria-labelledby="seo-faq-t">
 <h2 id="seo-faq-t">Preguntas frecuentes</h2>
@@ -88,6 +101,6 @@
 <p class="pie__texto">Estudio Jeiperd es el estudio creativo de Jeiperd Solutions, de Jeremy López, en República Dominicana. Grano Alto es una marca inventada para mostrar el trabajo: las fotos de café son de dominio público (Wikimedia Commons, CC0) y la música es de HoliznaCC0 (CC0). Los pagos los procesa Creem.</p>
 <p class="pie__links"><a href="/privacidad/">Privacidad</a> <a href="/terminos/">Términos</a> <a href="mailto:jeremy@jeiperdservices.com">jeremy@jeiperdservices.com</a></p>
 </div>
-<p class="seo-red"><a href="https://jeiperd-servicios.vercel.app/es/todos-los-servicios/">Todos los servicios de Jeiperd Solutions</a></p><p class="seo-act">Actualizado el 2026-12-05. Por Jeremy López, Jeiperd Solutions</p></footer>
+<p class="seo-red"><a href="https://jeiperd-servicios.vercel.app/es/todos-los-servicios/">Todos los servicios de Jeiperd Solutions</a></p><p class="seo-act">Actualizado el 2026-12-06. Por Jeremy López, Jeiperd Solutions</p></footer>
 </body>
 </html>

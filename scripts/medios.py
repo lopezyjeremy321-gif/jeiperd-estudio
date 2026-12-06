@@ -104,5 +104,42 @@ def main() -> None:
     print(f"web/media: {len(list(OUT.iterdir()))} archivos, {total:.1f} MB")
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and "--extra" not in __import__("sys").argv:
     main()
+
+
+# --- piezas para la portada animada (2026-12-05) ---
+MURO = {"reel": 8, "anuncio-espresso": 6, "anuncio-capuchino": 6, "anuncio-cold-brew": 6, "intro-logo": 4}
+
+
+def muro() -> None:
+    """Versiones mudas y ligeras (360x640, sin audio) para el muro de videos del héroe."""
+    for n, seg in MURO.items():
+        dst = OUT / f"muro-{n}.mp4"
+        if not dst.exists():
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-t", str(seg), "-i", str(OUT / f"{n}.mp4"), "-vf", "scale=360:640:flags=lanczos,fps=24",
+                            "-c:v", "libx264", "-preset", "slow", "-crf", "30", "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", str(dst)], check=True)
+
+
+def antes_despues() -> dict:
+    """Parte la comparación en dos fotos (antes / después) para el comparador deslizable; quita las etiquetas de arriba."""
+    medidas = {}
+    for n in ("granos", "sonrisa"):
+        im = Image.open(DEMO / f"11-lightcraft/antes_despues/antes_despues_{n}.jpg").convert("RGB")
+        mitad = im.width // 2
+        for lado, caja in (("antes", (0, 0, mitad, im.height)), ("despues", (im.width - mitad, 0, im.width, im.height))):
+            p = im.crop(caja)
+            p = p.crop((0, round(p.height * 0.09), p.width, p.height))
+            p = p.resize((1000, round(p.height * 1000 / p.width)), Image.LANCZOS)
+            p.save(OUT / f"{lado}-{n}.webp", "WEBP", quality=82, method=6)
+            medidas[f"{lado}-{n}"] = p.size
+    return medidas
+
+
+if __name__ == "__main__" and "--extra" in __import__("sys").argv:
+    muro()
+    import json
+    m = json.loads((OUT.parent / "medidas.json").read_text(encoding="utf-8"))
+    m.update(antes_despues())
+    (OUT.parent / "medidas.json").write_text(json.dumps(m, indent=1), encoding="utf-8")
+    print("extra listo")

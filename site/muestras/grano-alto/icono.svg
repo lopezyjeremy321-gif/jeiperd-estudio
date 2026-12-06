@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="600" height="600" viewBox="0 0 600 600">
+  <title>Untitled-1</title>
+  <g id="Layer_1" data-name="Layer 1">
+    <circle cx="300" cy="300" r="297" fill="#c8813a"/>
+    <circle cx="300" cy="300" r="287" fill="#ffffff"/>
+    <circle cx="300" cy="300" r="270" fill="#2b1b14"/>
+    <polygon points="173,440 360,210 533,440" fill="#d9b88f"/>
+    <polygon points="72,440 205,265 360,440" fill="#f3e9dc"/>
+    <path d="M203.681 180.532 C182.14 149.768 182.281 112.503 203.997 97.298 C225.712 82.092 260.778 94.705 282.319 125.468 C303.86 156.232 303.719 193.497 282.003 208.702 C260.288 223.908 225.222 211.295 203.681 180.532 Z" fill="#c8813a"/>
+    <path d="M266 96 C224 132 268 182 222 218 C256 184 212 134 266 96 Z" fill="#2b1b14"/>
+  </g>
+</svg>
