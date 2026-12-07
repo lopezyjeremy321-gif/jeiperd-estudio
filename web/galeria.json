@@ -782,5 +782,82 @@
     }
    ]
   }
+ ],
+ "casas": [
+  {
+   "tipo": "img",
+   "piezas": [
+    {
+     "tipo": "img",
+     "archivo": "galeria/casas-casa-grano-alto",
+     "marca": "Grano Alto",
+     "rubro": "Café de altura",
+     "lugar": "Jarabacoa"
+    },
+    {
+     "tipo": "img",
+     "archivo": "galeria/casas-casa-marea",
+     "marca": "Marea",
+     "rubro": "Mariscos frente al mar",
+     "lugar": "Boca Chica"
+    },
+    {
+     "tipo": "img",
+     "archivo": "galeria/casas-casa-dental-brisa",
+     "marca": "Dental Brisa",
+     "rubro": "Clínica dental",
+     "lugar": "Santiago"
+    },
+    {
+     "tipo": "img",
+     "archivo": "galeria/casas-casa-el-tornillo",
+     "marca": "El Tornillo",
+     "rubro": "Ferretería",
+     "lugar": "Santo Domingo Este"
+    },
+    {
+     "tipo": "img",
+     "archivo": "galeria/casas-casa-cacao-samana",
+     "marca": "Cacao Samaná",
+     "rubro": "Chocolate artesanal",
+     "lugar": "Samaná"
+    },
+    {
+     "tipo": "img",
+     "archivo": "galeria/casas-casa-larimar-azul",
+     "marca": "Larimar Azul",
+     "rubro": "Joyería de larimar",
+     "lugar": "Barahona"
+    },
+    {
+     "tipo": "img",
+     "archivo": "galeria/casas-casa-ritmo-gym",
+     "marca": "Ritmo Gym",
+     "rubro": "Gimnasio",
+     "lugar": "Piantini"
+    },
+    {
+     "tipo": "img",
+     "archivo": "galeria/casas-casa-bloque-uno",
+     "marca": "Bloque Uno",
+     "rubro": "Constructora",
+     "lugar": "Punta Cana"
+    },
+    {
+     "tipo": "img",
+     "archivo": "galeria/casas-casa-flor-de-bayahibe",
+     "marca": "Flor de Bayahíbe",
+     "rubro": "Cosmética natural",
+     "lugar": "La Romana"
+    },
+    {
+     "tipo": "img",
+     "archivo": "galeria/casas-casa-saona-tours",
+     "marca": "Saona Tours",
+     "rubro": "Excursiones",
+     "lugar": "Bayahíbe"
+    }
+   ]
+  }
  ]
 }
