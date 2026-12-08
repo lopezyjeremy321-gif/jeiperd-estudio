@@ -196,10 +196,14 @@
 /* 2c. Visores 3D: cada model-viewer trae una región «Live announcements» con el mismo nombre;
    si hay dos en la página, los lectores de pantalla no las distinguen. Se les pone el nombre del modelo. */
 if (window.customElements) {
+  const nombra = (mv) => {
+    const region = mv.shadowRoot && mv.shadowRoot.querySelector('[role="region"]');
+    if (region) region.setAttribute("aria-label", "Avisos del visor 3D: " + (mv.getAttribute("alt") || "modelo"));
+  };
   customElements.whenDefined("model-viewer").then(() => {
     document.querySelectorAll("model-viewer").forEach((mv) => {
-      const region = mv.shadowRoot && mv.shadowRoot.querySelector('[role="region"]');
-      if (region) region.setAttribute("aria-label", "Avisos del visor 3D: " + (mv.getAttribute("alt") || "modelo"));
+      nombra(mv);
+      ["load", "poster-dismissed"].forEach((ev) => mv.addEventListener(ev, () => nombra(mv)));
     });
   });
 }

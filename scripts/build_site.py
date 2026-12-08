@@ -189,15 +189,18 @@ def visor(modelo: str, alt: str, poster: str) -> str:
             f'loading="lazy" data-poster="{poster}"></model-viewer>')
 
 
-def navegador(lang: str, heroe: bool = False) -> str:
-    """Ventana de navegador con el recorrido grabado de la landing de muestra y un enlace para abrirla de verdad."""
-    w, h = MEDIDAS["landing-vivo"]
+def navegador(lang: str, heroe: bool = False, mid: str = "") -> str:
+    """Ventana de navegador con el recorrido grabado de una landing de muestra y un enlace para abrirla de verdad.
+    Sin mid: la de Grano Alto (granoalto.do); con mid: la grabación de esa marca de la galería."""
+    n = f"galeria/webs-web-recorrido-{mid}" if mid else "landing-vivo"
+    w, h = MEDIDAS[n]
     abrir = "Ábrela y tócala" if lang == "es" else "Open it and try it"
+    barra = f"/muestras/{mid}/" if mid else "granoalto.do"
     return (f'<figure class="navegador{" navegador--heroe" if heroe else ""}" data-inclina>'
-            f'<div class="navegador__barra" aria-hidden="true"><span></span><span></span><span></span><p>granoalto.do</p></div>'
-            f'<video class="navegador__video" muted loop playsinline preload="none" data-auto width="{w}" height="{h}" poster="/media/landing-vivo.webp" '
-            f'aria-hidden="true" tabindex="-1"><source src="/media/landing-vivo.mp4" type="video/mp4"></video>'
-            f'<figcaption><a class="btn btn--secondary" href="/muestras/grano-alto/">{abrir} <span aria-hidden="true">↗</span></a></figcaption></figure>')
+            f'<div class="navegador__barra" aria-hidden="true"><span></span><span></span><span></span><p>{barra}</p></div>'
+            f'<video class="navegador__video" muted loop playsinline preload="none" data-auto width="{w}" height="{h}" poster="/media/{n}.webp" '
+            f'aria-hidden="true" tabindex="-1"><source src="/media/{n}.mp4" type="video/mp4"></video>'
+            f'<figcaption><a class="btn btn--secondary" href="/muestras/{mid or "grano-alto"}/">{abrir} <span aria-hidden="true">↗</span></a></figcaption></figure>')
 
 
 def compara(n: str, lang: str) -> str:
@@ -208,6 +211,15 @@ def compara(n: str, lang: str) -> str:
             f'<img class="compara__despues" src="/media/despues-{n}.webp" width="{wa_}" height="{ha_}" alt="{et[1]}" loading="lazy" decoding="async">'
             f'<span class="compara__et compara__et--a" aria-hidden="true">{et[0]}</span><span class="compara__et compara__et--d" aria-hidden="true">{et[1]}</span>'
             f'<input type="range" min="0" max="100" value="50" aria-label="{et[2]}"></figure>')
+
+
+def _huella(p: str) -> str:
+    import hashlib
+    return hashlib.sha256((Path(__file__).resolve().parent.parent / "web" / p).read_bytes()).hexdigest()[:10]
+
+
+# huella del contenido en la URL: el navegador guarda site.css y site.js una semana; si cambian, la URL cambia y se baja la nueva
+VERSION = {"css": _huella("site.css"), "js": _huella("js/site.js")}
 
 
 def cabeza(lang: str, title: str, desc: str, ruta_es: str, ruta_en: str, tres: bool = False) -> str:
@@ -228,8 +240,8 @@ def cabeza(lang: str, title: str, desc: str, ruta_es: str, ruta_en: str, tres: b
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/mona-sans-latin-wdth.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/site.css">
-<script src="/js/site.js" defer></script>
+<link rel="stylesheet" href="/site.css?v={VERSION["css"]}">
+<script src="/js/site.js?v={VERSION["js"]}" defer></script>
 {modulo}</head>
 """
 
@@ -416,35 +428,45 @@ def pasos_home(lang: str) -> str:
             f'<ol class="pasos-home__lista">{items}</ol></section>')
 
 
-# Muro del héroe: cinco columnas escalonadas de piezas reales, enteras, cada una enlazada a su servicio.
+# Muro del héroe: cinco columnas escalonadas; cada pieza es de una de las 10 marcas de demostración y de un servicio distinto,
+# para que se vea la variedad real (antes eran todas de Grano Alto). Tipos: gv video vertical, gw web grabada, gi imagen, g3 producto 3D.
 MURO_HOME = [
-    [("v", "reel", "reels", {"es": "Reel", "en": "Reel"}), ("i", "logos", "marca", {"es": "Marca", "en": "Brand"})],
-    [("web", "landing-vivo", "webs", {"es": "Web", "en": "Website"}), ("v", "anuncio-espresso", "anuncios", {"es": "Anuncio", "en": "Ad"})],
-    [("i", "casa-aerea", "casas", {"es": "Casa 3D", "en": "3D house"}), ("v", "intro-logo", "marca", {"es": "Logo animado", "en": "Animated logo"})],
-    [("v", "anuncio-capuchino", "anuncios", {"es": "Anuncio", "en": "Ad"}), ("i", "foto-4x5-3", "fotos", {"es": "Foto", "en": "Photo"})],
-    [("i", "vaso", "360", {"es": "Producto 360°", "en": "360° product"}), ("v", "anuncio-cold-brew", "anuncios", {"es": "Anuncio", "en": "Ad"})],
+    [("gv", "galeria/anuncios-anuncio-9x16-marea", "anuncios", {"es": "Anuncio", "en": "Ad"}, "Marea"),
+     ("gi", "galeria/marca-tablero-larimar-azul", "marca", {"es": "Marca", "en": "Brand"}, "Larimar Azul")],
+    [("gw", "galeria/webs-web-recorrido-ritmo-gym", "webs", {"es": "Web", "en": "Website"}, "Ritmo Gym"),
+     ("gi", "galeria/fotos-foto-escena-cacao-samana", "fotos", {"es": "Foto de producto", "en": "Product photo"}, "Cacao Samaná")],
+    [("g3", "dental-brisa", "360", {"es": "Producto 3D", "en": "3D product"}, "Dental Brisa"),
+     ("gv", "galeria/marca-logo-9x16-saona-tours", "marca", {"es": "Logo animado", "en": "Animated logo"}, "Saona Tours")],
+    [("gv", "galeria/anuncios-anuncio-9x16-flor-de-bayahibe", "anuncios", {"es": "Anuncio", "en": "Ad"}, "Flor de Bayahíbe"),
+     ("gi", "galeria/impresos-menu-el-tornillo", "impresos", {"es": "Impreso", "en": "Print"}, "El Tornillo")],
+    [("gi", "galeria/casas-casa-bloque-uno", "casas", {"es": "Casa 3D", "en": "3D house"}, "Bloque Uno"),
+     ("gi", "galeria/reels-reels-calendario-grano-alto", "reels", {"es": "Contenido del mes", "en": "Monthly content"}, "Grano Alto")],
 ]
 
 
 def muro_home(lang: str) -> str:
     por_id = {s["id"]: s for s in SERVICIOS}
+    demo = "Marca inventada" if lang == "es" else "Made-up brand"
     cols = []
     for col in MURO_HOME:
         out = []
-        for tipo, n, sid, tag in col:
-            if tipo == "v":
-                medio = (f'<video muted loop playsinline preload="none" data-auto width="360" height="640" poster="/media/{n}.webp" tabindex="-1" aria-hidden="true">'
-                         f'<source src="/media/muro-{n}.mp4" type="video/mp4"></video>')
-            elif tipo == "web":
-                w, h = MEDIDAS["landing-vivo"]
-                medio = (f'<span class="pz__barra" aria-hidden="true"><span></span><span></span><span></span></span>'
-                         f'<video muted loop playsinline preload="none" data-auto width="{w}" height="{h}" poster="/media/landing-vivo.webp" tabindex="-1" aria-hidden="true">'
-                         f'<source src="/media/landing-vivo.mp4" type="video/mp4"></video>')
+        for tipo, n, sid, tag, marca in col:
+            if tipo in ("gv", "gw"):
+                w, h = MEDIDAS[n]
+                barra = '<span class="pz__barra" aria-hidden="true"><span></span><span></span><span></span></span>' if tipo == "gw" else ""
+                medio = (f'{barra}<video muted loop playsinline preload="none" data-auto width="{w}" height="{h}" poster="/media/{n}.webp" tabindex="-1" aria-hidden="true">'
+                         f'<source src="/media/{n}.mp4" type="video/mp4"></video>')
+            elif tipo == "g3":
+                medio = (f'<model-viewer class="pz__3d" src="/3d/productos/{n}.glb" alt="{E(tag[lang])}: {E(marca)}" tabindex="-1" auto-rotate auto-rotate-delay="0" '
+                         f'camera-orbit="25deg 72deg auto" rotation-per-second="30deg" interaction-prompt="none" shadow-intensity="1" exposure="1.05" loading="lazy" '
+                         f'poster="/media/galeria/360-giro-{n}.webp"></model-viewer>')
             else:
                 w, h = MEDIDAS[n]
                 medio = f'<img src="/media/{n}.webp" width="{w}" height="{h}" alt="" decoding="async">'
-            out.append(f'<li class="pz pz--{tipo}"><a href="{ruta(lang, por_id[sid][lang]["slug"])}">{medio}'
-                       f'<span class="pz__tag">{E(tag[lang])}</span><span class="visually-hidden">: {E(por_id[sid][lang]["nombre"])}</span></a></li>')
+            clase = {"gv": "v", "gw": "web", "gi": "i", "g3": "3d"}[tipo]
+            out.append(f'<li class="pz pz--{clase}"><a href="{ruta(lang, por_id[sid][lang]["slug"])}">{medio}'
+                       f'<span class="pz__tag">{E(tag[lang])}<span class="pz__marca">{E(marca)}</span></span>'
+                       f'<span class="visually-hidden">: {E(por_id[sid][lang]["nombre"])}. {demo}.</span></a></li>')
         cols.append(f'<ul class="muro__col">{"".join(out)}</ul>')
     return f'<div class="muro">{"".join(cols)}</div>'
 
@@ -492,6 +514,13 @@ def bp_video(n: str, cap: str) -> str:
             f'<source src="/media/muro-{n}.mp4" type="video/mp4"></video><figcaption>{E(cap)}</figcaption></figure>')
 
 
+def bp_gv(n: str, cap: str) -> str:
+    """Video vertical de la galería de las 10 marcas."""
+    w, h = MEDIDAS[n]
+    return (f'<figure class="bp" data-inclina><video muted loop playsinline preload="none" data-auto width="{w}" height="{h}" poster="/media/{n}.webp" aria-hidden="true" tabindex="-1">'
+            f'<source src="/media/{n}.mp4" type="video/mp4"></video><figcaption>{E(cap)}</figcaption></figure>')
+
+
 def bp_img(n: str, alt: str) -> str:
     return f'<figure class="bp" data-inclina>{img(n, alt)}<figcaption>{E(alt)}</figcaption></figure>'
 
@@ -500,15 +529,16 @@ def bloques(lang: str) -> str:
     por_id = {s["id"]: s for s in SERVICIOS}
     es = lang == "es"
     piezas = {
-        "mar": '<div class="bloque__piezas bloque__piezas--3">' + bp_video("reel", "Reel de 28 s" if es else "28 s reel")
-               + bp_video("anuncio-espresso", "Anuncio de 6 s" if es else "6 s ad") + bp_video("anuncio-cold-brew", "Otra variante" if es else "Another variant") + '</div>',
-        "mango": '<div class="bloque__piezas bloque__piezas--marca">' + bp_img("logos", "Hoja de logos de Grano Alto" if es else "Grano Alto logo sheet")
-                 + bp_img("carta", "Carta impresa" if es else "Printed menu")
+        "mar": '<div class="bloque__piezas bloque__piezas--3">' + bp_gv("galeria/anuncios-anuncio-9x16-ritmo-gym", "Anuncio de Ritmo Gym" if es else "Ritmo Gym ad")
+               + bp_gv("galeria/marca-logo-9x16-marea", "Logo animado de Marea" if es else "Marea animated logo")
+               + bp_gv("galeria/anuncios-anuncio-9x16-cacao-samana", "Anuncio de Cacao Samaná" if es else "Cacao Samaná ad") + '</div>',
+        "mango": '<div class="bloque__piezas bloque__piezas--marca">' + bp_img("galeria/marca-tablero-dental-brisa", "Identidad de Dental Brisa" if es else "Dental Brisa identity")
+                 + bp_img("galeria/impresos-menu-marea", "Menú impreso de Marea" if es else "Marea printed menu")
                  + f'<div class="bp">{compara("sonrisa", lang)}<p class="visually-hidden">{"Foto antes y después" if es else "Photo before and after"}</p></div></div>',
         "cielo": '<div class="bloque__piezas bloque__piezas--tres">'
                  + visor("casa", "Modelo 3D de la casa de dos niveles con piscina" if es else "3D model of the two-storey house with pool", "casa-aerea")
-                 + bp_img("vaso", "Vaso de 12 oz en 3D" if es else "12 oz cup in 3D") + '</div>',
-        "flamboyan": navegador(lang),
+                 + visor("productos/larimar-azul", "Estuche de aretes de Larimar Azul en 3D, para girar" if es else "Larimar Azul earring box in 3D, drag to turn", "galeria/360-giro-larimar-azul") + '</div>',
+        "flamboyan": navegador(lang, mid="saona-tours"),
     }
     out = []
     for tono, eti, h, p, ids in BLOQUES[lang]:

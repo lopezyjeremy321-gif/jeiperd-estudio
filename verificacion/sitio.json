@@ -1,17 +1,27 @@
 {
- "axe": {},
+ "axe": {
+  "/webs-y-landings/": [
+   {
+    "id": "color-contrast",
+    "n": 2,
+    "target": [
+     ".navegador--heroe > .navegador__barra[aria-hidden=\"true\"] > p"
+    ]
+   }
+  ]
+ },
  "movil_scroll_horizontal": [],
  "errores_js": [],
  "media_rota": [],
  "heroe_a_1280x800": true,
  "paginas": 25,
- "archivos_media_revisados": 206,
+ "archivos_media_revisados": 205,
  "pruebas": {
   "ejecutadas": 10,
   "ok": true
  },
  "criterios": {
-  "axe_0": true,
+  "axe_0": false,
   "movil_ok": true,
   "heroe_visible": true,
   "media_ok": true,
