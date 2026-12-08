@@ -626,10 +626,11 @@ def galeria(sid: str, lang: str) -> str:
         for g in piezas:
             alt = (f'{g["marca"]}: muestra para una marca inventada' if es else f'{g["marca"]}: sample for an invented brand')
             if g["tipo"] == "glb":
+                casa = g["archivo"].startswith("casas/")
                 cuerpo = (f'<model-viewer class="muestrario__3d" src="/3d/{g["archivo"]}.glb" alt="{E(alt)}" camera-controls auto-rotate auto-rotate-delay="0" '
                           f'rotation-per-second="24deg" interaction-prompt="auto" shadow-intensity="1" exposure="1.05" touch-action="pan-y" loading="lazy" '
-                          f'poster="/media/galeria/360-giro-{mid}.webp"></model-viewer>'
-                          f'<p class="muestrario__ayuda">{"Arrástralo para girarlo" if es else "Drag to turn it"}</p>')
+                          f'poster="/media/galeria/{"casas-casa" if casa else "360-giro"}-{mid}.webp"></model-viewer>'
+                          f'<p class="muestrario__ayuda">{("Arrástrala para girarla" if casa else "Arrástralo para girarlo") if es else "Drag to turn it"}</p>')
                 clase = "muestrario__pieza muestrario__pieza--3d"
             elif g["tipo"] in ("video", "vivo"):
                 vw, vh = MEDIDAS.get(g["archivo"], [720, 1280])

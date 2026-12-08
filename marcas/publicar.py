@@ -23,7 +23,7 @@ PIEZAS = {
     "webs": [("web-recorrido.mp4", "vivo", 0)],
     "fotos": [("foto-escena.png", "img", 1080), ("foto-blanco.png", "img", 1080)],
     "360": [("producto.glb", "glb", 0), ("giro.mp4", "vivo", 0)],
-    "casas": [("casa.png", "img", 1600)],
+    "casas": [("casa.glb", "glb", 0), ("casa.png", "img", 1600)],
     "audio": [("cuna.mp4", "video", 0)],
     "clips": [("clip-9x16.mp4", "video", 0)],
 }
@@ -76,9 +76,10 @@ def main():
                 if tipo == "img":
                     medidas[f"galeria/{base}"] = list(webp(o, DEST / f"{base}.webp", ancho))
                 elif tipo == "glb":  # el producto para girar con el dedo (model-viewer)
-                    (WEB / "3d" / "productos").mkdir(parents=True, exist_ok=True)
-                    shutil.copyfile(o, WEB / "3d" / "productos" / f"{m['id']}.glb")
-                    base = f"productos/{m['id']}"
+                    sub = "casas" if servicio == "casas" else "productos"  # la casa para girar va aparte del producto
+                    (WEB / "3d" / sub).mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(o, WEB / "3d" / sub / f"{m['id']}.glb")
+                    base = f"{sub}/{m['id']}"
                 else:
                     shutil.copyfile(o, DEST / f"{base}.mp4")
                     # póster: un fotograma del final, con la pieza ya armada (el giro: el primero)

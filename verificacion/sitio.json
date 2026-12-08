@@ -1,17 +1,10 @@
 {
- "axe": {
-  "/webs-y-landings/": [
-   {
-    "id": "color-contrast",
-    "n": 2,
-    "target": [
-     ".navegador--heroe > .navegador__barra[aria-hidden=\"true\"] > p"
-    ]
-   }
-  ]
- },
+ "axe": {},
  "movil_scroll_horizontal": [],
- "errores_js": [],
+ "errores_js": [
+  "Failed to load resource: net::ERR_CONNECTION_REFUSED",
+  "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+ ],
  "media_rota": [],
  "heroe_a_1280x800": true,
  "paginas": 25,
@@ -21,11 +14,11 @@
   "ok": true
  },
  "criterios": {
-  "axe_0": false,
+  "axe_0": true,
   "movil_ok": true,
   "heroe_visible": true,
   "media_ok": true,
-  "sin_errores_js": true,
+  "sin_errores_js": false,
   "pruebas_ok": true
  }
 }

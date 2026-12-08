@@ -970,6 +970,91 @@
  ],
  "casas": [
   {
+   "tipo": "glb",
+   "piezas": [
+    {
+     "id": "grano-alto",
+     "tipo": "glb",
+     "archivo": "casas/grano-alto",
+     "marca": "Grano Alto",
+     "rubro": "Café de altura",
+     "lugar": "Jarabacoa"
+    },
+    {
+     "id": "marea",
+     "tipo": "glb",
+     "archivo": "casas/marea",
+     "marca": "Marea",
+     "rubro": "Mariscos frente al mar",
+     "lugar": "Boca Chica"
+    },
+    {
+     "id": "dental-brisa",
+     "tipo": "glb",
+     "archivo": "casas/dental-brisa",
+     "marca": "Dental Brisa",
+     "rubro": "Clínica dental",
+     "lugar": "Santiago"
+    },
+    {
+     "id": "el-tornillo",
+     "tipo": "glb",
+     "archivo": "casas/el-tornillo",
+     "marca": "El Tornillo",
+     "rubro": "Ferretería",
+     "lugar": "Santo Domingo Este"
+    },
+    {
+     "id": "cacao-samana",
+     "tipo": "glb",
+     "archivo": "casas/cacao-samana",
+     "marca": "Cacao Samaná",
+     "rubro": "Chocolate artesanal",
+     "lugar": "Samaná"
+    },
+    {
+     "id": "larimar-azul",
+     "tipo": "glb",
+     "archivo": "casas/larimar-azul",
+     "marca": "Larimar Azul",
+     "rubro": "Joyería de larimar",
+     "lugar": "Barahona"
+    },
+    {
+     "id": "ritmo-gym",
+     "tipo": "glb",
+     "archivo": "casas/ritmo-gym",
+     "marca": "Ritmo Gym",
+     "rubro": "Gimnasio",
+     "lugar": "Piantini"
+    },
+    {
+     "id": "bloque-uno",
+     "tipo": "glb",
+     "archivo": "casas/bloque-uno",
+     "marca": "Bloque Uno",
+     "rubro": "Constructora",
+     "lugar": "Punta Cana"
+    },
+    {
+     "id": "flor-de-bayahibe",
+     "tipo": "glb",
+     "archivo": "casas/flor-de-bayahibe",
+     "marca": "Flor de Bayahíbe",
+     "rubro": "Cosmética natural",
+     "lugar": "La Romana"
+    },
+    {
+     "id": "saona-tours",
+     "tipo": "glb",
+     "archivo": "casas/saona-tours",
+     "marca": "Saona Tours",
+     "rubro": "Excursiones",
+     "lugar": "Bayahíbe"
+    }
+   ]
+  },
+  {
    "tipo": "img",
    "piezas": [
     {

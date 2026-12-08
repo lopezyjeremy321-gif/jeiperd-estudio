@@ -657,13 +657,87 @@ def camara_casa(v, H):
     bpy.context.scene.camera = ob
 
 
+def color_medio(nt):
+    """Color plano que resume la textura: promedio de la imagen _diff por el tinte, si lo hay."""
+    import numpy as np
+    col = np.ones(3)
+    img = next((n.image for n in nt.nodes if n.type == "TEX_IMAGE" and n.image and "_diff" in n.image.name), None)
+    if img:
+        px = np.empty(len(img.pixels), dtype=np.float32)
+        img.pixels.foreach_get(px)
+        col = px.reshape(-1, 4)[::97, :3].mean(axis=0)
+        if any(n.type == "BRIGHTCONTRAST" for n in nt.nodes):
+            col = np.clip(col * 1.25, 0, 1)
+    for n in nt.nodes:
+        if n.type == "MIX" and getattr(n, "data_type", "") == "RGBA" and not n.inputs[6].is_linked:
+            col = col * np.array(n.inputs[6].default_value[:3])
+        if n.type == "VALTORGB":
+            col = col * np.array(n.color_ramp.elements[0].color[:3]) if img else np.array(n.color_ramp.elements[0].color[:3])
+    return (*[float(c) for c in col], 1.0)
+
+
+def para_web(radio):
+    """Deja la escena lista para glTF: corta el fondo lejano, aplana los materiales y quita relieves que el visor web no entiende."""
+    for ob in list(bpy.data.objects):
+        if ob.type in ("LIGHT", "CAMERA"):
+            bpy.data.objects.remove(ob)
+            continue
+        if ob.name != "suelo" and ob.type in ("MESH", "CURVE", "SURFACE", "META", "EMPTY"):
+            c = sum((ob.matrix_world @ Vector(b) for b in ob.bound_box), Vector()) / 8
+            if Vector((c.x, c.y)).length > radio:
+                bpy.data.objects.remove(ob)
+    suelo = bpy.data.objects.get("suelo")
+    if suelo:  # el césped de 400 m se recorta a un círculo alrededor de la casa
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=radio, depth=4, location=(0, 0, 0))
+        disco = bpy.context.active_object
+        bo = suelo.modifiers.new("recorte", "BOOLEAN")
+        bo.operation, bo.object, bo.solver = "INTERSECT", disco, "EXACT"
+        bpy.context.view_layer.objects.active = suelo
+        for mod in list(suelo.modifiers):
+            bpy.ops.object.modifier_apply(modifier=mod.name)
+        bpy.data.objects.remove(disco)
+    for ob in list(bpy.data.objects):  # objetos que solo servían de molde para booleanas
+        if ob.hide_render:
+            bpy.data.objects.remove(ob)
+    for mat in bpy.data.materials:
+        if not mat.use_nodes:
+            continue
+        nt = mat.node_tree
+        p = next((n for n in nt.nodes if n.type == "BSDF_PRINCIPLED"), None)
+        if not p:
+            continue
+        base = p.inputs["Base Color"]
+        plano = color_medio(nt) if base.is_linked else tuple(base.default_value)
+        if mat.name.startswith("cesped"):  # el promedio del césped sale muy claro y amarillo
+            plano = (0.075, 0.16, 0.035, 1.0)
+        for l in list(nt.links):
+            if l.to_node == p:
+                nt.links.remove(l)
+        base.default_value = plano
+        out = next(n for n in nt.nodes if n.type == "OUTPUT_MATERIAL")
+        for l in list(nt.links):
+            if l.to_node == out:
+                nt.links.remove(l)
+        nt.links.new(p.outputs[0], out.inputs["Surface"])  # la hoja de palma pierde el recorte y queda como hoja ancha
+
+
 def main():
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
+    web = "glb" in args
+    args = [a for a in args if a != "glb"]
     for i, m in enumerate(MARCAS):
         if args and m["id"] not in args:
             continue
         bpy.ops.wm.read_factory_settings(use_empty=True)
         v = VARIANTES[i % len(VARIANTES)]
+        if web:  # modelo para girar en la web (model-viewer): casa, jardín, piscina y palmas cercanas
+            H, r = casa(m, v)
+            entorno(m, v, H, r, i)
+            para_web(max(v["W"], v["D"]) / 2 + 9)
+            destino = SAL / m["id"] / "casa.glb"
+            bpy.ops.export_scene.gltf(filepath=str(destino), export_format="GLB", export_apply=True, export_yup=True)
+            print("LISTO", m["id"], "casa.glb", round(destino.stat().st_size / 1e6, 2), "MB", flush=True)
+            continue
         cielo()
         sol()
         H, r = casa(m, v)
