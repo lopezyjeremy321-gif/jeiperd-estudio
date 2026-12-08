@@ -23,7 +23,7 @@ PIEZAS = {
     "webs": [("web-recorrido.mp4", "vivo", 0)],
     "fotos": [("foto-escena.png", "img", 1080), ("foto-blanco.png", "img", 1080)],
     "360": [("producto.glb", "glb", 0), ("giro.mp4", "vivo", 0)],
-    "casas": [("casa.glb", "glb", 0), ("casa.png", "img", 1600)],
+    "casas": [("casa.glb", "glb", 0), ("recorrido.mp4", "vivo", 0), ("casa.png", "img", 1600)],  # el recorrido amueblado va al lado de la casa en 3D
     "audio": [("cuna.mp4", "video", 0)],
     "clips": [("clip-9x16.mp4", "video", 0)],
 }
@@ -83,7 +83,7 @@ def main():
                 else:
                     shutil.copyfile(o, DEST / f"{base}.mp4")
                     # póster: un fotograma del final, con la pieza ya armada (el giro: el primero)
-                    donde = {"giro.mp4": ["-ss", "0"], "web-recorrido.mp4": ["-ss", "0"], "clip-9x16.mp4": ["-ss", "3"], "cuna.mp4": ["-ss", "6"], "reel-9x16.mp4": ["-ss", "1.5"]}.get(archivo, ["-sseof", "-0.6"])  # un fotograma que muestre la pieza
+                    donde = {"giro.mp4": ["-ss", "0"], "recorrido.mp4": ["-ss", "0.5"], "web-recorrido.mp4": ["-ss", "0"], "clip-9x16.mp4": ["-ss", "3"], "cuna.mp4": ["-ss", "6"], "reel-9x16.mp4": ["-ss", "1.5"]}.get(archivo, ["-sseof", "-0.6"])  # un fotograma que muestre la pieza
                     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-threads", "1", *donde, "-i", str(o), "-frames:v", "1", "-c:v", "libwebp", "-quality", "78",
                                     str(DEST / f"{base}.webp")], check=True)
                     medidas[f"galeria/{base}"] = medida_video(o)

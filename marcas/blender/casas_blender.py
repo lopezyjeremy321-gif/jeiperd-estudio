@@ -880,7 +880,7 @@ def camara_recorrido(v, segundos=15, fps=30):
     ncol = max(3, round((W - 0.6) / 2.6) + 1)
     xpas = 0.0 if ncol % 2 == 0 else (W - 1.2) / (ncol - 1) / 2
     ym = yf - (8.2 if v["piscina"] else 5.5)
-    claves = [  # (segundo, posición de la cámara, punto al que mira)
+    claves = [  # (segundo en escala de 15 s, posición de la cámara, punto al que mira)
         (0.0, (0.0, min(ym - 2.5, yf - GAL - 7.5), 1.8), (0, yf, 1.6)),
         (1.2, ((-W * 0.18 + 3.5 + 0.9) if v["piscina"] else 0.0, yf - 4.6, 1.7), (0, yf, 1.6)),  # rodea la piscina
         (2.4, (xpas, yf - GAL - 0.6, 1.65), (0, yf, 1.5)),
@@ -888,12 +888,12 @@ def camara_recorrido(v, segundos=15, fps=30):
         (5.4, (0.0, yf + 0.9, 1.6), (-W / 4, -D / 4 + 0.3, 0.9)),
         (8.2, (-0.6, -0.4, 1.6), (-W / 4, D / 2 - 0.5, 1.1)),
         (11.0, (0.4, -0.6, 1.6), (W / 4, -D / 4, 0.8)),
-        (segundos, ((xt + W / 2) / 2, -0.2, 1.6), (xb, D / 2 - 1.0, 0.7)),
+        (15.0, ((xt + W / 2) / 2, -0.2, 1.6), (xb, D / 2 - 1.0, 0.7)),
     ]
     s = bpy.context.scene
     s.frame_start, s.frame_end, s.render.fps = 1, int(segundos * fps), fps
     for seg, pos, obj in claves:
-        f = 1 + int(seg * fps)
+        f = 1 + round(seg / 15.0 * (int(segundos * fps) - 1))  # los tiempos están en una escala de 15 s
         cam.location, mira.location = pos, obj
         cam.keyframe_insert("location", frame=f)
         mira.keyframe_insert("location", frame=f)
@@ -941,7 +941,7 @@ def main():
             H, r = casa(m, v)
             entorno(m, v, H, r, i)
             interior(m, v, H, r, i)
-            camara_recorrido(v)
+            camara_recorrido(v, segundos=float(os.environ.get("SEG", "12")))
             if os.environ.get("RAYO"):  # depuración: qué objeto tapa el piso y el techo
                 dg = bpy.context.evaluated_depsgraph_get()
                 for org, dr in (((-v["W"] / 4, -v["D"] / 4, 1.5), (0, 0, -1)), ((-v["W"] / 4, -v["D"] / 4, 1.5), (0, 0, 1))):
@@ -963,7 +963,7 @@ def main():
                     bpy.ops.render.render(write_still=True)
                 print("LISTO", m["id"], "fotos del recorrido", flush=True)
             else:  # EEVEE en la GPU; retoma donde quedó (no pisa fotogramas hechos)
-                eevee_cfg(1920, 1080)
+                eevee_cfg(*(int(x) for x in os.environ.get("RES", "1280x720").split("x")))
                 s.render.filepath = str(SAL / m["id"] / "recorrido_frames" / "f")
                 s.render.image_settings.file_format = "JPEG"
                 s.render.image_settings.quality = 92
