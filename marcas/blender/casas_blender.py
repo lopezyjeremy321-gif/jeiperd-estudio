@@ -8,6 +8,7 @@ from pathlib import Path
 
 import bmesh
 import bpy
+import os
 from mathutils import Vector
 
 AQUI = Path(__file__).resolve().parent
@@ -721,10 +722,255 @@ def para_web(radio):
         nt.links.new(p.outputs[0], out.inputs["Surface"])  # la hoja de palma pierde el recorte y queda como hoja ancha
 
 
+# ---------- interior amueblado y recorrido ----------
+MUEBLES = ASSETS / "muebles"  # Poly Haven CC0 (bajar_muebles.py)
+
+
+def mueble(pid, x, y, giro=0.0, z=0.3, escala=1.0):
+    """Importa un mueble de Poly Haven, lo apoya en el piso (z) centrado en (x, y) y lo gira (grados) en Z."""
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(MUEBLES / pid / f"{pid}.gltf"))
+    nuevos = [o for o in bpy.data.objects if o not in antes]
+    raiz = bpy.data.objects.new(pid, None)
+    bpy.context.collection.objects.link(raiz)
+    for o in nuevos:
+        if o.parent is None:
+            o.parent = raiz
+    bpy.context.view_layer.update()
+    pts = [o.matrix_world @ Vector(b) for o in nuevos if o.type == "MESH" for b in o.bound_box]
+    lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
+    hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
+    centro = Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))
+    for o in nuevos:
+        if o.parent is raiz:
+            o.location -= centro
+    raiz.scale = (escala,) * 3
+    raiz.rotation_euler = (0, 0, math.radians(giro))
+    raiz.location = (x, y, z)
+    return raiz, (hi - lo) * escala
+
+
+def luz_area(c, tam, energia, color=(1.0, 0.72, 0.45)):
+    l = bpy.data.lights.new("techo", "AREA")
+    l.size, l.energy, l.color = tam, energia, color
+    ob = bpy.data.objects.new("techo", l)
+    bpy.context.collection.objects.link(ob)
+    ob.location = c  # mira hacia abajo por defecto
+    return ob
+
+
+def recortar(obj, cortadores, mat_nuevo=None):
+    for k, cort in enumerate(cortadores):
+        bo = obj.modifiers.new(f"hueco{k}", "BOOLEAN")
+        bo.operation, bo.object, bo.solver = "DIFFERENCE", cort, "EXACT"
+        if mat_nuevo:
+            bo.material_mode = "TRANSFER"
+    bpy.context.view_layer.objects.active = obj
+    for mod in list(obj.modifiers):
+        bpy.ops.object.modifier_apply(modifier=mod.name)
+
+
+def interior(m, v, H, r, i):
+    """Vacía la casa, abre puerta y ventanas y amuebla la planta baja: sala, comedor, cocina abierta y dormitorio."""
+    W, D = v["W"], v["D"]
+    z0, techo_z = 0.3, (0.3 + PISO - 0.15 if v["pisos"] == 2 else H - 0.24)
+    yeso = mat_textura("yeso", "repello", "plastered_wall_04", 0.45, tinte=(0.93, 0.9, 0.84), relieve=0.25)
+    cols = [lin(h) for _, h in m["colores"]]
+    acento = max(cols, key=sat3)
+    # moldes: el hueco interior (lleva el yeso a las caras nuevas), la puerta y cada ventana
+    moldes = [caja("_hueco", (0, 0, (z0 + techo_z) / 2), (W - 0.4, D - 0.4, techo_z - z0), yeso),
+              caja("_puerta", (0, -D / 2, z0 + 1.25), (1.25, 1.0, 2.5), yeso)]
+    for ob in list(bpy.data.objects):
+        if ob.name.startswith(("vidrio", "montante")) and ob.type == "MESH":
+            d = ob.dimensions
+            c = sum((ob.matrix_world @ Vector(b) for b in ob.bound_box), Vector()) / 8
+            if c.z > techo_z:
+                continue
+            fx = d.y < d.x  # vidrio del frente (delgado en Y) o de lado (delgado en X)
+            moldes.append(caja("_ventana", tuple(c), (d.x, 1.0, d.z) if fx else (1.0, d.y, d.z), yeso))
+    recortar(bpy.data.objects["muros"], moldes, yeso)
+    # el zócalo se vacía un poco más ancho: su cara queda escondida dentro del muro (si coinciden, sale negra)
+    hueco_z = caja("_hueco_z", (0, 0, (z0 + techo_z) / 2), (W - 0.36, D - 0.36, techo_z - z0), yeso)
+    recortar(bpy.data.objects["zocalo"], [hueco_z] + moldes[1:], yeso)
+    bpy.data.objects.remove(hueco_z)
+    for ob in moldes:
+        bpy.data.objects.remove(ob)
+    for ob in list(bpy.data.objects):
+        if ob.name.startswith("puerta") and ob.type == "MESH" and not ob.name.startswith("puerta_balcon"):
+            bpy.data.objects.remove(ob)  # la puerta queda abierta (se quita la hoja)
+    vid = bpy.data.materials.get("vidrio")
+    if vid:  # vidrio claro en vez del vidrio con luz falsa de dentro
+        p = principled(vid)
+        p.inputs["Emission Strength"].default_value = 0.0
+        p.inputs["Base Color"].default_value = (0.8, 0.9, 0.95, 1)
+        p.inputs["Alpha"].default_value = 0.12
+        p.inputs["Roughness"].default_value = 0.02
+        vid.surface_render_method = "BLENDED" if hasattr(vid, "surface_render_method") else None
+    # piso de madera y techo de yeso
+    caja("piso_int", (0, 0, z0 + 0.0), (W - 0.38, D - 0.38, 0.04), mat_textura("tablones_int", "tablones", next(p.stem.replace("_diff", "") for p in (ASSETS / "tablones").glob("*_diff.jpg")), 0.6, tinte=(1.0, 0.78, 0.55), fuerza_tinte=0.55, relieve=0.4))
+    caja("cielo_raso", (0, 0, techo_z - 0.02), (W - 0.38, D - 0.38, 0.04), mat_liso("cielo_raso", (0.9, 0.88, 0.83), rough=0.9))
+    # tabiques del dormitorio (atrás a la derecha) con su puerta
+    yt = 0.35
+    xt = max(0.6, W * 0.08)
+    alto = techo_z - z0
+    caja("tabique", (xt, (yt + D / 2) / 2, z0 + alto / 2), (0.12, D / 2 - yt, alto), yeso)
+    xp = (xt + W / 2) / 2
+    caja("tabique", ((xt + xp - 0.55) / 2, yt, z0 + alto / 2), (xp - 0.55 - xt, 0.12, alto), yeso)
+    caja("tabique", ((xp + 0.55 + W / 2 - 0.2) / 2, yt, z0 + alto / 2), (W / 2 - 0.2 - xp - 0.55, 0.12, alto), yeso)
+    caja("dintel", (xp, yt, techo_z - 0.3), (1.1, 0.12, 0.6), yeso)
+    # sala (adelante a la izquierda)
+    xs = -W / 2 + 0.2
+    mueble("sofa_03", xs + 0.55, -D / 4, giro=-90)
+    mueble("throw_pillows_01", xs + 0.55, -D / 4, giro=-90, z=0.75)
+    mueble("modern_coffee_table_01", xs + 1.85, -D / 4)
+    mueble("modern_arm_chair_01", xs + 3.2, -D / 4 - 0.4, giro=110)
+    mueble("potted_plant_04", xs + 0.45, -D / 2 + 0.6)
+    mueble("side_table_01", xs + 0.45, -D / 4 + 1.35)
+    mueble("ceramic_vase_03", xs + 0.45, -D / 4 + 1.35, z=0.3 + 0.55)
+    mueble("hanging_picture_frame_02", xs + 0.04, -D / 4, giro=-90, z=1.55)
+    # comedor (adelante a la derecha)
+    xc, yc = W / 4, -D / 4
+    mueble("dining_table", xc, yc)
+    for k, (dx, dy, g) in enumerate(((-0.55, -0.55, 0), (0.55, -0.55, 0), (-0.55, 0.55, 180), (0.55, 0.55, 180))):
+        mueble("dining_chair_02", xc + dx, yc + dy, giro=g)
+    mueble("potted_plant_01", W / 2 - 0.55, -D / 2 + 0.55)
+    # cocina abierta (atrás a la izquierda): muebles bajos, encimera, alacenas e isla con banquetas
+    madera_k = mat_liso("cocina", mezcla(acento, (0.15, 0.1, 0.07), 0.35), rough=0.5)
+    encimera = mat_liso("encimera", (0.82, 0.8, 0.76), rough=0.25)
+    x0k, x1k = -W / 2 + 0.2, xt - 0.06
+    yk = D / 2 - 0.2 - 0.3
+    caja("cocina_baja", ((x0k + x1k) / 2, yk, z0 + 0.43), (x1k - x0k, 0.6, 0.86), madera_k)
+    caja("encimera", ((x0k + x1k) / 2, yk - 0.02, z0 + 0.88), (x1k - x0k, 0.64, 0.04), encimera)
+    caja("alacena", ((x0k + x1k) / 2, D / 2 - 0.2 - 0.18, z0 + 1.95), (x1k - x0k, 0.36, 0.7), madera_k)
+    xi = (x0k + x1k) / 2
+    caja("isla", (xi, yk - 1.5, z0 + 0.45), (min(1.8, x1k - x0k - 0.6), 0.8, 0.9), madera_k)
+    caja("isla_tope", (xi, yk - 1.5, z0 + 0.92), (min(1.8, x1k - x0k - 0.6) + 0.1, 0.9, 0.04), encimera)
+    for dx in (-0.45, 0.45):
+        mueble("bar_chair_round_01", xi + dx, yk - 2.25)
+    # dormitorio (atrás a la derecha)
+    xb = (xt + W / 2) / 2
+    _, tam = mueble("old_bed_frame", xb, D / 2 - 0.2 - 1.1, giro=180)
+    for s in (-1, 1):
+        mueble("painted_wooden_nightstand", xb + s * (tam.x / 2 + 0.35), D / 2 - 0.45, giro=180)
+    mueble("modern_wooden_cabinet", W / 2 - 0.45, yt + 0.9, giro=90)
+    # televisor frente al sofá, sobre un mueble bajo contra el tabique de la cocina
+    # luces cálidas de techo por zona (la hora es el atardecer de las fotos)
+    for c, tam_l, e in (((-W / 4, -D / 4), 1.6, 160), ((W / 4, -D / 4), 1.4, 140), ((xi, yk - 0.8), 1.4, 130), ((xb, D / 4 + 0.6), 1.2, 90)):
+        luz_area((c[0], c[1], techo_z - 0.62), tam_l, e * 3.5)  # bajo la pantalla de la lámpara
+        arriba = luz_area((c[0], c[1], techo_z - 0.7), tam_l * 1.6, e * 0.9)
+        arriba.rotation_euler = (math.pi, 0, 0)  # baña el cielo raso, como una lámpara colgante real
+        mueble("modern_ceiling_lamp_01", c[0], c[1], z=techo_z - 0.55)
+
+
+def camara_recorrido(v, segundos=15, fps=30):
+    """Recorrido: llega por el jardín, entra por la puerta, mira la sala, la cocina, el comedor y se asoma al dormitorio."""
+    W, D = v["W"], v["D"]
+    yf = -D / 2
+    c = bpy.data.cameras.new("recorrido")
+    c.lens, c.sensor_width = 20, 36
+    cam = bpy.data.objects.new("recorrido", c)
+    bpy.context.collection.objects.link(cam)
+    mira = bpy.data.objects.new("mira", None)
+    bpy.context.collection.objects.link(mira)
+    t = cam.constraints.new("TRACK_TO")
+    t.target, t.track_axis, t.up_axis = mira, "TRACK_NEGATIVE_Z", "UP_Y"
+    xt = max(0.6, W * 0.08)
+    xb = (xt + W / 2) / 2
+    # pasa entre dos columnas de la galería (si hay una al centro, se corre medio vano)
+    ncol = max(3, round((W - 0.6) / 2.6) + 1)
+    xpas = 0.0 if ncol % 2 == 0 else (W - 1.2) / (ncol - 1) / 2
+    ym = yf - (8.2 if v["piscina"] else 5.5)
+    claves = [  # (segundo, posición de la cámara, punto al que mira)
+        (0.0, (0.0, min(ym - 2.5, yf - GAL - 7.5), 1.8), (0, yf, 1.6)),
+        (1.2, ((-W * 0.18 + 3.5 + 0.9) if v["piscina"] else 0.0, yf - 4.6, 1.7), (0, yf, 1.6)),  # rodea la piscina
+        (2.4, (xpas, yf - GAL - 0.6, 1.65), (0, yf, 1.5)),
+        (3.6, (0.0, yf - 0.9, 1.6), (0, yf + 2, 1.4)),
+        (5.4, (0.0, yf + 0.9, 1.6), (-W / 4, -D / 4 + 0.3, 0.9)),
+        (8.2, (-0.6, -0.4, 1.6), (-W / 4, D / 2 - 0.5, 1.1)),
+        (11.0, (0.4, -0.6, 1.6), (W / 4, -D / 4, 0.8)),
+        (segundos, ((xt + W / 2) / 2, -0.2, 1.6), (xb, D / 2 - 1.0, 0.7)),
+    ]
+    s = bpy.context.scene
+    s.frame_start, s.frame_end, s.render.fps = 1, int(segundos * fps), fps
+    for seg, pos, obj in claves:
+        f = 1 + int(seg * fps)
+        cam.location, mira.location = pos, obj
+        cam.keyframe_insert("location", frame=f)
+        mira.keyframe_insert("location", frame=f)
+    for ob in (cam, mira):
+        for fc in ob.animation_data.action.fcurves if hasattr(ob.animation_data.action, "fcurves") else []:
+            for k in fc.keyframe_points:
+                k.interpolation = "BEZIER"
+                k.handle_left_type = k.handle_right_type = "AUTO_CLAMPED"
+    s.camera = cam
+
+
+def eevee_cfg(w, h):
+    s = bpy.context.scene
+    for motor in ("BLENDER_EEVEE_NEXT", "BLENDER_EEVEE"):
+        try:
+            s.render.engine = motor
+            break
+        except TypeError:
+            continue
+    s.render.resolution_x, s.render.resolution_y = w, h
+    import os
+    s.render.resolution_percentage = int(os.environ.get("PRUEBA", "100"))
+    e = s.eevee
+    for k, val in (("taa_render_samples", 48), ("use_raytracing", True), ("use_shadows", True), ("use_gtao", True)):
+        if hasattr(e, k):
+            setattr(e, k, val)
+    s.view_settings.view_transform = "AgX"
+    s.view_settings.look = "AgX - Punchy"
+
+
 def main():
     args = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     web = "glb" in args
-    args = [a for a in args if a != "glb"]
+    reco = "recorrido" in args
+    prueba_fotos = "fotos" in args  # recorrido: solo unos fotogramas sueltos para revisar
+    args = [a for a in args if a not in ("glb", "recorrido", "fotos")]
+    if reco:
+        for i, m in enumerate(MARCAS):
+            if args and m["id"] not in args:
+                continue
+            bpy.ops.wm.read_factory_settings(use_empty=True)
+            v = VARIANTES[i % len(VARIANTES)]
+            cielo()
+            sol()
+            H, r = casa(m, v)
+            entorno(m, v, H, r, i)
+            interior(m, v, H, r, i)
+            camara_recorrido(v)
+            if os.environ.get("RAYO"):  # depuración: qué objeto tapa el piso y el techo
+                dg = bpy.context.evaluated_depsgraph_get()
+                for org, dr in (((-v["W"] / 4, -v["D"] / 4, 1.5), (0, 0, -1)), ((-v["W"] / 4, -v["D"] / 4, 1.5), (0, 0, 1))):
+                    z = org
+                    for _ in range(4):
+                        ok, loc, nor, idx, ob, _m = bpy.context.scene.ray_cast(dg, Vector(z), Vector(dr))
+                        if not ok:
+                            break
+                        mat = ob.material_slots[ob.data.polygons[idx].material_index].material.name if ob.type == "MESH" and ob.material_slots else "-"
+                        print("RAYO", dr, ob.name, round(loc.z, 3), tuple(round(c, 2) for c in nor), mat, flush=True)
+                        z = loc + Vector(dr) * 0.001
+                return
+            s = bpy.context.scene
+            if prueba_fotos:  # Cycles en CPU con pocas muestras: no necesita la GPU
+                render_cfg(1280, 720, 24)
+                for f in [int(x) for x in os.environ.get("FOTOS", "1,100,170,250,330,450").split(",")]:
+                    s.frame_set(f)
+                    s.render.filepath = str(SAL / m["id"] / "recorrido_prueba" / f"f{f:03d}.png")
+                    bpy.ops.render.render(write_still=True)
+                print("LISTO", m["id"], "fotos del recorrido", flush=True)
+            else:  # EEVEE en la GPU; retoma donde quedó (no pisa fotogramas hechos)
+                eevee_cfg(1920, 1080)
+                s.render.filepath = str(SAL / m["id"] / "recorrido_frames" / "f")
+                s.render.image_settings.file_format = "JPEG"
+                s.render.image_settings.quality = 92
+                s.render.use_overwrite, s.render.use_placeholder = False, True
+                bpy.ops.render.render(animation=True)
+                print("LISTO", m["id"], "recorrido", flush=True)
+        return
     for i, m in enumerate(MARCAS):
         if args and m["id"] not in args:
             continue
