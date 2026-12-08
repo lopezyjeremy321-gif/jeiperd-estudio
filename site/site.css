@@ -486,3 +486,26 @@ model-viewer::part(default-progress-bar) { display: none; }
 .galeria__pieza figcaption a { color: inherit; }
 @media (max-width: 60rem) { .galeria--alta { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 40rem) { .galeria--alta { grid-template-columns: repeat(2, minmax(0, 1fr)); } .galeria--ancha { grid-template-columns: 1fr; } }
+
+/* Muestrario: selector de las 10 marcas de demostración y la pieza de cada una, funcionando */
+.muestrario__marcas { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: var(--space-md) 0 var(--space-lg); }
+.muestrario__marcas [role="tab"] { font: inherit; font-size: var(--text-sm); font-weight: 600; padding: 0.55rem 1.05rem; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--color-tinta); background: var(--blanco); color: var(--color-tinta); transition: background-color .2s, color .2s, transform .2s; }
+.muestrario__marcas [role="tab"]:hover { transform: translateY(-2px); }
+.muestrario__marcas [role="tab"][aria-selected="true"] { background: var(--color-tinta); color: var(--blanco); }
+.muestrario__marcas [role="tab"]:focus-visible, .muestrario__panel:focus-visible { outline: 3px solid var(--color-flamboyan); outline-offset: 3px; }
+.muestrario__panel { border-radius: 24px; background: var(--color-paper-2); padding: clamp(1rem, 3vw, 2.2rem); }
+.muestrario__escena { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: var(--space-lg); }
+.muestrario__pieza { margin: 0; flex: 1 1 18rem; max-width: 100%; display: grid; justify-items: stretch; gap: 0.5rem; text-align: center; }
+.muestrario__pieza--alta { flex: 0 1 22rem; }
+.muestrario__pieza--cuadrada { flex: 0 1 30rem; }
+.muestrario__pieza--ancha { flex: 1 1 36rem; }
+.muestrario__pieza--3d { flex: 1 1 26rem; }
+.muestrario__pieza img, .muestrario__pieza video { width: 100%; height: auto; max-height: 78vh; object-fit: contain; border-radius: 14px; background: var(--color-paper-3); box-shadow: var(--sombra-pieza); }
+.muestrario__pieza .navegador { max-width: none; }
+.muestrario__pieza .navegador video { border-radius: 0; box-shadow: none; max-height: none; }
+.muestrario__3d { display: block; width: 100%; height: auto; aspect-ratio: 1 / 1; min-height: 18rem; border-radius: 14px; background: radial-gradient(circle at 50% 40%, var(--blanco), var(--color-paper-3)); box-shadow: var(--sombra-pieza); }
+.muestrario__ayuda { margin: 0; font-size: var(--text-sm); color: var(--color-ink-2); }
+.muestrario__pie { margin: var(--space-md) 0 0; color: var(--color-ink-2); line-height: 2.4; }
+.muestrario__pie a { margin-left: 0.6rem; }
+.muestrario__pie a:not(.btn) { color: inherit; }

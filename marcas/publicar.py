@@ -18,12 +18,14 @@ DEST = WEB / "media" / "galeria"
 PIEZAS = {
     "marca": [("tablero.png", "img", 1600), ("logo-9x16.mp4", "video", 0)],
     "anuncios": [("anuncio-9x16.mp4", "video", 0), ("anuncios.png", "img", 1600)],
-    "reels": [("reels-calendario.png", "img", 1600)],
+    "reels": [("reel-9x16.mp4", "video", 0), ("reels-calendario.png", "img", 1600)],
     "impresos": [("menu.png", "img", 900)],
-    "webs": [("landing-d.png", "img", 1200)],
+    "webs": [("web-recorrido.mp4", "vivo", 0)],
     "fotos": [("foto-escena.png", "img", 1080), ("foto-blanco.png", "img", 1080)],
-    "360": [("giro.mp4", "video", 0)],
+    "360": [("producto.glb", "glb", 0), ("giro.mp4", "vivo", 0)],
     "casas": [("casa.png", "img", 1600)],
+    "audio": [("cuna.mp4", "video", 0)],
+    "clips": [("clip-9x16.mp4", "video", 0)],
 }
 
 
@@ -73,14 +75,18 @@ def main():
                 base = f"{servicio}-{o.stem}-{m['id']}"
                 if tipo == "img":
                     medidas[f"galeria/{base}"] = list(webp(o, DEST / f"{base}.webp", ancho))
+                elif tipo == "glb":  # el producto para girar con el dedo (model-viewer)
+                    (WEB / "3d" / "productos").mkdir(parents=True, exist_ok=True)
+                    shutil.copyfile(o, WEB / "3d" / "productos" / f"{m['id']}.glb")
+                    base = f"productos/{m['id']}"
                 else:
                     shutil.copyfile(o, DEST / f"{base}.mp4")
                     # póster: un fotograma del final, con la pieza ya armada (el giro: el primero)
-                    donde = ["-ss", "0"] if archivo == "giro.mp4" else ["-sseof", "-0.6"]  # el giro empieza de frente
-                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *donde, "-i", str(o), "-frames:v", "1", "-c:v", "libwebp", "-quality", "78",
+                    donde = {"giro.mp4": ["-ss", "0"], "web-recorrido.mp4": ["-ss", "0"], "clip-9x16.mp4": ["-ss", "3"], "cuna.mp4": ["-ss", "6"], "reel-9x16.mp4": ["-ss", "1.5"]}.get(archivo, ["-sseof", "-0.6"])  # un fotograma que muestre la pieza
+                    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-threads", "1", *donde, "-i", str(o), "-frames:v", "1", "-c:v", "libwebp", "-quality", "78",
                                     str(DEST / f"{base}.webp")], check=True)
                     medidas[f"galeria/{base}"] = medida_video(o)
-                item = {"tipo": tipo, "archivo": f"galeria/{base}", "marca": m["nombre"], "rubro": m["rubro"], "lugar": m["lugar"]}
+                item = {"id": m["id"], "tipo": tipo, "archivo": base if tipo == "glb" else f"galeria/{base}", "marca": m["nombre"], "rubro": m["rubro"], "lugar": m["lugar"]}
                 pdf = SAL / m["id"] / "menu-imprenta.pdf"
                 if servicio == "impresos" and pdf.exists():
                     shutil.copyfile(pdf, DEST / f"menu-imprenta-{m['id']}.pdf")

@@ -47,6 +47,32 @@
   }), { threshold: 0.15 });
   document.querySelectorAll("video[data-auto]").forEach((v) => { v.muted = true; vistos.observe(v); });
 
+  /* 2b. Muestrario: pestañas con las 10 marcas de demostración (flechas, Inicio y Fin; pausa lo que queda oculto) */
+  document.querySelectorAll("[data-muestrario]").forEach((caja) => {
+    const tabs = [...caja.querySelectorAll('[role="tab"]')];
+    const elegir = (i, foco) => {
+      tabs.forEach((t, k) => {
+        const on = k === i;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.tabIndex = on ? 0 : -1;
+        const p = document.getElementById(t.getAttribute("aria-controls"));
+        p.hidden = !on;
+        if (!on) p.querySelectorAll("video").forEach((v) => v.pause());
+      });
+      if (foco) tabs[i].focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => elegir(i, false));
+      t.addEventListener("keydown", (e) => {
+        const n = tabs.length;
+        const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: n - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault();
+        elegir((j + n) % n, true);
+      });
+    });
+  });
+
   /* 3. Luz que sigue al puntero en los héroes */
   if (fino && !quieto) {
     document.querySelectorAll("[data-luz]").forEach((el) => {
@@ -166,3 +192,14 @@
     marcar();
   }
 })();
+
+/* 2c. Visores 3D: cada model-viewer trae una región «Live announcements» con el mismo nombre;
+   si hay dos en la página, los lectores de pantalla no las distinguen. Se les pone el nombre del modelo. */
+if (window.customElements) {
+  customElements.whenDefined("model-viewer").then(() => {
+    document.querySelectorAll("model-viewer").forEach((mv) => {
+      const region = mv.shadowRoot && mv.shadowRoot.querySelector('[role="region"]');
+      if (region) region.setAttribute("aria-label", "Avisos del visor 3D: " + (mv.getAttribute("alt") || "modelo"));
+    });
+  });
+}

@@ -576,36 +576,63 @@ def portada(lang: str) -> str:
 
 
 def galeria(sid: str, lang: str) -> str:
-    """Serie de 10 piezas, una por marca de demostración (todas inventadas), generada en marcas/ y pasada con marcas/publicar.py."""
+    """Muestrario de la categoría: eliges una de las 10 marcas de demostración (todas inventadas) y ves su pieza funcionando:
+    video con sonido, producto 3D que se gira, landing que se recorre sola o foto grande. Lo arma marcas/publicar.py."""
     series = GALERIA.get(sid)
     if not series:
         return ""
     es = lang == "es"
-    bloques = []
-    for serie in series:
-        celdas = []
-        for g in serie["piezas"]:
-            pie_ = (f'<b>{E(g["marca"])}</b>, {E(g["rubro"].lower()) if es else "demo brand"} {"en" if es else "in"} {E(g["lugar"])}.')
+    n = len(series[0]["piezas"])
+    tabs, paneles = [], []
+    for k in range(n):
+        piezas = [serie["piezas"][k] for serie in series]
+        g0 = piezas[0]
+        mid = g0.get("id", str(k))
+        pid, tid = f"m-{sid}-{mid}", f"t-{sid}-{mid}"
+        sel = k == 0
+        fuera = "" if sel else ' tabindex="-1"'
+        tabs.append(f'<button type="button" role="tab" id="{tid}" aria-controls="{pid}" aria-selected="{"true" if sel else "false"}"{fuera}>{E(g0["marca"])}</button>')
+        celdas, enlaces = [], []
+        for g in piezas:
             alt = (f'{g["marca"]}: muestra para una marca inventada' if es else f'{g["marca"]}: sample for an invented brand')
-            if g["tipo"] == "video":
+            if g["tipo"] == "glb":
+                cuerpo = (f'<model-viewer class="muestrario__3d" src="/3d/{g["archivo"]}.glb" alt="{E(alt)}" camera-controls auto-rotate auto-rotate-delay="0" '
+                          f'rotation-per-second="24deg" interaction-prompt="auto" shadow-intensity="1" exposure="1.05" touch-action="pan-y" loading="lazy" '
+                          f'poster="/media/galeria/360-giro-{mid}.webp"></model-viewer>'
+                          f'<p class="muestrario__ayuda">{"Arrástralo para girarlo" if es else "Drag to turn it"}</p>')
+                clase = "muestrario__pieza muestrario__pieza--3d"
+            elif g["tipo"] in ("video", "vivo"):
                 vw, vh = MEDIDAS.get(g["archivo"], [720, 1280])
-                bucle = " loop muted" if "giro" in g["archivo"] else ""  # el giro de 360° no tiene sonido
-                cuerpo = (f'<video controls preload="none" playsinline{bucle} width="{vw}" height="{vh}" poster="/media/{g["archivo"]}.webp" aria-label="{E(alt)}">'
+                attrs = ' muted loop playsinline data-auto aria-hidden="true" tabindex="-1"' if g["tipo"] == "vivo" else f' controls playsinline aria-label="{E(alt)}"'
+                cuerpo = (f'<video preload="none"{attrs} width="{vw}" height="{vh}" poster="/media/{g["archivo"]}.webp">'
                           f'<source src="/media/{g["archivo"]}.mp4" type="video/mp4"></video>')
+                if g.get("enlace"):  # la landing de verdad, en una ventana de navegador
+                    cuerpo = (f'<div class="navegador"><div class="navegador__barra" aria-hidden="true"><span></span><span></span><span></span>'
+                              f'<p>{E(g["enlace"])}</p></div>{cuerpo}</div>')
+                clase = f'muestrario__pieza muestrario__pieza--{"ancha" if vw > vh else "alta" if vh > vw else "cuadrada"}'
             else:
+                w, h = MEDIDAS[g["archivo"]]
                 cuerpo = img(g["archivo"], alt)
-            pdf = (f' <a href="/media/{g["pdf"]}" download>{"PDF de imprenta" if es else "Print PDF"}</a>') if g.get("pdf") else ""
+                clase = f'muestrario__pieza muestrario__pieza--{"ancha" if w > h else "alta" if h > w else "cuadrada"}'
+            celdas.append(f'<figure class="{clase}">{cuerpo}</figure>')
+            if g.get("pdf"):
+                enlaces.append(f'<a href="/media/{g["pdf"]}" download>{"Descargar el PDF de imprenta" if es else "Download the print PDF"}</a>')
             if g.get("enlace"):
-                cuerpo = f'<a href="{g["enlace"]}">{cuerpo}</a>'
-                pdf = f' <a href="{g["enlace"]}">{"Ábrela" if es else "Open it"} <span aria-hidden="true">↗</span></a>'
-            celdas.append(f'<li><figure class="galeria__pieza">{cuerpo}<figcaption>{pie_}{pdf}</figcaption></figure></li>')
-        ancho = MEDIDAS[serie["piezas"][0]["archivo"]][0] > MEDIDAS[serie["piezas"][0]["archivo"]][1]
-        bloques.append(f'<ul class="galeria galeria--{"ancha" if ancho else "alta"}" role="list">{"".join(celdas)}</ul>')
+                enlaces.append(f'<a class="btn btn--secondary" href="{g["enlace"]}">{"Ábrela y tócala" if es else "Open it and try it"} <span aria-hidden="true">↗</span></a>')
+        pie_ = (f'<b>{E(g0["marca"])}</b>, {E(g0["rubro"].lower())} en {E(g0["lugar"])}. Marca inventada para la demo.' if es
+                else f'<b>{E(g0["marca"])}</b>, a demo brand from {E(g0["lugar"])}. The brand is invented.')
+        paneles.append(f'<div class="muestrario__panel" role="tabpanel" id="{pid}" aria-labelledby="{tid}" tabindex="0"{"" if sel else " hidden"}>'
+                       f'<div class="muestrario__escena">{"".join(celdas)}</div><p class="muestrario__pie">{pie_} {" ".join(enlaces)}</p></div>')
     titulo = "10 marcas, 10 muestras" if es else "10 brands, 10 samples"
-    txt = ("Una pieza para cada una de nuestras 10 marcas de demostración. Todas las marcas son inventadas: así ves el mismo servicio en rubros distintos."
-           if es else "One piece for each of our 10 demo brands. Every brand is invented, so you can see the same service across different kinds of business.")
-    return (f'<section class="container seccion" aria-labelledby="h-galeria"><h2 id="h-galeria" class="titular">{titulo}</h2>'
-            f'<p class="lead">{txt}</p>{"".join(bloques)}</section>')
+    txt = ("Elige una marca y mira la pieza funcionando. Todas las marcas son inventadas: así ves el mismo servicio en rubros distintos."
+           if es else "Pick a brand and see the piece working. Every brand is invented, so you can see the same service across different kinds of business.")
+    return (f'<section class="container seccion muestrario" aria-labelledby="h-galeria" data-muestrario><h2 id="h-galeria" class="titular">{titulo}</h2>'
+            f'<p class="lead">{txt}</p><div class="muestrario__marcas" role="tablist" aria-label="{"Elige una marca" if es else "Pick a brand"}">{"".join(tabs)}</div>'
+            f'{"".join(paneles)}</section>')
+
+
+def con_3d(sid: str) -> bool:
+    return any(g["tipo"] == "glb" for serie in GALERIA.get(sid, []) for g in serie["piezas"])
 
 
 def servicio(s: dict, lang: str) -> str:
@@ -630,7 +657,7 @@ def servicio(s: dict, lang: str) -> str:
         muestras = f'<div class="muestra__celda" data-inclina>{media(principal, lang)}</div>' + muestras
     else:
         heroe = ""
-    extra, tres = "", False
+    extra, tres = "", con_3d(s["id"])
     if s["id"] == "360":
         tres = True
         extra = (f'<section class="tres" aria-labelledby="h-tres"><div class="container tres__grid"><div class="tres__texto"><h2 id="h-tres" class="titular">{x["tres_h"]}</h2>'

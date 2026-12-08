@@ -81,7 +81,7 @@ def main():
             media |= set(pg.evaluate("""[...document.querySelectorAll('[src],[href],[poster]')].flatMap(e => ['src','href','poster'].map(a => e.getAttribute(a)))
                 .filter(u => u && u.startsWith('/media/'))"""))
         cargar = ("(async () => { for (let y = 0; y < document.body.scrollHeight; y += 400) { scrollTo(0, y); await new Promise(r => setTimeout(r, 80)); }"
-                  " scrollTo(0, 0); await Promise.all([...document.images].map(i => i.decode().catch(() => 0))); })()")
+                  " scrollTo(0, 0); await Promise.all([...document.images].map(i => Promise.race([i.decode().catch(() => 0), new Promise(r => setTimeout(r, 3000))]))); })()")  # las de pestañas ocultas del muestrario no cargan hasta abrirlas
         pg.goto(base + "/")
         out["heroe_a_1280x800"] = pg.evaluate("""(() => { const h = document.querySelector('h1').getBoundingClientRect();
             const a = document.querySelector('.hero .btn').getBoundingClientRect(); return h.top >= 0 && a.bottom <= innerHeight; })()""")

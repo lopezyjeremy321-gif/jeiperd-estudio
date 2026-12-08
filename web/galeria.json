@@ -4,6 +4,7 @@
    "tipo": "img",
    "piezas": [
     {
+     "id": "grano-alto",
      "tipo": "img",
      "archivo": "galeria/marca-tablero-grano-alto",
      "marca": "Grano Alto",
@@ -11,6 +12,7 @@
      "lugar": "Jarabacoa"
     },
     {
+     "id": "marea",
      "tipo": "img",
      "archivo": "galeria/marca-tablero-marea",
      "marca": "Marea",
@@ -18,6 +20,7 @@
      "lugar": "Boca Chica"
     },
     {
+     "id": "dental-brisa",
      "tipo": "img",
      "archivo": "galeria/marca-tablero-dental-brisa",
      "marca": "Dental Brisa",
@@ -25,6 +28,7 @@
      "lugar": "Santiago"
     },
     {
+     "id": "el-tornillo",
      "tipo": "img",
      "archivo": "galeria/marca-tablero-el-tornillo",
      "marca": "El Tornillo",
@@ -32,6 +36,7 @@
      "lugar": "Santo Domingo Este"
     },
     {
+     "id": "cacao-samana",
      "tipo": "img",
      "archivo": "galeria/marca-tablero-cacao-samana",
      "marca": "Cacao Samaná",
@@ -39,6 +44,7 @@
      "lugar": "Samaná"
     },
     {
+     "id": "larimar-azul",
      "tipo": "img",
      "archivo": "galeria/marca-tablero-larimar-azul",
      "marca": "Larimar Azul",
@@ -46,6 +52,7 @@
      "lugar": "Barahona"
     },
     {
+     "id": "ritmo-gym",
      "tipo": "img",
      "archivo": "galeria/marca-tablero-ritmo-gym",
      "marca": "Ritmo Gym",
@@ -53,6 +60,7 @@
      "lugar": "Piantini"
     },
     {
+     "id": "bloque-uno",
      "tipo": "img",
      "archivo": "galeria/marca-tablero-bloque-uno",
      "marca": "Bloque Uno",
@@ -60,6 +68,7 @@
      "lugar": "Punta Cana"
     },
     {
+     "id": "flor-de-bayahibe",
      "tipo": "img",
      "archivo": "galeria/marca-tablero-flor-de-bayahibe",
      "marca": "Flor de Bayahíbe",
@@ -67,6 +76,7 @@
      "lugar": "La Romana"
     },
     {
+     "id": "saona-tours",
      "tipo": "img",
      "archivo": "galeria/marca-tablero-saona-tours",
      "marca": "Saona Tours",
@@ -79,6 +89,7 @@
    "tipo": "video",
    "piezas": [
     {
+     "id": "grano-alto",
      "tipo": "video",
      "archivo": "galeria/marca-logo-9x16-grano-alto",
      "marca": "Grano Alto",
@@ -86,6 +97,7 @@
      "lugar": "Jarabacoa"
     },
     {
+     "id": "marea",
      "tipo": "video",
      "archivo": "galeria/marca-logo-9x16-marea",
      "marca": "Marea",
@@ -93,6 +105,7 @@
      "lugar": "Boca Chica"
     },
     {
+     "id": "dental-brisa",
      "tipo": "video",
      "archivo": "galeria/marca-logo-9x16-dental-brisa",
      "marca": "Dental Brisa",
@@ -100,6 +113,7 @@
      "lugar": "Santiago"
     },
     {
+     "id": "el-tornillo",
      "tipo": "video",
      "archivo": "galeria/marca-logo-9x16-el-tornillo",
      "marca": "El Tornillo",
@@ -107,6 +121,7 @@
      "lugar": "Santo Domingo Este"
     },
     {
+     "id": "cacao-samana",
      "tipo": "video",
      "archivo": "galeria/marca-logo-9x16-cacao-samana",
      "marca": "Cacao Samaná",
@@ -114,6 +129,7 @@
      "lugar": "Samaná"
     },
     {
+     "id": "larimar-azul",
      "tipo": "video",
      "archivo": "galeria/marca-logo-9x16-larimar-azul",
      "marca": "Larimar Azul",
@@ -121,6 +137,7 @@
      "lugar": "Barahona"
     },
     {
+     "id": "ritmo-gym",
      "tipo": "video",
      "archivo": "galeria/marca-logo-9x16-ritmo-gym",
      "marca": "Ritmo Gym",
@@ -128,6 +145,7 @@
      "lugar": "Piantini"
     },
     {
+     "id": "bloque-uno",
      "tipo": "video",
      "archivo": "galeria/marca-logo-9x16-bloque-uno",
      "marca": "Bloque Uno",
@@ -135,6 +153,7 @@
      "lugar": "Punta Cana"
     },
     {
+     "id": "flor-de-bayahibe",
      "tipo": "video",
      "archivo": "galeria/marca-logo-9x16-flor-de-bayahibe",
      "marca": "Flor de Bayahíbe",
@@ -142,6 +161,7 @@
      "lugar": "La Romana"
     },
     {
+     "id": "saona-tours",
      "tipo": "video",
      "archivo": "galeria/marca-logo-9x16-saona-tours",
      "marca": "Saona Tours",
@@ -156,6 +176,7 @@
    "tipo": "video",
    "piezas": [
     {
+     "id": "grano-alto",
      "tipo": "video",
      "archivo": "galeria/anuncios-anuncio-9x16-grano-alto",
      "marca": "Grano Alto",
@@ -163,6 +184,7 @@
      "lugar": "Jarabacoa"
     },
     {
+     "id": "marea",
      "tipo": "video",
      "archivo": "galeria/anuncios-anuncio-9x16-marea",
      "marca": "Marea",
@@ -170,6 +192,7 @@
      "lugar": "Boca Chica"
     },
     {
+     "id": "dental-brisa",
      "tipo": "video",
      "archivo": "galeria/anuncios-anuncio-9x16-dental-brisa",
      "marca": "Dental Brisa",
@@ -177,6 +200,7 @@
      "lugar": "Santiago"
     },
     {
+     "id": "el-tornillo",
      "tipo": "video",
      "archivo": "galeria/anuncios-anuncio-9x16-el-tornillo",
      "marca": "El Tornillo",
@@ -184,6 +208,7 @@
      "lugar": "Santo Domingo Este"
     },
     {
+     "id": "cacao-samana",
      "tipo": "video",
      "archivo": "galeria/anuncios-anuncio-9x16-cacao-samana",
      "marca": "Cacao Samaná",
@@ -191,6 +216,7 @@
      "lugar": "Samaná"
     },
     {
+     "id": "larimar-azul",
      "tipo": "video",
      "archivo": "galeria/anuncios-anuncio-9x16-larimar-azul",
      "marca": "Larimar Azul",
@@ -198,6 +224,7 @@
      "lugar": "Barahona"
     },
     {
+     "id": "ritmo-gym",
      "tipo": "video",
      "archivo": "galeria/anuncios-anuncio-9x16-ritmo-gym",
      "marca": "Ritmo Gym",
@@ -205,6 +232,7 @@
      "lugar": "Piantini"
     },
     {
+     "id": "bloque-uno",
      "tipo": "video",
      "archivo": "galeria/anuncios-anuncio-9x16-bloque-uno",
      "marca": "Bloque Uno",
@@ -212,6 +240,7 @@
      "lugar": "Punta Cana"
     },
     {
+     "id": "flor-de-bayahibe",
      "tipo": "video",
      "archivo": "galeria/anuncios-anuncio-9x16-flor-de-bayahibe",
      "marca": "Flor de Bayahíbe",
@@ -219,6 +248,7 @@
      "lugar": "La Romana"
     },
     {
+     "id": "saona-tours",
      "tipo": "video",
      "archivo": "galeria/anuncios-anuncio-9x16-saona-tours",
      "marca": "Saona Tours",
@@ -231,6 +261,7 @@
    "tipo": "img",
    "piezas": [
     {
+     "id": "grano-alto",
      "tipo": "img",
      "archivo": "galeria/anuncios-anuncios-grano-alto",
      "marca": "Grano Alto",
@@ -238,6 +269,7 @@
      "lugar": "Jarabacoa"
     },
     {
+     "id": "marea",
      "tipo": "img",
      "archivo": "galeria/anuncios-anuncios-marea",
      "marca": "Marea",
@@ -245,6 +277,7 @@
      "lugar": "Boca Chica"
     },
     {
+     "id": "dental-brisa",
      "tipo": "img",
      "archivo": "galeria/anuncios-anuncios-dental-brisa",
      "marca": "Dental Brisa",
@@ -252,6 +285,7 @@
      "lugar": "Santiago"
     },
     {
+     "id": "el-tornillo",
      "tipo": "img",
      "archivo": "galeria/anuncios-anuncios-el-tornillo",
      "marca": "El Tornillo",
@@ -259,6 +293,7 @@
      "lugar": "Santo Domingo Este"
     },
     {
+     "id": "cacao-samana",
      "tipo": "img",
      "archivo": "galeria/anuncios-anuncios-cacao-samana",
      "marca": "Cacao Samaná",
@@ -266,6 +301,7 @@
      "lugar": "Samaná"
     },
     {
+     "id": "larimar-azul",
      "tipo": "img",
      "archivo": "galeria/anuncios-anuncios-larimar-azul",
      "marca": "Larimar Azul",
@@ -273,6 +309,7 @@
      "lugar": "Barahona"
     },
     {
+     "id": "ritmo-gym",
      "tipo": "img",
      "archivo": "galeria/anuncios-anuncios-ritmo-gym",
      "marca": "Ritmo Gym",
@@ -280,6 +317,7 @@
      "lugar": "Piantini"
     },
     {
+     "id": "bloque-uno",
      "tipo": "img",
      "archivo": "galeria/anuncios-anuncios-bloque-uno",
      "marca": "Bloque Uno",
@@ -287,6 +325,7 @@
      "lugar": "Punta Cana"
     },
     {
+     "id": "flor-de-bayahibe",
      "tipo": "img",
      "archivo": "galeria/anuncios-anuncios-flor-de-bayahibe",
      "marca": "Flor de Bayahíbe",
@@ -294,6 +333,7 @@
      "lugar": "La Romana"
     },
     {
+     "id": "saona-tours",
      "tipo": "img",
      "archivo": "galeria/anuncios-anuncios-saona-tours",
      "marca": "Saona Tours",
@@ -308,6 +348,7 @@
    "tipo": "img",
    "piezas": [
     {
+     "id": "grano-alto",
      "tipo": "img",
      "archivo": "galeria/reels-reels-calendario-grano-alto",
      "marca": "Grano Alto",
@@ -315,6 +356,7 @@
      "lugar": "Jarabacoa"
     },
     {
+     "id": "marea",
      "tipo": "img",
      "archivo": "galeria/reels-reels-calendario-marea",
      "marca": "Marea",
@@ -322,6 +364,7 @@
      "lugar": "Boca Chica"
     },
     {
+     "id": "dental-brisa",
      "tipo": "img",
      "archivo": "galeria/reels-reels-calendario-dental-brisa",
      "marca": "Dental Brisa",
@@ -329,6 +372,7 @@
      "lugar": "Santiago"
     },
     {
+     "id": "el-tornillo",
      "tipo": "img",
      "archivo": "galeria/reels-reels-calendario-el-tornillo",
      "marca": "El Tornillo",
@@ -336,6 +380,7 @@
      "lugar": "Santo Domingo Este"
     },
     {
+     "id": "cacao-samana",
      "tipo": "img",
      "archivo": "galeria/reels-reels-calendario-cacao-samana",
      "marca": "Cacao Samaná",
@@ -343,6 +388,7 @@
      "lugar": "Samaná"
     },
     {
+     "id": "larimar-azul",
      "tipo": "img",
      "archivo": "galeria/reels-reels-calendario-larimar-azul",
      "marca": "Larimar Azul",
@@ -350,6 +396,7 @@
      "lugar": "Barahona"
     },
     {
+     "id": "ritmo-gym",
      "tipo": "img",
      "archivo": "galeria/reels-reels-calendario-ritmo-gym",
      "marca": "Ritmo Gym",
@@ -357,6 +404,7 @@
      "lugar": "Piantini"
     },
     {
+     "id": "bloque-uno",
      "tipo": "img",
      "archivo": "galeria/reels-reels-calendario-bloque-uno",
      "marca": "Bloque Uno",
@@ -364,6 +412,7 @@
      "lugar": "Punta Cana"
     },
     {
+     "id": "flor-de-bayahibe",
      "tipo": "img",
      "archivo": "galeria/reels-reels-calendario-flor-de-bayahibe",
      "marca": "Flor de Bayahíbe",
@@ -371,6 +420,7 @@
      "lugar": "La Romana"
     },
     {
+     "id": "saona-tours",
      "tipo": "img",
      "archivo": "galeria/reels-reels-calendario-saona-tours",
      "marca": "Saona Tours",
@@ -385,6 +435,7 @@
    "tipo": "img",
    "piezas": [
     {
+     "id": "grano-alto",
      "tipo": "img",
      "archivo": "galeria/impresos-menu-grano-alto",
      "marca": "Grano Alto",
@@ -393,6 +444,7 @@
      "pdf": "galeria/menu-imprenta-grano-alto.pdf"
     },
     {
+     "id": "marea",
      "tipo": "img",
      "archivo": "galeria/impresos-menu-marea",
      "marca": "Marea",
@@ -401,6 +453,7 @@
      "pdf": "galeria/menu-imprenta-marea.pdf"
     },
     {
+     "id": "dental-brisa",
      "tipo": "img",
      "archivo": "galeria/impresos-menu-dental-brisa",
      "marca": "Dental Brisa",
@@ -409,6 +462,7 @@
      "pdf": "galeria/menu-imprenta-dental-brisa.pdf"
     },
     {
+     "id": "el-tornillo",
      "tipo": "img",
      "archivo": "galeria/impresos-menu-el-tornillo",
      "marca": "El Tornillo",
@@ -417,6 +471,7 @@
      "pdf": "galeria/menu-imprenta-el-tornillo.pdf"
     },
     {
+     "id": "cacao-samana",
      "tipo": "img",
      "archivo": "galeria/impresos-menu-cacao-samana",
      "marca": "Cacao Samaná",
@@ -425,6 +480,7 @@
      "pdf": "galeria/menu-imprenta-cacao-samana.pdf"
     },
     {
+     "id": "larimar-azul",
      "tipo": "img",
      "archivo": "galeria/impresos-menu-larimar-azul",
      "marca": "Larimar Azul",
@@ -433,6 +489,7 @@
      "pdf": "galeria/menu-imprenta-larimar-azul.pdf"
     },
     {
+     "id": "ritmo-gym",
      "tipo": "img",
      "archivo": "galeria/impresos-menu-ritmo-gym",
      "marca": "Ritmo Gym",
@@ -441,6 +498,7 @@
      "pdf": "galeria/menu-imprenta-ritmo-gym.pdf"
     },
     {
+     "id": "bloque-uno",
      "tipo": "img",
      "archivo": "galeria/impresos-menu-bloque-uno",
      "marca": "Bloque Uno",
@@ -449,6 +507,7 @@
      "pdf": "galeria/menu-imprenta-bloque-uno.pdf"
     },
     {
+     "id": "flor-de-bayahibe",
      "tipo": "img",
      "archivo": "galeria/impresos-menu-flor-de-bayahibe",
      "marca": "Flor de Bayahíbe",
@@ -457,6 +516,7 @@
      "pdf": "galeria/menu-imprenta-flor-de-bayahibe.pdf"
     },
     {
+     "id": "saona-tours",
      "tipo": "img",
      "archivo": "galeria/impresos-menu-saona-tours",
      "marca": "Saona Tours",
@@ -469,83 +529,93 @@
  ],
  "webs": [
   {
-   "tipo": "img",
+   "tipo": "vivo",
    "piezas": [
     {
-     "tipo": "img",
-     "archivo": "galeria/webs-landing-d-grano-alto",
+     "id": "grano-alto",
+     "tipo": "vivo",
+     "archivo": "galeria/webs-web-recorrido-grano-alto",
      "marca": "Grano Alto",
      "rubro": "Café de altura",
      "lugar": "Jarabacoa",
      "enlace": "/muestras/grano-alto/"
     },
     {
-     "tipo": "img",
-     "archivo": "galeria/webs-landing-d-marea",
+     "id": "marea",
+     "tipo": "vivo",
+     "archivo": "galeria/webs-web-recorrido-marea",
      "marca": "Marea",
      "rubro": "Mariscos frente al mar",
      "lugar": "Boca Chica",
      "enlace": "/muestras/marea/"
     },
     {
-     "tipo": "img",
-     "archivo": "galeria/webs-landing-d-dental-brisa",
+     "id": "dental-brisa",
+     "tipo": "vivo",
+     "archivo": "galeria/webs-web-recorrido-dental-brisa",
      "marca": "Dental Brisa",
      "rubro": "Clínica dental",
      "lugar": "Santiago",
      "enlace": "/muestras/dental-brisa/"
     },
     {
-     "tipo": "img",
-     "archivo": "galeria/webs-landing-d-el-tornillo",
+     "id": "el-tornillo",
+     "tipo": "vivo",
+     "archivo": "galeria/webs-web-recorrido-el-tornillo",
      "marca": "El Tornillo",
      "rubro": "Ferretería",
      "lugar": "Santo Domingo Este",
      "enlace": "/muestras/el-tornillo/"
     },
     {
-     "tipo": "img",
-     "archivo": "galeria/webs-landing-d-cacao-samana",
+     "id": "cacao-samana",
+     "tipo": "vivo",
+     "archivo": "galeria/webs-web-recorrido-cacao-samana",
      "marca": "Cacao Samaná",
      "rubro": "Chocolate artesanal",
      "lugar": "Samaná",
      "enlace": "/muestras/cacao-samana/"
     },
     {
-     "tipo": "img",
-     "archivo": "galeria/webs-landing-d-larimar-azul",
+     "id": "larimar-azul",
+     "tipo": "vivo",
+     "archivo": "galeria/webs-web-recorrido-larimar-azul",
      "marca": "Larimar Azul",
      "rubro": "Joyería de larimar",
      "lugar": "Barahona",
      "enlace": "/muestras/larimar-azul/"
     },
     {
-     "tipo": "img",
-     "archivo": "galeria/webs-landing-d-ritmo-gym",
+     "id": "ritmo-gym",
+     "tipo": "vivo",
+     "archivo": "galeria/webs-web-recorrido-ritmo-gym",
      "marca": "Ritmo Gym",
      "rubro": "Gimnasio",
      "lugar": "Piantini",
      "enlace": "/muestras/ritmo-gym/"
     },
     {
-     "tipo": "img",
-     "archivo": "galeria/webs-landing-d-bloque-uno",
+     "id": "bloque-uno",
+     "tipo": "vivo",
+     "archivo": "galeria/webs-web-recorrido-bloque-uno",
      "marca": "Bloque Uno",
      "rubro": "Constructora",
      "lugar": "Punta Cana",
      "enlace": "/muestras/bloque-uno/"
     },
     {
-     "tipo": "img",
-     "archivo": "galeria/webs-landing-d-flor-de-bayahibe",
+     "id": "flor-de-bayahibe",
+     "tipo": "vivo",
+     "archivo": "galeria/webs-web-recorrido-flor-de-bayahibe",
      "marca": "Flor de Bayahíbe",
      "rubro": "Cosmética natural",
      "lugar": "La Romana",
      "enlace": "/muestras/flor-de-bayahibe/"
     },
     {
-     "tipo": "img",
-     "archivo": "galeria/webs-landing-d-saona-tours",
+     "id": "saona-tours",
+     "tipo": "vivo",
+     "archivo": "galeria/webs-web-recorrido-saona-tours",
      "marca": "Saona Tours",
      "rubro": "Excursiones",
      "lugar": "Bayahíbe",
@@ -559,6 +629,7 @@
    "tipo": "img",
    "piezas": [
     {
+     "id": "grano-alto",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-escena-grano-alto",
      "marca": "Grano Alto",
@@ -566,6 +637,7 @@
      "lugar": "Jarabacoa"
     },
     {
+     "id": "marea",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-escena-marea",
      "marca": "Marea",
@@ -573,6 +645,7 @@
      "lugar": "Boca Chica"
     },
     {
+     "id": "dental-brisa",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-escena-dental-brisa",
      "marca": "Dental Brisa",
@@ -580,6 +653,7 @@
      "lugar": "Santiago"
     },
     {
+     "id": "el-tornillo",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-escena-el-tornillo",
      "marca": "El Tornillo",
@@ -587,6 +661,7 @@
      "lugar": "Santo Domingo Este"
     },
     {
+     "id": "cacao-samana",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-escena-cacao-samana",
      "marca": "Cacao Samaná",
@@ -594,6 +669,7 @@
      "lugar": "Samaná"
     },
     {
+     "id": "larimar-azul",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-escena-larimar-azul",
      "marca": "Larimar Azul",
@@ -601,6 +677,7 @@
      "lugar": "Barahona"
     },
     {
+     "id": "ritmo-gym",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-escena-ritmo-gym",
      "marca": "Ritmo Gym",
@@ -608,6 +685,7 @@
      "lugar": "Piantini"
     },
     {
+     "id": "bloque-uno",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-escena-bloque-uno",
      "marca": "Bloque Uno",
@@ -615,6 +693,7 @@
      "lugar": "Punta Cana"
     },
     {
+     "id": "flor-de-bayahibe",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-escena-flor-de-bayahibe",
      "marca": "Flor de Bayahíbe",
@@ -622,6 +701,7 @@
      "lugar": "La Romana"
     },
     {
+     "id": "saona-tours",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-escena-saona-tours",
      "marca": "Saona Tours",
@@ -634,6 +714,7 @@
    "tipo": "img",
    "piezas": [
     {
+     "id": "grano-alto",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-blanco-grano-alto",
      "marca": "Grano Alto",
@@ -641,6 +722,7 @@
      "lugar": "Jarabacoa"
     },
     {
+     "id": "marea",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-blanco-marea",
      "marca": "Marea",
@@ -648,6 +730,7 @@
      "lugar": "Boca Chica"
     },
     {
+     "id": "dental-brisa",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-blanco-dental-brisa",
      "marca": "Dental Brisa",
@@ -655,6 +738,7 @@
      "lugar": "Santiago"
     },
     {
+     "id": "el-tornillo",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-blanco-el-tornillo",
      "marca": "El Tornillo",
@@ -662,6 +746,7 @@
      "lugar": "Santo Domingo Este"
     },
     {
+     "id": "cacao-samana",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-blanco-cacao-samana",
      "marca": "Cacao Samaná",
@@ -669,6 +754,7 @@
      "lugar": "Samaná"
     },
     {
+     "id": "larimar-azul",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-blanco-larimar-azul",
      "marca": "Larimar Azul",
@@ -676,6 +762,7 @@
      "lugar": "Barahona"
     },
     {
+     "id": "ritmo-gym",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-blanco-ritmo-gym",
      "marca": "Ritmo Gym",
@@ -683,6 +770,7 @@
      "lugar": "Piantini"
     },
     {
+     "id": "bloque-uno",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-blanco-bloque-uno",
      "marca": "Bloque Uno",
@@ -690,6 +778,7 @@
      "lugar": "Punta Cana"
     },
     {
+     "id": "flor-de-bayahibe",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-blanco-flor-de-bayahibe",
      "marca": "Flor de Bayahíbe",
@@ -697,6 +786,7 @@
      "lugar": "La Romana"
     },
     {
+     "id": "saona-tours",
      "tipo": "img",
      "archivo": "galeria/fotos-foto-blanco-saona-tours",
      "marca": "Saona Tours",
@@ -708,73 +798,168 @@
  ],
  "360": [
   {
-   "tipo": "video",
+   "tipo": "glb",
    "piezas": [
     {
-     "tipo": "video",
+     "id": "grano-alto",
+     "tipo": "glb",
+     "archivo": "productos/grano-alto",
+     "marca": "Grano Alto",
+     "rubro": "Café de altura",
+     "lugar": "Jarabacoa"
+    },
+    {
+     "id": "marea",
+     "tipo": "glb",
+     "archivo": "productos/marea",
+     "marca": "Marea",
+     "rubro": "Mariscos frente al mar",
+     "lugar": "Boca Chica"
+    },
+    {
+     "id": "dental-brisa",
+     "tipo": "glb",
+     "archivo": "productos/dental-brisa",
+     "marca": "Dental Brisa",
+     "rubro": "Clínica dental",
+     "lugar": "Santiago"
+    },
+    {
+     "id": "el-tornillo",
+     "tipo": "glb",
+     "archivo": "productos/el-tornillo",
+     "marca": "El Tornillo",
+     "rubro": "Ferretería",
+     "lugar": "Santo Domingo Este"
+    },
+    {
+     "id": "cacao-samana",
+     "tipo": "glb",
+     "archivo": "productos/cacao-samana",
+     "marca": "Cacao Samaná",
+     "rubro": "Chocolate artesanal",
+     "lugar": "Samaná"
+    },
+    {
+     "id": "larimar-azul",
+     "tipo": "glb",
+     "archivo": "productos/larimar-azul",
+     "marca": "Larimar Azul",
+     "rubro": "Joyería de larimar",
+     "lugar": "Barahona"
+    },
+    {
+     "id": "ritmo-gym",
+     "tipo": "glb",
+     "archivo": "productos/ritmo-gym",
+     "marca": "Ritmo Gym",
+     "rubro": "Gimnasio",
+     "lugar": "Piantini"
+    },
+    {
+     "id": "bloque-uno",
+     "tipo": "glb",
+     "archivo": "productos/bloque-uno",
+     "marca": "Bloque Uno",
+     "rubro": "Constructora",
+     "lugar": "Punta Cana"
+    },
+    {
+     "id": "flor-de-bayahibe",
+     "tipo": "glb",
+     "archivo": "productos/flor-de-bayahibe",
+     "marca": "Flor de Bayahíbe",
+     "rubro": "Cosmética natural",
+     "lugar": "La Romana"
+    },
+    {
+     "id": "saona-tours",
+     "tipo": "glb",
+     "archivo": "productos/saona-tours",
+     "marca": "Saona Tours",
+     "rubro": "Excursiones",
+     "lugar": "Bayahíbe"
+    }
+   ]
+  },
+  {
+   "tipo": "vivo",
+   "piezas": [
+    {
+     "id": "grano-alto",
+     "tipo": "vivo",
      "archivo": "galeria/360-giro-grano-alto",
      "marca": "Grano Alto",
      "rubro": "Café de altura",
      "lugar": "Jarabacoa"
     },
     {
-     "tipo": "video",
+     "id": "marea",
+     "tipo": "vivo",
      "archivo": "galeria/360-giro-marea",
      "marca": "Marea",
      "rubro": "Mariscos frente al mar",
      "lugar": "Boca Chica"
     },
     {
-     "tipo": "video",
+     "id": "dental-brisa",
+     "tipo": "vivo",
      "archivo": "galeria/360-giro-dental-brisa",
      "marca": "Dental Brisa",
      "rubro": "Clínica dental",
      "lugar": "Santiago"
     },
     {
-     "tipo": "video",
+     "id": "el-tornillo",
+     "tipo": "vivo",
      "archivo": "galeria/360-giro-el-tornillo",
      "marca": "El Tornillo",
      "rubro": "Ferretería",
      "lugar": "Santo Domingo Este"
     },
     {
-     "tipo": "video",
+     "id": "cacao-samana",
+     "tipo": "vivo",
      "archivo": "galeria/360-giro-cacao-samana",
      "marca": "Cacao Samaná",
      "rubro": "Chocolate artesanal",
      "lugar": "Samaná"
     },
     {
-     "tipo": "video",
+     "id": "larimar-azul",
+     "tipo": "vivo",
      "archivo": "galeria/360-giro-larimar-azul",
      "marca": "Larimar Azul",
      "rubro": "Joyería de larimar",
      "lugar": "Barahona"
     },
     {
-     "tipo": "video",
+     "id": "ritmo-gym",
+     "tipo": "vivo",
      "archivo": "galeria/360-giro-ritmo-gym",
      "marca": "Ritmo Gym",
      "rubro": "Gimnasio",
      "lugar": "Piantini"
     },
     {
-     "tipo": "video",
+     "id": "bloque-uno",
+     "tipo": "vivo",
      "archivo": "galeria/360-giro-bloque-uno",
      "marca": "Bloque Uno",
      "rubro": "Constructora",
      "lugar": "Punta Cana"
     },
     {
-     "tipo": "video",
+     "id": "flor-de-bayahibe",
+     "tipo": "vivo",
      "archivo": "galeria/360-giro-flor-de-bayahibe",
      "marca": "Flor de Bayahíbe",
      "rubro": "Cosmética natural",
      "lugar": "La Romana"
     },
     {
-     "tipo": "video",
+     "id": "saona-tours",
+     "tipo": "vivo",
      "archivo": "galeria/360-giro-saona-tours",
      "marca": "Saona Tours",
      "rubro": "Excursiones",
@@ -788,6 +973,7 @@
    "tipo": "img",
    "piezas": [
     {
+     "id": "grano-alto",
      "tipo": "img",
      "archivo": "galeria/casas-casa-grano-alto",
      "marca": "Grano Alto",
@@ -795,6 +981,7 @@
      "lugar": "Jarabacoa"
     },
     {
+     "id": "marea",
      "tipo": "img",
      "archivo": "galeria/casas-casa-marea",
      "marca": "Marea",
@@ -802,6 +989,7 @@
      "lugar": "Boca Chica"
     },
     {
+     "id": "dental-brisa",
      "tipo": "img",
      "archivo": "galeria/casas-casa-dental-brisa",
      "marca": "Dental Brisa",
@@ -809,6 +997,7 @@
      "lugar": "Santiago"
     },
     {
+     "id": "el-tornillo",
      "tipo": "img",
      "archivo": "galeria/casas-casa-el-tornillo",
      "marca": "El Tornillo",
@@ -816,6 +1005,7 @@
      "lugar": "Santo Domingo Este"
     },
     {
+     "id": "cacao-samana",
      "tipo": "img",
      "archivo": "galeria/casas-casa-cacao-samana",
      "marca": "Cacao Samaná",
@@ -823,6 +1013,7 @@
      "lugar": "Samaná"
     },
     {
+     "id": "larimar-azul",
      "tipo": "img",
      "archivo": "galeria/casas-casa-larimar-azul",
      "marca": "Larimar Azul",
@@ -830,6 +1021,7 @@
      "lugar": "Barahona"
     },
     {
+     "id": "ritmo-gym",
      "tipo": "img",
      "archivo": "galeria/casas-casa-ritmo-gym",
      "marca": "Ritmo Gym",
@@ -837,6 +1029,7 @@
      "lugar": "Piantini"
     },
     {
+     "id": "bloque-uno",
      "tipo": "img",
      "archivo": "galeria/casas-casa-bloque-uno",
      "marca": "Bloque Uno",
@@ -844,6 +1037,7 @@
      "lugar": "Punta Cana"
     },
     {
+     "id": "flor-de-bayahibe",
      "tipo": "img",
      "archivo": "galeria/casas-casa-flor-de-bayahibe",
      "marca": "Flor de Bayahíbe",
@@ -851,6 +1045,7 @@
      "lugar": "La Romana"
     },
     {
+     "id": "saona-tours",
      "tipo": "img",
      "archivo": "galeria/casas-casa-saona-tours",
      "marca": "Saona Tours",
