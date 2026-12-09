@@ -1055,6 +1055,91 @@
    ]
   },
   {
+   "tipo": "vivo",
+   "piezas": [
+    {
+     "id": "grano-alto",
+     "tipo": "vivo",
+     "archivo": "galeria/casas-recorrido-grano-alto",
+     "marca": "Grano Alto",
+     "rubro": "Café de altura",
+     "lugar": "Jarabacoa"
+    },
+    {
+     "id": "marea",
+     "tipo": "vivo",
+     "archivo": "galeria/casas-recorrido-marea",
+     "marca": "Marea",
+     "rubro": "Mariscos frente al mar",
+     "lugar": "Boca Chica"
+    },
+    {
+     "id": "dental-brisa",
+     "tipo": "vivo",
+     "archivo": "galeria/casas-recorrido-dental-brisa",
+     "marca": "Dental Brisa",
+     "rubro": "Clínica dental",
+     "lugar": "Santiago"
+    },
+    {
+     "id": "el-tornillo",
+     "tipo": "vivo",
+     "archivo": "galeria/casas-recorrido-el-tornillo",
+     "marca": "El Tornillo",
+     "rubro": "Ferretería",
+     "lugar": "Santo Domingo Este"
+    },
+    {
+     "id": "cacao-samana",
+     "tipo": "vivo",
+     "archivo": "galeria/casas-recorrido-cacao-samana",
+     "marca": "Cacao Samaná",
+     "rubro": "Chocolate artesanal",
+     "lugar": "Samaná"
+    },
+    {
+     "id": "larimar-azul",
+     "tipo": "vivo",
+     "archivo": "galeria/casas-recorrido-larimar-azul",
+     "marca": "Larimar Azul",
+     "rubro": "Joyería de larimar",
+     "lugar": "Barahona"
+    },
+    {
+     "id": "ritmo-gym",
+     "tipo": "vivo",
+     "archivo": "galeria/casas-recorrido-ritmo-gym",
+     "marca": "Ritmo Gym",
+     "rubro": "Gimnasio",
+     "lugar": "Piantini"
+    },
+    {
+     "id": "bloque-uno",
+     "tipo": "vivo",
+     "archivo": "galeria/casas-recorrido-bloque-uno",
+     "marca": "Bloque Uno",
+     "rubro": "Constructora",
+     "lugar": "Punta Cana"
+    },
+    {
+     "id": "flor-de-bayahibe",
+     "tipo": "vivo",
+     "archivo": "galeria/casas-recorrido-flor-de-bayahibe",
+     "marca": "Flor de Bayahíbe",
+     "rubro": "Cosmética natural",
+     "lugar": "La Romana"
+    },
+    {
+     "id": "saona-tours",
+     "tipo": "vivo",
+     "archivo": "galeria/casas-recorrido-saona-tours",
+     "marca": "Saona Tours",
+     "rubro": "Excursiones",
+     "lugar": "Bayahíbe"
+    }
+   ]
+  },
+  {
    "tipo": "img",
    "piezas": [
     {

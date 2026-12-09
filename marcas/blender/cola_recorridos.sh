@@ -33,7 +33,7 @@ for vuelta in 1 2 3; do
     echo "$(date '+%H:%M') renderizo $id (vuelta $vuelta)" >> "$LOG"
     "$B" -b --factory-startup -P casas_blender.py -- recorrido "$id" 2>&1 | grep -E "LISTO|Error|Traceback" >> "$LOG"
     soltar
-    n=$(ls "$SAL/$id/recorrido_frames"/f*.jpg 2>/dev/null | wc -l)
+    n=$(find "$SAL/$id/recorrido_frames" -name "f*.jpg" -size +0 2>/dev/null | wc -l)
     if [ "$n" -ge "$N" ]; then
       ffmpeg -y -loglevel error -threads 4 -framerate $FPS -i "$SAL/$id/recorrido_frames/f%04d.jpg" -frames:v $N \
         -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -an -movflags +faststart "$SAL/$id/recorrido.mp4" \
